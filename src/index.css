@@ -7,17 +7,17 @@
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-serif: "Newsreader", "Cormorant Garamond", serif;
   
-  --color-navy: #08090B; /* Near-black luxury background */
-  --color-primary-text: #F5F3EE; /* Off-white primary typography */
-  --color-green: #8B5CF6; /* Refined violet accent (seamlessly re-maps default accent) */
-  --color-violet: #8B5CF6; /* Refined violet */
-  --color-deep-violet: #6D28D9; /* Deep violet - dominant 55-60% */
-  --color-magenta: #D946EF; /* Vibrant magenta - secondary 25-30% */
-  --color-subtle-pink: #EC4899; /* Subtle pink accent */
-  --color-coral: #FF6B4A; /* Logo warm coral - tertiary 15% */
-  --color-accent-orange: #F97316; /* Logo orange accent */
-  --color-muted: #71717a; /* Zinc 500 */
-  --color-light: #f4f4f5; /* Zinc 100 */
+  --color-navy: #101015; /* Charcoal dark surface */
+  --color-primary-text: #F9FAFB; /* Light typography */
+  --color-green: #7C3AED; /* Dominant purple accent */
+  --color-violet: #7C3AED; /* Dominant purple accent */
+  --color-deep-violet: #6D28D9; /* High-contrast purple hover/button */
+  --color-magenta: #EC4899; /* Selected pink accent */
+  --color-subtle-pink: #EC4899; /* Selected pink highlight */
+  --color-coral: #F97316; /* Sparing orange highlight */
+  --color-accent-orange: #F97316; /* Sparing orange highlight */
+  --color-muted: #52525B; /* Accessible secondary text */
+  --color-light: #F5F5F7; /* Soft grey surface */
 
   --animate-float: float 6s ease-in-out infinite;
   --animate-spin-slow: spin 20s linear infinite;
@@ -40,6 +40,7 @@
 
 @layer base {
   html {
+    font-size: 17px;
     scroll-behavior: smooth;
     scroll-padding-top: var(--header-h);
     overflow-x: clip;
@@ -70,19 +71,19 @@
 
 @layer utilities {
   .hero-h1 {
-    font-size: clamp(2.125rem, 6vw, 4.5rem);
+    font-size: clamp(2.25rem, 6vw, 4.65rem);
     line-height: 1.15;
   }
   .page-h1 {
-    font-size: clamp(1.75rem, 5vw, 3.5rem);
+    font-size: clamp(1.85rem, 5vw, 3.6rem);
     line-height: 1.15;
   }
   .section-h2 {
-    font-size: clamp(1.5rem, 3.5vw, 2.75rem);
+    font-size: clamp(1.65rem, 3.7vw, 2.9rem);
     line-height: 1.18;
   }
   .section-h3 {
-    font-size: clamp(1.125rem, 2vw, 1.75rem);
+    font-size: clamp(1.2rem, 2.1vw, 1.85rem);
     line-height: 1.18;
   }
 
@@ -96,7 +97,7 @@
   }
 
   .bg-navy-gradient {
-    background: linear-gradient(180deg, #08090B 0%, #121318 100%);
+    background: linear-gradient(180deg, #101015 0%, #16161E 100%);
   }
   
   .text-balance {
@@ -108,23 +109,23 @@
   }
 
   .premium-shadow {
-    box-shadow: 0 20px 40px -15px rgba(8, 9, 11, 0.1);
+    box-shadow: 0 20px 40px -15px rgba(16, 16, 21, 0.12);
   }
 
   .green-glow, .violet-glow {
-    box-shadow: 0 0 40px -10px rgba(109, 40, 217, 0.45);
+    box-shadow: 0 0 40px -10px rgba(124, 58, 237, 0.45);
   }
 
   .gradient-logo-tri {
-    background: linear-gradient(135deg, #FF6B4A 0%, #D946EF 50%, #6D28D9 100%);
+    background: linear-gradient(135deg, #F97316 0%, #EC4899 50%, #7C3AED 100%);
   }
 
   .gradient-logo-tri-h {
-    background: linear-gradient(90deg, #FF6B4A 0%, #D946EF 50%, #6D28D9 100%);
+    background: linear-gradient(90deg, #F97316 0%, #EC4899 50%, #7C3AED 100%);
   }
 
   .text-gradient-tri {
-    background: linear-gradient(135deg, #FF6B4A 0%, #D946EF 45%, #8B5CF6 100%);
+    background: linear-gradient(135deg, #F97316 0%, #EC4899 45%, #7C3AED 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
@@ -139,7 +140,7 @@
     left: 0;
     right: 0;
     height: 3px;
-    background: linear-gradient(90deg, #FF6B4A 0%, #D946EF 50%, #6D28D9 100%);
+    background: linear-gradient(90deg, #F97316 0%, #EC4899 50%, #7C3AED 100%);
     z-index: 20;
   }
 
@@ -155,13 +156,13 @@
     left: 0;
     right: 0;
     height: 3px;
-    background: linear-gradient(90deg, #FF6B4A 0%, #D946EF 50%, #6D28D9 100%);
+    background: linear-gradient(90deg, #F97316 0%, #EC4899 50%, #7C3AED 100%);
     z-index: 10;
   }
 }
 
 .glass-nav {
-  background: rgba(8, 9, 11, 0.85);
+  background: rgba(16, 16, 21, 0.88);
   @apply backdrop-blur-xl border-b border-white/10 shadow-2xl;
 }
 

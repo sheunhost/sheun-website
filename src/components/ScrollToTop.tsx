@@ -39,7 +39,7 @@ export default function ScrollToTop() {
           onClick={scrollToTop}
           className={cn(
             "fixed bottom-[104px] right-6 z-[60] w-14 h-14 rounded-2xl flex items-center justify-center",
-            "bg-white/10 backdrop-blur-xl border border-white/20 text-white shadow-2xl transition-all duration-300 hover:bg-[#6D28D9] hover:text-white hover:border-[#8B5CF6] group"
+            "bg-[#101015]/95 dark:bg-[#18181F]/95 backdrop-blur-xl border border-white/20 text-[#F9FAFB] shadow-2xl transition-all duration-300 hover:bg-[#7C3AED] hover:text-white hover:border-[#A78BFA] group cursor-pointer"
           )}
           aria-label="Scroll to top"
         >
