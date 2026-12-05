@@ -91,8 +91,8 @@ export default function ShopifyAudit() {
               animate={{ opacity: 1, y: 0 }}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-[#FF6B4A]/10 via-[#D946EF]/10 to-[#6D28D9]/10 text-navy dark:text-white text-sm mb-8 font-medium border border-[#D946EF]/30 shadow-sm"
             >
-              <ShieldCheck size={16} className="text-[#FF6B4A]" />
-              <span className="text-[#D946EF] font-bold">Practitioner-Written Audit • 48-Hour Delivery</span>
+              <ShieldCheck size={16} className="text-[#C2410C] dark:text-[#FF8A70]" />
+              <span className="text-[#A21CAF] dark:text-[#E879F9] font-bold">Practitioner-Written Audit • 48-Hour Delivery</span>
             </motion.div>
             
             <motion.h1
@@ -101,7 +101,7 @@ export default function ShopifyAudit() {
               transition={{ delay: 0.1 }}
               className="page-h1 font-bold text-navy dark:text-white mb-8 tracking-tight"
             >
-              Shopify Store Audit — <br />
+              Shopify Store Audit: <br />
               <span className="italic font-serif font-light text-transparent bg-clip-text bg-gradient-to-r from-[#FF6B4A] via-[#D946EF] to-[#8B5CF6]">Know Exactly</span> What Is Hurting Your Sales.
             </motion.h1>
             
@@ -122,12 +122,12 @@ export default function ShopifyAudit() {
             >
               <a
                 href="#book"
-                className="w-full sm:w-auto px-8 py-5 rounded-2xl bg-gradient-to-r from-[#FF6B4A] via-[#D946EF] to-[#6D28D9] text-white font-bold text-lg hover:opacity-95 hover:scale-105 transition-all shadow-xl shadow-[#D946EF]/25 flex items-center justify-center gap-3 group"
+                className="w-full sm:w-auto px-8 py-5 rounded-2xl bg-gradient-to-r from-[#C2410C] via-[#A21CAF] to-[#6D28D9] text-white font-bold text-lg hover:opacity-95 hover:scale-105 transition-all shadow-xl shadow-[#A21CAF]/25 flex items-center justify-center gap-3 group"
               >
                 Get My Audit for $197
                 <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
               </a>
-              <p className="text-sm text-navy/40 dark:text-white/50 font-medium">Limited slots available weekly</p>
+              <p className="text-sm text-[#475569] dark:text-white/75 font-medium">Limited slots available weekly</p>
             </motion.div>
           </div>
         </div>
@@ -204,27 +204,27 @@ export default function ShopifyAudit() {
         <div className="container mx-auto px-6 max-w-6xl relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div>
-              <h2 className="text-4xl md:text-5xl font-bold mb-8">The Deliverable: <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF6B4A] via-[#D946EF] to-[#8B5CF6]">Actionable Clarity.</span></h2>
-              <p className="text-xl text-white/60 mb-12">No 50-page PDFs of fluff. You get two high-value assets delivered in 48 hours:</p>
+              <h2 className="text-4xl md:text-5xl font-bold mb-8">The Deliverable: <br /><span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF8A70] via-[#F0ABFC] to-[#A78BFA]">Actionable Clarity.</span></h2>
+              <p className="text-xl text-white/80 mb-12">No 50-page PDFs of fluff. You get two high-value assets delivered in 48 hours:</p>
               
               <div className="space-y-8">
                 <div className="flex gap-6">
                   <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center shrink-0">
-                    <FileText size={24} className="text-[#FF6B4A]" />
+                    <FileText size={24} className="text-[#FF8A70]" />
                   </div>
                   <div>
                     <h3 className="text-xl font-bold mb-2">The Audit Document</h3>
-                    <p className="text-white/40">A Google Doc detailing every finding, categorised by 'Critical', 'Recommended', and 'Optional' with screenshots.</p>
+                    <p className="text-white/75">A Google Doc detailing every finding, categorised by 'Critical', 'Recommended', and 'Optional' with screenshots.</p>
                   </div>
                 </div>
 
                 <div className="flex gap-6">
                   <div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center shrink-0">
-                    <Video size={24} className="text-[#D946EF]" />
+                    <Video size={24} className="text-[#F0ABFC]" />
                   </div>
                   <div>
                     <h3 className="text-xl font-bold mb-2">The Loom Walkthrough</h3>
-                    <p className="text-white/40">A 15-20 minute video where I personally navigate your store, explaining the 'why' behind the fixes.</p>
+                    <p className="text-white/75">A 15-20 minute video where I personally navigate your store, explaining the 'why' behind the fixes.</p>
                   </div>
                 </div>
               </div>
@@ -237,16 +237,16 @@ export default function ShopifyAudit() {
               <h3 className="text-2xl font-bold mb-8 text-center">Why it's worth $197</h3>
               <div className="space-y-6">
                 <div className="p-6 rounded-2xl bg-white/5 border border-white/10">
-                  <span className="text-[#FF6B4A] font-bold text-lg mb-1 block">1. One Sale Covers It</span>
-                  <p className="text-sm text-white/40">If the audit fixes just one major leak that leads to one extra order per month, it pays for itself instantly.</p>
+                  <span className="text-[#FF8A70] font-bold text-lg mb-1 block">1. One Sale Covers It</span>
+                  <p className="text-sm text-white/75">If the audit fixes just one major leak that leads to one extra order per month, it pays for itself instantly.</p>
                 </div>
                 <div className="p-6 rounded-2xl bg-white/5 border border-white/10">
-                  <span className="text-[#D946EF] font-bold text-lg mb-1 block">2. Stop Burning Ad Spend</span>
-                  <p className="text-sm text-white/40">Stop sending traffic to a broken bucket. Fix the conversion leaks first, then scale your ads with confidence.</p>
+                  <span className="text-[#F0ABFC] font-bold text-lg mb-1 block">2. Stop Burning Ad Spend</span>
+                  <p className="text-sm text-white/75">Stop sending traffic to a broken bucket. Fix the conversion leaks first, then scale your ads with confidence.</p>
                 </div>
                 <div className="p-6 rounded-2xl bg-white/5 border border-white/10">
-                  <span className="text-[#8B5CF6] font-bold text-lg mb-1 block">3. Years of Experience</span>
-                  <p className="text-sm text-white/40">You aren't paying for an hour of my time; you're paying for the years of Shopify experience condensed into 48 hours.</p>
+                  <span className="text-[#A78BFA] font-bold text-lg mb-1 block">3. Years of Experience</span>
+                  <p className="text-sm text-white/75">You aren't paying for an hour of my time; you're paying for the years of Shopify experience condensed into 48 hours.</p>
                 </div>
               </div>
             </div>
@@ -268,8 +268,8 @@ export default function ShopifyAudit() {
                   onClick={() => setOpenFaq(openFaq === i ? null : i)}
                   className="w-full py-6 flex items-center justify-between text-left group cursor-pointer"
                 >
-                  <span className="text-lg font-bold text-navy dark:text-white group-hover:text-[#D946EF] transition-colors">{faq.q}</span>
-                  <ChevronDown className={`text-navy/20 dark:text-white/40 transition-transform ${openFaq === i ? 'rotate-180 text-[#D946EF]' : ''}`} />
+                  <span className="text-lg font-bold text-navy dark:text-white group-hover:text-[#A21CAF] dark:group-hover:text-[#E879F9] transition-colors">{faq.q}</span>
+                  <ChevronDown className={`text-[#475569] dark:text-white/60 transition-transform ${openFaq === i ? 'rotate-180 text-[#A21CAF] dark:text-[#E879F9]' : ''}`} />
                 </button>
                 <div className={`overflow-hidden transition-all duration-300 ${openFaq === i ? 'max-h-96 pb-6' : 'max-h-0'}`}>
                   <p className="text-navy/60 dark:text-white/70 leading-relaxed">{faq.a}</p>
@@ -295,11 +295,11 @@ export default function ShopifyAudit() {
               <div className="flex flex-col items-center gap-6">
                 <a
                   href="/contact"
-                  className="w-full sm:w-auto px-12 py-6 rounded-2xl bg-gradient-to-r from-[#FF6B4A] via-[#D946EF] to-[#6D28D9] text-white font-bold text-xl hover:opacity-95 hover:scale-105 transition-all shadow-2xl shadow-[#D946EF]/30 flex items-center justify-center gap-3"
+                  className="w-full sm:w-auto px-12 py-6 rounded-2xl bg-gradient-to-r from-[#C2410C] via-[#A21CAF] to-[#6D28D9] text-white font-bold text-xl hover:opacity-95 hover:scale-105 transition-all shadow-2xl shadow-[#A21CAF]/30 flex items-center justify-center gap-3"
                 >
-                  Book My Audit Now — $197
+                  Book My Audit Now - $197
                 </a>
-                <div className="flex items-center gap-2 text-navy/40 dark:text-white/50 text-sm font-medium">
+                <div className="flex items-center gap-2 text-[#475569] dark:text-white/75 text-sm font-medium">
                   <Clock size={16} />
                   <span>Next delivery window: Within 48 Hours</span>
                 </div>

@@ -2,41 +2,43 @@ import { useState, FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight, ShieldCheck, Mail, CheckCircle2, Send } from "lucide-react";
 import { AUTOMATION_SERVICES } from "../data/automationData";
+import { submitWeb3Form, isValidEmail } from "../../lib/formSubmit";
 
 export default function AutomationFooter() {
   const currentYear = new Date().getFullYear();
   const [email, setEmail] = useState("");
   const [isSubscribed, setIsSubscribed] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [errorMsg, setErrorMsg] = useState("");
 
   const handleNewsletterSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (!email) return;
+    if (isSubmitting) return;
+
+    const cleanEmail = email.trim();
+    if (!isValidEmail(cleanEmail)) {
+      setErrorMsg("Please enter a valid work email address.");
+      return;
+    }
+
+    setErrorMsg("");
     setIsSubmitting(true);
 
-    try {
-      // 1. Submit to Web3Forms for email record
-      const formData = new FormData();
-      formData.append("access_key", "c0573f7d-6191-4374-bc31-ee70ee9fa226");
-      formData.append("from_name", "Sheun Hub Automation Newsletter");
-      formData.append("subject", "New Automation Newsletter Subscriber");
-      formData.append("email", email);
+    const result = await submitWeb3Form({
+      subject: "New Automation Newsletter Subscriber",
+      fromName: "Sheun Hub Automation Newsletter",
+      name: "Automation Subscriber",
+      email: cleanEmail,
+      message: `NEW AUTOMATION NEWSLETTER SUBSCRIBER - SHEUN HUB\n\nWork Email: ${cleanEmail}`
+    });
 
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        body: formData
-      });
-      const data = await response.json();
+    setIsSubmitting(false);
 
-      if (data.success) {
-        setIsSubscribed(true);
-        setEmail("");
-      }
-    } catch (err) {
-      console.error("Newsletter subscription error:", err);
+    if (result.success) {
       setIsSubscribed(true);
-    } finally {
-      setIsSubmitting(false);
+      setEmail("");
+    } else {
+      setErrorMsg(result.message);
     }
   };
 
@@ -113,27 +115,38 @@ export default function AutomationFooter() {
                   <span>Subscribed! You&apos;re connected to our central updates hub.</span>
                 </div>
               ) : (
-                <form onSubmit={handleNewsletterSubmit} className="flex gap-2">
-                  <label htmlFor="automation-newsletter-email" className="sr-only">Work email address</label>
-                  <input
-                    id="automation-newsletter-email"
-                    type="email"
-                    aria-label="Work email address for blueprints"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Enter your work email"
-                    required
-                    className="bg-slate-800 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400 flex-1"
-                  />
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="px-4 py-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold rounded-xl flex items-center gap-1.5 transition-colors cursor-pointer"
-                  >
-                    <span>{isSubmitting ? "..." : "Join"}</span>
-                    <Send className="w-3 h-3" />
-                  </button>
-                </form>
+                <div className="space-y-1.5">
+                  <form onSubmit={handleNewsletterSubmit} noValidate className="flex gap-2">
+                    <label htmlFor="automation-newsletter-email" className="sr-only">Work email address</label>
+                    <input
+                      id="automation-newsletter-email"
+                      type="email"
+                      aria-label="Work email address for blueprints"
+                      aria-invalid={Boolean(errorMsg)}
+                      value={email}
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        if (errorMsg) setErrorMsg("");
+                      }}
+                      placeholder="Enter your work email"
+                      required
+                      className={`bg-slate-800 border ${errorMsg ? "border-rose-400" : "border-slate-700"} rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-400 focus:outline-none focus:border-cyan-400 flex-1`}
+                    />
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="px-4 py-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 text-xs font-bold rounded-xl flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                    >
+                      <span>{isSubmitting ? "..." : "Join"}</span>
+                      <Send className="w-3 h-3" />
+                    </button>
+                  </form>
+                  {errorMsg && (
+                    <p role="alert" className="text-rose-400 text-[11px] font-mono">
+                      {errorMsg}
+                    </p>
+                  )}
+                </div>
               )}
             </div>
 

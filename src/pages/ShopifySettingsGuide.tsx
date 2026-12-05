@@ -21,8 +21,13 @@ import BlogArticleHeader from "../components/BlogArticleHeader";
 import SocialShare from "../components/SocialShare";
 import { PullQuote, CalloutBox } from "../components/BlogDeepDive";
 import { Link } from "react-router-dom";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useId } from "react";
 import { blogPostsData } from "../data/blogPostsData";
+
+const DEFAULT_COMMENTS = [
+  { name: "Sarah K.", text: "The tip on Web Pixels API instead of header scripts cut our mobile load time by over 1.2 seconds. Excellent breakdown!" },
+  { name: "David M.", text: "Fixing our Shopify Markets price rounding immediately increased our UK and EU checkout completion rates." }
+];
 
 const shopifySettings = [
   {
@@ -108,29 +113,53 @@ const shopifySettings = [
 ];
 
 export default function ShopifySettingsGuide({ isEmbedded = false }: { isEmbedded?: boolean }) {
+  const nameInputId = useId();
+  const commentInputId = useId();
   const [comments, setComments] = useState<{name: string, text: string}[]>(() => {
-    const saved = localStorage.getItem('comments_ShopifySettings');
-    if (saved) return JSON.parse(saved);
-    return [
-      { name: "Sarah K.", text: "The tip on Web Pixels API instead of header scripts cut our mobile load time by over 1.2 seconds. Excellent breakdown!" },
-      { name: "David M.", text: "Fixing our Shopify Markets price rounding immediately increased our UK and EU checkout completion rates." }
-    ];
+    try {
+      const saved = localStorage.getItem('comments_ShopifySettings');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch {
+      // Ignore malformed storage
+    }
+    return DEFAULT_COMMENTS;
   });
 
   useEffect(() => {
-    localStorage.setItem('comments_ShopifySettings', JSON.stringify(comments));
+    try {
+      localStorage.setItem('comments_ShopifySettings', JSON.stringify(comments));
+    } catch {
+      // Ignore storage write errors
+    }
   }, [comments]);
 
   const [newComment, setNewComment] = useState("");
   const [commentName, setCommentName] = useState("");
+  const [commentError, setCommentError] = useState<string | null>(null);
+  const [commentSuccess, setCommentSuccess] = useState(false);
 
   const handleAddComment = (e: React.FormEvent) => {
     e.preventDefault();
-    if (newComment.trim() && commentName.trim()) {
-      setComments([...comments, { name: commentName, text: newComment }]);
-      setNewComment("");
-      setCommentName("");
+    const trimmedName = commentName.trim();
+    const trimmedComment = newComment.trim();
+    if (trimmedName.length < 2) {
+      setCommentError("Please enter your name (at least 2 characters).");
+      setCommentSuccess(false);
+      return;
     }
+    if (trimmedComment.length < 3) {
+      setCommentError("Please enter a comment before posting.");
+      setCommentSuccess(false);
+      return;
+    }
+    setComments([...comments, { name: trimmedName, text: trimmedComment }]);
+    setNewComment("");
+    setCommentName("");
+    setCommentError(null);
+    setCommentSuccess(true);
   };
 
   const articleBody = (
@@ -150,12 +179,12 @@ export default function ShopifySettingsGuide({ isEmbedded = false }: { isEmbedde
               className="bg-light dark:bg-white/5 border border-navy/10 dark:border-white/10 rounded-2xl p-6 sm:p-8 relative overflow-hidden group hover:border-[#8B5CF6]/30 transition-all shadow-xs"
             >
               <div className="flex flex-col sm:flex-row sm:items-start gap-5">
-                <div className="w-12 h-12 rounded-xl bg-[#8B5CF6]/10 text-[#8B5CF6] flex items-center justify-center shrink-0">
+                <div className="w-12 h-12 rounded-xl bg-[#6D28D9]/10 dark:bg-[#A78BFA]/15 text-[#6D28D9] dark:text-[#A78BFA] flex items-center justify-center shrink-0">
                   <Icon size={24} />
                 </div>
                 <div className="space-y-3 flex-1">
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-mono font-bold text-[#8B5CF6] uppercase tracking-wider">Setting {item.number}</span>
+                    <span className="text-xs font-mono font-bold text-[#6D28D9] dark:text-[#A78BFA] uppercase tracking-wider">Setting {item.number}</span>
                   </div>
                   <h3 className="text-xl sm:text-2xl font-bold text-navy dark:text-white font-sans">{item.title}</h3>
                   
@@ -181,17 +210,17 @@ export default function ShopifySettingsGuide({ isEmbedded = false }: { isEmbedde
       </div>
 
       <PullQuote>
-        "The best Shopify stores aren't the ones with the most apps—they're the ones where every native setting is dialed in for frictionless buyer experience."
+        "The best Shopify stores aren't the ones with the most apps; they're the ones where every native setting is dialed in for frictionless buyer experience."
       </PullQuote>
 
       <CalloutBox title="Need a Full Storefront & Settings Audit?">
-        If you want an experienced Shopify developer to audit your backend configuration, verify your tracking pixels, and eliminate speed bottlenecks, check out our <Link to="/shopify-store-audit" className="font-bold underline text-[#8B5CF6]">48-Hour Shopify Store Audit</Link> or get in touch for custom setup support.
+        If you want an experienced Shopify developer to audit your backend configuration, verify your tracking pixels, and eliminate speed bottlenecks, check out our <Link to="/shopify-store-audit" className="font-bold underline text-[#6D28D9] dark:text-[#A78BFA]">48-Hour Shopify Store Audit</Link> or get in touch for custom setup support.
       </CalloutBox>
 
       {/* Discussion / Comments */}
       <div className="mt-16 pt-12 border-t border-navy/10 dark:border-white/10">
         <div className="flex items-center gap-3 mb-8">
-          <MessageSquare className="w-6 h-6 text-[#8B5CF6]" />
+          <MessageSquare className="w-6 h-6 text-[#6D28D9] dark:text-[#A78BFA]" />
           <h3 className="text-2xl font-bold text-navy dark:text-white">Discussion & Comments ({comments.length})</h3>
         </div>
         
@@ -199,43 +228,63 @@ export default function ShopifySettingsGuide({ isEmbedded = false }: { isEmbedde
           {comments.map((c, i) => (
             <div key={i} className="p-6 rounded-2xl bg-light dark:bg-white/5 border border-navy/5 dark:border-white/5 space-y-2">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-full bg-[#8B5CF6]/20 text-[#8B5CF6] font-bold flex items-center justify-center text-xs">
+                <div className="w-8 h-8 rounded-full bg-[#6D28D9]/15 dark:bg-[#A78BFA]/20 text-[#6D28D9] dark:text-[#A78BFA] font-bold flex items-center justify-center text-xs">
                   {c.name.charAt(0)}
                 </div>
                 <span className="font-bold text-navy dark:text-white text-sm">{c.name}</span>
               </div>
-              <p className="text-navy/70 dark:text-white/70 text-sm leading-relaxed pl-11">{c.text}</p>
+              <p className="text-navy/75 dark:text-white/75 text-sm leading-relaxed pl-11">{c.text}</p>
             </div>
           ))}
         </div>
 
-        <form onSubmit={handleAddComment} className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-navy/60 border border-navy/10 dark:border-white/10 space-y-4">
+        <form onSubmit={handleAddComment} noValidate className="p-6 sm:p-8 rounded-2xl bg-white dark:bg-navy/60 border border-navy/10 dark:border-white/10 space-y-4">
           <h4 className="font-bold text-navy dark:text-white text-lg mb-2">Leave a Comment</h4>
           <div>
-            <label className="text-xs font-bold text-navy/50 dark:text-white/50 uppercase tracking-wider block mb-1">Name *</label>
+            <label htmlFor={nameInputId} className="text-xs font-bold text-[#475569] dark:text-white/80 uppercase tracking-wider block mb-1">Name *</label>
             <input 
+              id={nameInputId}
               type="text" 
               placeholder="Your Name" 
               value={commentName}
-              onChange={(e) => setCommentName(e.target.value)}
-              className="w-full p-3 rounded-xl bg-light dark:bg-white/5 border border-navy/10 dark:border-white/10 text-navy dark:text-white text-sm focus:outline-none focus:border-[#8B5CF6]"
+              onChange={(e) => {
+                setCommentName(e.target.value);
+                if (commentError) setCommentError(null);
+                if (commentSuccess) setCommentSuccess(false);
+              }}
+              className="w-full p-3 rounded-xl bg-light dark:bg-white/5 border border-navy/15 dark:border-white/15 text-navy dark:text-white placeholder:text-[#52525B] dark:placeholder:text-white/60 text-sm focus:outline-none focus:border-[#6D28D9] dark:focus:border-[#A78BFA]"
               required
             />
           </div>
           <div>
-            <label className="text-xs font-bold text-navy/50 dark:text-white/50 uppercase tracking-wider block mb-1">Your Comment *</label>
+            <label htmlFor={commentInputId} className="text-xs font-bold text-[#475569] dark:text-white/80 uppercase tracking-wider block mb-1">Your Comment *</label>
             <textarea 
+              id={commentInputId}
               rows={4}
               placeholder="Share your thoughts or questions about Shopify settings..." 
               value={newComment}
-              onChange={(e) => setNewComment(e.target.value)}
-              className="w-full p-3 rounded-xl bg-light dark:bg-white/5 border border-navy/10 dark:border-white/10 text-navy dark:text-white text-sm focus:outline-none focus:border-[#8B5CF6] resize-none"
+              onChange={(e) => {
+                setNewComment(e.target.value);
+                if (commentError) setCommentError(null);
+                if (commentSuccess) setCommentSuccess(false);
+              }}
+              className="w-full p-3 rounded-xl bg-light dark:bg-white/5 border border-navy/15 dark:border-white/15 text-navy dark:text-white placeholder:text-[#52525B] dark:placeholder:text-white/60 text-sm focus:outline-none focus:border-[#6D28D9] dark:focus:border-[#A78BFA] resize-none"
               required
             />
           </div>
+          {commentError && (
+            <p role="alert" className="text-xs font-semibold text-red-600 dark:text-red-400">
+              {commentError}
+            </p>
+          )}
+          {commentSuccess && (
+            <p role="status" className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+              Comment posted!
+            </p>
+          )}
           <button 
             type="submit"
-            className="px-6 py-3 bg-[#8B5CF6] hover:bg-[#7C3AED] text-white font-bold rounded-xl text-sm transition-all shadow-md inline-flex items-center gap-2"
+            className="px-6 py-3 bg-[#6D28D9] hover:bg-[#5B21B6] text-white font-bold rounded-xl text-sm transition-all shadow-md inline-flex items-center gap-2 cursor-pointer"
           >
             Post Comment <Send size={15} />
           </button>
@@ -256,7 +305,7 @@ export default function ShopifySettingsGuide({ isEmbedded = false }: { isEmbedde
       description="Audit hidden Shopify admin settings to boost conversion rates, optimize checkout pipelines, and streamline global delivery for international brands."
       keywords="Shopify Settings Guide, Shopify Backend Settings, Shopify checkout audit, Shopify international markets setup, Shopify configuration tips"
       canonical="/shopify-settings-guide"
-      image="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&h=630&auto=format&fit=crop&q=80"
+      image="/blog/blog-1.jpg"
       type="article"
       articlePublishedTime="2026-04-12T08:00:00Z"
       articleModifiedTime="2026-09-21T08:00:00Z"

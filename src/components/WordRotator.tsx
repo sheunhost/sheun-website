@@ -1,78 +1,95 @@
 import { useState, useEffect, useMemo } from "react";
 import { m, AnimatePresence } from "framer-motion";
 
-export function WordRotator({ 
-  words, 
-  interval = 3000, 
-  className = "" 
-}: { 
-  words: string[]; 
+export function WordRotator({
+  words,
+  interval = 5000,
+  className = "",
+  wordClassName = "",
+}: {
+  words: string[];
   interval?: number;
   className?: string;
+  wordClassName?: string;
 }) {
   const [index, setIndex] = useState(0);
   const [hasRotated, setHasRotated] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(false);
 
-  // Determine longest word to reserve exact width and height, preventing any layout shift (CLS = 0)
+  // Reserve the longest word dimensions so word swaps never trigger layout shifts (CLS = 0)
   const longestWord = useMemo(() => {
     if (!words || words.length === 0) return "";
-    return words.reduce((a, b) => (a.length >= b.length ? a : b), words[0]);
+    return words.reduce((a, b) => (b.length >= a.length ? b : a), words[0]);
   }, [words]);
 
   useEffect(() => {
-    let intervalTimer: ReturnType<typeof setInterval> | null = null;
-    let delayTimeout: ReturnType<typeof setTimeout> | null = null;
-    let idleId: number | null = null;
-
-    const startRotating = () => {
-      intervalTimer = setInterval(() => {
-        setHasRotated(true);
-        setIndex((prev) => (prev + 1) % words.length);
-      }, interval);
-    };
-
-    // Delay word rotation until after initial hydration and page is idle to keep LCP fast
-    if (typeof window !== "undefined" && "requestIdleCallback" in window) {
-      idleId = (window as unknown as { requestIdleCallback: (cb: () => void, opts?: { timeout: number }) => number }).requestIdleCallback(
-        () => {
-          delayTimeout = setTimeout(startRotating, 2500);
-        },
-        { timeout: 3500 }
-      );
-    } else {
-      delayTimeout = setTimeout(startRotating, 2500);
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
+      return;
     }
 
-    return () => {
-      if (intervalTimer) clearInterval(intervalTimer);
-      if (delayTimeout) clearTimeout(delayTimeout);
-      if (idleId !== null && typeof window !== "undefined" && "cancelIdleCallback" in window) {
-        (window as unknown as { cancelIdleCallback: (id: number) => void }).cancelIdleCallback(idleId);
+    const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const updatePreference = () => {
+      const reduced = mediaQuery.matches;
+      setPrefersReducedMotion(reduced);
+      if (reduced) {
+        setIndex(0);
+        setHasRotated(false);
       }
     };
-  }, [words, interval]);
+
+    updatePreference();
+    mediaQuery.addEventListener("change", updatePreference);
+    return () => mediaQuery.removeEventListener("change", updatePreference);
+  }, []);
+
+  useEffect(() => {
+    if (prefersReducedMotion || !words || words.length <= 1) {
+      return;
+    }
+
+    const timer = setInterval(() => {
+      setHasRotated(true);
+      setIndex((prev) => (prev + 1) % words.length);
+    }, interval);
+
+    return () => clearInterval(timer);
+  }, [words, interval, prefersReducedMotion]);
+
+  if (!words || words.length === 0) {
+    return null;
+  }
 
   return (
-    <span className={`inline-grid grid-cols-1 grid-rows-1 align-baseline relative overflow-visible ${className}`}>
+    <span
+      className={`inline-grid grid-cols-1 grid-rows-1 align-baseline justify-items-start relative overflow-visible whitespace-nowrap ${className}`}
+      data-rotating-terms={words.join(", ")}
+    >
       {/* Invisible sizer to lock container dimensions to the largest word */}
-      <span className="col-start-1 row-start-1 invisible select-none pointer-events-none" aria-hidden="true">
+      <span
+        className="col-start-1 row-start-1 invisible select-none pointer-events-none"
+        aria-hidden="true"
+      >
         {longestWord}
       </span>
-      <span className="col-start-1 row-start-1 inline-block" style={{ transformOrigin: "bottom center" }}>
-        <AnimatePresence mode="wait" initial={false}>
-          <m.span
-            key={index}
-            initial={hasRotated ? { opacity: 0, y: 20, rotateX: 90 } : false}
-            animate={{ opacity: 1, y: 0, rotateX: 0 }}
-            exit={{ opacity: 0, y: -20, rotateX: -90 }}
-            transition={{ duration: 0.5, ease: "easeInOut" }}
-            className="inline-block"
-            style={{ transformOrigin: "bottom center" }}
-          >
-            {words[index]}
-          </m.span>
-        </AnimatePresence>
+      <span className="col-start-1 row-start-1 inline-block" aria-live="off">
+        {prefersReducedMotion ? (
+          <span className={`inline-block ${wordClassName}`}>{words[0]}</span>
+        ) : (
+          <AnimatePresence mode="wait" initial={false}>
+            <m.span
+              key={words[index]}
+              initial={hasRotated ? { opacity: 0 } : false}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.45, ease: "easeInOut" }}
+              className={`inline-block ${wordClassName}`}
+            >
+              {words[index]}
+            </m.span>
+          </AnimatePresence>
+        )}
       </span>
     </span>
   );
 }
+

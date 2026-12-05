@@ -108,7 +108,7 @@ export default function SocialShare({
         
         {/* Label */}
         <div className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-full bg-[#8B5CF6]/10 text-[#8B5CF6] flex items-center justify-center">
+          <div className="w-8 h-8 rounded-full bg-[#6D28D9]/10 dark:bg-[#8B5CF6]/20 text-[#6D28D9] dark:text-[#C4B5FD] flex items-center justify-center">
             <Share2 size={16} />
           </div>
           <span className="text-sm sm:text-base font-bold text-[#0F172A] dark:text-white tracking-tight">
@@ -124,7 +124,7 @@ export default function SocialShare({
             onClick={handleFacebookShare}
             title="Share on Facebook"
             aria-label="Share on Facebook"
-            className="h-11 px-4 rounded-xl bg-[#1877F2]/10 hover:bg-[#1877F2] text-[#1877F2] hover:text-white border border-[#1877F2]/20 hover:border-[#1877F2] flex items-center gap-2 text-xs sm:text-sm font-semibold transition-all duration-200 active:scale-95 cursor-pointer shadow-xs"
+            className="h-11 px-4 rounded-xl bg-[#1D4ED8]/10 dark:bg-[#3B82F6]/15 hover:bg-[#1D4ED8] dark:hover:bg-[#2563EB] text-[#1D4ED8] dark:text-[#93C5FD] hover:text-white dark:hover:text-white border border-[#1D4ED8]/20 dark:border-[#3B82F6]/30 hover:border-[#1D4ED8] flex items-center gap-2 text-xs sm:text-sm font-semibold transition-all duration-200 active:scale-95 cursor-pointer shadow-xs"
           >
             <Facebook size={16} className="shrink-0" />
             <span>Facebook</span>
@@ -136,7 +136,7 @@ export default function SocialShare({
             onClick={handleLinkedInShare}
             title="Share on LinkedIn"
             aria-label="Share on LinkedIn"
-            className="h-11 px-4 rounded-xl bg-[#0A66C2]/10 hover:bg-[#0A66C2] text-[#0A66C2] hover:text-white border border-[#0A66C2]/20 hover:border-[#0A66C2] flex items-center gap-2 text-xs sm:text-sm font-semibold transition-all duration-200 active:scale-95 cursor-pointer shadow-xs"
+            className="h-11 px-4 rounded-xl bg-[#0A66C2]/10 dark:bg-[#0A66C2]/20 hover:bg-[#0A66C2] text-[#0A66C2] dark:text-[#7DD3FC] hover:text-white dark:hover:text-white border border-[#0A66C2]/20 dark:border-[#38BDF8]/30 hover:border-[#0A66C2] flex items-center gap-2 text-xs sm:text-sm font-semibold transition-all duration-200 active:scale-95 cursor-pointer shadow-xs"
           >
             <Linkedin size={16} className="shrink-0" />
             <span>LinkedIn</span>
@@ -162,7 +162,7 @@ export default function SocialShare({
             onClick={handleWhatsAppShare}
             title="Share on WhatsApp"
             aria-label="Share on WhatsApp"
-            className="h-11 px-4 rounded-xl bg-[#25D366]/10 hover:bg-[#25D366] text-[#25D366] hover:text-white border border-[#25D366]/20 hover:border-[#25D366] flex items-center gap-2 text-xs sm:text-sm font-semibold transition-all duration-200 active:scale-95 cursor-pointer shadow-xs"
+            className="h-11 px-4 rounded-xl bg-[#047857]/10 dark:bg-[#10B981]/15 hover:bg-[#047857] dark:hover:bg-[#34D399] text-[#047857] dark:text-[#34D399] hover:text-white dark:hover:text-[#09090b] border border-[#047857]/20 dark:border-[#10B981]/30 hover:border-[#047857] dark:hover:border-[#34D399] flex items-center gap-2 text-xs sm:text-sm font-semibold transition-all duration-200 active:scale-95 cursor-pointer shadow-xs"
           >
             <MessageCircle size={16} className="shrink-0" />
             <span>WhatsApp</span>
@@ -200,7 +200,7 @@ export default function SocialShare({
               onClick={handleNativeShare}
               title="More Sharing Options"
               aria-label="More Sharing Options"
-              className="h-11 px-4 rounded-xl bg-[#8B5CF6]/10 hover:bg-[#8B5CF6] text-[#8B5CF6] hover:text-white border border-[#8B5CF6]/20 hover:border-[#8B5CF6] flex items-center gap-2 text-xs sm:text-sm font-semibold transition-all duration-200 active:scale-95 cursor-pointer shadow-xs"
+              className="h-11 px-4 rounded-xl bg-[#6D28D9]/10 dark:bg-[#8B5CF6]/15 hover:bg-[#6D28D9] text-[#6D28D9] dark:text-[#C4B5FD] hover:text-white dark:hover:text-white border border-[#6D28D9]/20 dark:border-[#8B5CF6]/30 hover:border-[#6D28D9] flex items-center gap-2 text-xs sm:text-sm font-semibold transition-all duration-200 active:scale-95 cursor-pointer shadow-xs"
             >
               <Share2 size={16} className="shrink-0" />
               <span>More</span>

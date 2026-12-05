@@ -18,12 +18,12 @@ export function CalloutBox({ title, children }: { title: string, children: React
   return (
     <div className="bg-navy/[0.02] p-8 rounded-2xl border border-navy/5 dark:border-white/5 my-10">
       <div className="flex items-center gap-3 mb-4">
-        <div className="w-10 h-10 bg-green/20 rounded-full flex items-center justify-center text-green">
+        <div className="w-10 h-10 bg-[#6D28D9]/15 dark:bg-[#8B5CF6]/20 rounded-full flex items-center justify-center text-[#6D28D9] dark:text-[#A78BFA]">
           <Info size={20} />
         </div>
         <h4 className="text-xl font-bold text-navy dark:text-white m-0 font-sans">{title}</h4>
       </div>
-      <div className="text-navy/80 dark:text-white/80 space-y-4">
+      <div className="text-navy/85 dark:text-white/85 space-y-4">
         {children}
       </div>
     </div>
@@ -36,12 +36,12 @@ export function FAQSection({ faqs }: { faqs: { q: string; a: string }[] }) {
       <h3 className="text-3xl font-bold text-navy dark:text-white mb-10 font-sans">Frequently Asked Questions</h3>
       <div className="space-y-6">
         {faqs.map((faq, i) => (
-          <div key={i} className="bg-white dark:bg-navy p-6 rounded-2xl border border-navy/5 dark:border-white/5 premium-shadow">
+          <div key={i} className="bg-white dark:bg-navy p-6 rounded-2xl border border-navy/10 dark:border-white/10 premium-shadow">
             <h4 className="text-lg font-bold text-navy dark:text-white flex items-start gap-3 mb-3">
-              <HelpCircle className="text-green shrink-0 mt-1" size={20} />
+              <HelpCircle className="text-[#6D28D9] dark:text-[#A78BFA] shrink-0 mt-1" size={20} />
               {faq.q}
             </h4>
-            <p className="text-navy/70 dark:text-white/70 ml-8 mb-0">{faq.a}</p>
+            <p className="text-[#475569] dark:text-white/80 ml-8 mb-0">{faq.a}</p>
           </div>
         ))}
       </div>

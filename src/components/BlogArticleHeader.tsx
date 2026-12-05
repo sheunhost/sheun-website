@@ -47,7 +47,7 @@ export default function BlogArticleHeader({ post }: BlogArticleHeaderProps) {
             </div>
             <div className="text-left">
               <span className="font-semibold text-white block leading-none">Emmanuel Adedayo (Sheun)</span>
-              <span className="text-[11px] text-white/50 block mt-0.5">Shopify Growth Specialist</span>
+              <span className="text-[11px] text-white/75 block mt-0.5">Shopify Growth Specialist</span>
             </div>
           </div>
 

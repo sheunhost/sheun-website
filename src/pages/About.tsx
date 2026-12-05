@@ -7,18 +7,17 @@ import About3DGlobe from "../components/About3DGlobe";
 import { LinkedInIcon, UpworkIcon, GmailIcon } from "../components/icons/SocialIcons";
 
 const timeline = [
-  { year: "2023", title: "Graduated, OAU", desc: "B.Sc. Business Management from Obafemi Awolowo University." },
-  { year: "2023", title: "Shopify Partner", desc: "Officially recognized as a Shopify Partner." },
-  { year: "2024", title: "Started Freelancing", desc: "Started on Upwork, received first 5-star review." },
-  { year: "2024", title: "Top Rated Specialist", desc: "Achieved Top Rated status on Upwork with consistent quality." },
-  { year: "Present", title: "Global Impact", desc: "Building stores for clients worldwide, primarily in the USA." },
+  { year: "2023", title: "B.Sc. Business Management, OAU", desc: "Graduated with B.Sc. Business Management from Obafemi Awolowo University." },
+  { year: "2023", title: "Shopify Partner Ecosystem", desc: "Joined the Shopify Partner program to build and manage custom merchant stores." },
+  { year: "2024", title: "International E-Commerce Practice", desc: "Expanded direct Shopify migration and storefront engineering for remote brands." },
+  { year: "Present", title: "Sheun Hub", desc: "Helping e-commerce businesses migrate to Shopify, build stores, and improve performance across the US, UK, Canada, Australia, and Europe." },
 ];
 
 const skills = [
-  { name: "Shopify Development", level: 95, icon: Code2 },
-  { name: "Dropshipping", level: 92, icon: Zap },
-  { name: "SEO Optimization", level: 85, icon: Rocket },
-  { name: "UI/UX Design", level: 90, icon: Layout },
+  { name: "Shopify Migration & 301 SEO", focus: "Core Specialization", icon: Rocket },
+  { name: "Online Store 2.0 & Liquid", focus: "Storefront Engineering", icon: Code2 },
+  { name: "Maintenance & Troubleshooting", focus: "Technical Support", icon: Zap },
+  { name: "UX & Conversion Optimization", focus: "Store Performance", icon: Layout },
 ];
 
 const tags = [
@@ -40,14 +39,14 @@ export default function About() {
         "@type": "AboutPage",
         "name": "About Sheun Hub - Shopify Partner & SEO Consultant",
         "description": "Learn more about Sheun Hub, a Shopify Partner and remote e-commerce developer helping brands worldwide scale with speed, migrations, and SEO sprints.",
-        "url": "https://sheun.online/about",
+        "url": "https://www.sheun.online/about",
         "mainEntity": {
           "@type": "Person",
           "name": "Emmanuel Adedayo (Sheun)",
           "jobTitle": "Founder & Shopify Developer",
           "image": "https://www.sheun.online/about/sheun-founder.webp",
           "knowsAbout": ["Shopify API", "Liquid Programming", "WooCommerce Migrations", "Shopify SEO Sprints", "Conversion Rate Optimization (CRO)", "UI/UX Design"],
-          "url": "https://sheun.online/about",
+          "url": "https://www.sheun.online/about",
           "sameAs": [
             "https://github.com/sheunhost",
             "https://twitter.com/sheunhub",
@@ -68,36 +67,36 @@ export default function About() {
               transition={{ duration: 0.8 }}
               className="lg:col-span-6 space-y-8"
             >
-              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#6D28D9]/10 border border-[#8B5CF6]/30 text-xs font-bold uppercase tracking-wider text-[#8B5CF6] shadow-sm">
+              <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#6D28D9]/10 border border-[#6D28D9]/30 text-xs font-bold uppercase tracking-wider text-[#6D28D9] dark:text-[#A78BFA] shadow-sm">
                 <Star size={14} className="fill-current" />
                 <span>Shopify Partner & Developer</span>
               </div>
               
               <h1 className="page-h1 font-extrabold text-[#0F172A] dark:text-white tracking-tight">
                 Ecommerce Engineering & <br />
-                <span className="text-[#8B5CF6] italic font-serif font-light">Strategy.</span>
+                <span className="text-[#6D28D9] dark:text-[#A78BFA] italic font-serif font-light">Strategy.</span>
               </h1>
               
-              <p className="text-[#475569] dark:text-white/70 text-lg sm:text-xl font-serif italic max-w-xl leading-relaxed">
-                B.Sc. Business Management graduate from Obafemi Awolowo University (OAU), Shopify Partner, Top-Rated specialist, and dedicated e-commerce technical developer.
+              <p className="text-[#475569] dark:text-white/75 text-lg sm:text-xl font-serif italic max-w-xl leading-relaxed">
+                Sheun Hub helps e-commerce businesses migrate to Shopify, build professionally developed online stores, resolve technical problems, and improve store performance.
               </p>
               
               <div className="grid grid-cols-2 gap-4 pt-2">
                 <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#0F172A] dark:text-white bg-[#F4F4F5] dark:bg-white/5 py-3 px-4 rounded-2xl border border-[#E2E8F0] dark:border-white/10 shadow-sm">
-                  <GraduationCap size={18} className="text-[#8B5CF6] shrink-0" />
+                  <GraduationCap size={18} className="text-[#6D28D9] dark:text-[#A78BFA] shrink-0" />
                   <span>B.Sc. Business Mgmt, OAU</span>
                 </div>
                 <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#0F172A] dark:text-white bg-[#F4F4F5] dark:bg-white/5 py-3 px-4 rounded-2xl border border-[#E2E8F0] dark:border-white/10 shadow-sm">
-                  <CheckCircle2 size={18} className="text-[#8B5CF6] shrink-0" />
+                  <CheckCircle2 size={18} className="text-[#6D28D9] dark:text-[#A78BFA] shrink-0" />
                   <span>Shopify Partner</span>
                 </div>
                 <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#0F172A] dark:text-white bg-[#F4F4F5] dark:bg-white/5 py-3 px-4 rounded-2xl border border-[#E2E8F0] dark:border-white/10 shadow-sm">
-                  <Award size={18} className="text-[#8B5CF6] shrink-0" />
-                  <span>Top Rated Specialist</span>
+                  <Award size={18} className="text-[#6D28D9] dark:text-[#A78BFA] shrink-0" />
+                  <span>Migration & Liquid Focus</span>
                 </div>
                 <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#0F172A] dark:text-white bg-[#F4F4F5] dark:bg-white/5 py-3 px-4 rounded-2xl border border-[#E2E8F0] dark:border-white/10 shadow-sm">
-                  <Globe size={18} className="text-[#8B5CF6] shrink-0" />
-                  <span>Global Client Base</span>
+                  <Globe size={18} className="text-[#6D28D9] dark:text-[#A78BFA] shrink-0" />
+                  <span>International Merchants</span>
                 </div>
               </div>
             </motion.div>
@@ -146,12 +145,12 @@ export default function About() {
         <section className="py-24 bg-[#F8FAFC] dark:bg-navy/90 relative overflow-hidden border-b border-[#E2E8F0] dark:border-white/10">
           <div className="container mx-auto px-6 max-w-7xl relative z-10">
             <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#6D28D9]/10 border border-[#8B5CF6]/30 text-xs font-semibold uppercase tracking-wider text-[#8B5CF6]">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#6D28D9]/10 border border-[#6D28D9]/30 text-xs font-semibold uppercase tracking-wider text-[#6D28D9] dark:text-[#A78BFA]">
                 <Sparkles size={14} />
                 <span>Who We Are & What We Do</span>
               </div>
               <h2 className="text-4xl md:text-5xl font-extrabold text-[#0F172A] dark:text-white tracking-tight">
-                Architecting Modern <span className="text-[#8B5CF6] italic font-serif font-light">Commerce & Systems</span>.
+                Architecting Modern <span className="text-[#6D28D9] dark:text-[#A78BFA] italic font-serif font-light">Commerce & Systems</span>.
               </h2>
             </div>
 
@@ -161,29 +160,29 @@ export default function About() {
                 <div className="lg:col-span-12 space-y-6">
                   <div className="space-y-4 text-[#334155] dark:text-white/80 text-base sm:text-lg leading-relaxed font-sans">
                     <p>
-                      I am Sheun Hub—a B.Sc. Business Management graduate from Obafemi Awolowo University (OAU), a Shopify Partner, and a Top-Rated Specialist. My mission is to bridge high-level commercial strategy with hands-on software engineering. On the e-commerce development front, I simplify technical complexities for ambitious merchants worldwide. Whether crafting bespoke Liquid themes, executing lightning-fast WooCommerce-to-Shopify migrations, or conducting technical SEO sprints, I build store environments designed strictly for rapid loading speeds and frictionless conversion.
+                      Founded by Emmanuel Adedayo (Sheun), a B.Sc. Business Management graduate from Obafemi Awolowo University (OAU) and Shopify Partner, Sheun Hub bridges commercial clarity with hands-on Shopify engineering. We specialize in helping established e-commerce businesses migrate to Shopify, build custom Liquid storefronts, troubleshoot broken theme or app code, and strengthen technical SEO foundations.
                     </p>
                     <p>
-                      Beyond e-commerce engineering, I architect intelligent B2B automation systems that eliminate manual overhead. From custom n8n and Zapier API workflows to AI voice agents, smart chatbots, and full GoHighLevel CRM infrastructure, my solutions turn chaotic business processes into autonomous revenue engines. I don't work in isolation—I lead a curated collective of specialized UI/UX designers, backend developers, and CRM systems architects. Together, our team ensures every project receives dedicated expertise, enterprise-grade precision, and continuous post-launch support.
+                      Working with merchants across the United States, United Kingdom, Canada, Australia, and Europe, we also support workflow automation and CRM systems through our specialized automation portal. Every Shopify project is handled with clear communication, staging-theme testing, and straightforward technical documentation.
                     </p>
                   </div>
 
                   {/* Highlights Grid */}
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4 pt-4 border-t border-[#E2E8F0] dark:border-white/10">
                     <div className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-white/5 border border-[#E2E8F0] dark:border-white/10">
-                      <div className="text-xs font-bold uppercase tracking-wider text-[#8B5CF6] mb-1">Founder</div>
+                      <div className="text-xs font-bold uppercase tracking-wider text-[#6D28D9] dark:text-[#A78BFA] mb-1">Founder</div>
                       <div className="font-bold text-[#0F172A] dark:text-white text-sm">Sheun Hub</div>
                     </div>
                     <div className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-white/5 border border-[#E2E8F0] dark:border-white/10">
-                      <div className="text-xs font-bold uppercase tracking-wider text-[#8B5CF6] mb-1">E-Commerce</div>
+                      <div className="text-xs font-bold uppercase tracking-wider text-[#6D28D9] dark:text-[#A78BFA] mb-1">E-Commerce</div>
                       <div className="font-bold text-[#0F172A] dark:text-white text-sm">Simplified Liquid & Migration</div>
                     </div>
                     <div className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-white/5 border border-[#E2E8F0] dark:border-white/10">
-                      <div className="text-xs font-bold uppercase tracking-wider text-cyan-500 mb-1">Automation</div>
+                      <div className="text-xs font-bold uppercase tracking-wider text-[#0E7490] dark:text-cyan-400 mb-1">Automation</div>
                       <div className="font-bold text-[#0F172A] dark:text-white text-sm">AI Agents & CRM Workflows</div>
                     </div>
                     <div className="p-4 rounded-2xl bg-[#F8FAFC] dark:bg-white/5 border border-[#E2E8F0] dark:border-white/10">
-                      <div className="text-xs font-bold uppercase tracking-wider text-[#8B5CF6] mb-1">Our Team</div>
+                      <div className="text-xs font-bold uppercase tracking-wider text-[#6D28D9] dark:text-[#A78BFA] mb-1">Our Team</div>
                       <div className="font-bold text-[#0F172A] dark:text-white text-sm">Engineers & Designers</div>
                     </div>
                   </div>
@@ -232,24 +231,24 @@ export default function About() {
         <section className="py-24 bg-[#FFFFFF] dark:bg-navy relative overflow-hidden border-b border-[#E2E8F0] dark:border-white/10">
           <div className="container mx-auto px-6 max-w-5xl">
             <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#8B5CF6]">The Journey</span>
+              <span className="text-xs font-bold uppercase tracking-widest text-[#6D28D9] dark:text-[#A78BFA]">The Journey</span>
               <h2 className="text-4xl md:text-5xl font-extrabold text-[#0F172A] dark:text-white tracking-tight">
-                Growth & Milestone <span className="text-[#8B5CF6] italic font-serif font-light">Timeline</span>.
+                Growth & Milestone <span className="text-[#6D28D9] dark:text-[#A78BFA] italic font-serif font-light">Timeline</span>.
               </h2>
             </div>
 
             <div className="space-y-8 relative before:absolute before:inset-0 before:left-4 sm:before:left-1/2 before:-ml-px before:h-full before:w-0.5 before:bg-[#E2E8F0] dark:before:bg-white/10">
               {timeline.map((item, idx) => (
                 <div key={idx} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-                  <div className="flex items-center justify-center w-9 h-9 rounded-full bg-white dark:bg-navy border-2 border-[#8B5CF6] text-[#8B5CF6] shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
+                  <div className="flex items-center justify-center w-9 h-9 rounded-full bg-white dark:bg-navy border-2 border-[#6D28D9] dark:border-[#A78BFA] text-[#6D28D9] dark:text-[#A78BFA] shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
                     <Star size={14} className="fill-current" />
                   </div>
                   <div className="w-[calc(100%-3.5rem)] md:w-[calc(50%-2.5rem)] bg-[#F8FAFC] dark:bg-white/5 p-6 rounded-2xl border border-[#E2E8F0] dark:border-white/10 shadow-sm space-y-2">
                     <div className="flex items-center justify-between space-x-2">
                       <h3 className="font-bold text-[#0F172A] dark:text-white">{item.title}</h3>
-                      <time className="font-serif italic text-xs font-bold text-[#8B5CF6]">{item.year}</time>
+                      <time className="font-serif italic text-xs font-bold text-[#6D28D9] dark:text-[#A78BFA]">{item.year}</time>
                     </div>
-                    <p className="text-xs text-[#475569] dark:text-white/70 leading-relaxed">{item.desc}</p>
+                    <p className="text-xs text-[#475569] dark:text-white/75 leading-relaxed">{item.desc}</p>
                   </div>
                 </div>
               ))}
@@ -263,9 +262,9 @@ export default function About() {
         <section className="py-24 bg-[#F8FAFC] dark:bg-navy/80 relative overflow-hidden border-b border-[#E2E8F0] dark:border-white/10">
           <div className="container mx-auto px-6 max-w-7xl">
             <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
-              <span className="text-xs font-bold uppercase tracking-widest text-[#8B5CF6]">Technical Expertise</span>
+              <span className="text-xs font-bold uppercase tracking-widest text-[#6D28D9] dark:text-[#A78BFA]">Technical Expertise</span>
               <h2 className="text-4xl md:text-5xl font-extrabold text-[#0F172A] dark:text-white tracking-tight">
-                Skills & Core <span className="text-[#8B5CF6] italic font-serif font-light">Stack</span>.
+                Skills & Core <span className="text-[#6D28D9] dark:text-[#A78BFA] italic font-serif font-light">Stack</span>.
               </h2>
             </div>
 
@@ -275,19 +274,13 @@ export default function About() {
                 {skills.map((skill, i) => (
                   <div key={i} className="bg-white dark:bg-white/5 p-6 rounded-2xl border border-[#E2E8F0] dark:border-white/10 shadow-sm space-y-4">
                     <div className="flex items-center justify-between">
-                      <div className="w-10 h-10 bg-[#6D28D9]/10 rounded-xl flex items-center justify-center text-[#8B5CF6]">
+                      <div className="w-10 h-10 bg-[#6D28D9]/10 rounded-xl flex items-center justify-center text-[#6D28D9] dark:text-[#A78BFA]">
                         <skill.icon size={20} />
                       </div>
-                      <span className="text-sm font-bold text-[#0F172A] dark:text-white">{skill.level}%</span>
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#6D28D9] dark:text-[#A78BFA]">{skill.focus}</span>
                     </div>
                     <div>
-                      <h4 className="font-bold text-[#0F172A] dark:text-white text-sm mb-2">{skill.name}</h4>
-                      <div className="w-full h-2 bg-[#E2E8F0] dark:bg-white/10 rounded-full overflow-hidden">
-                        <div 
-                          className="h-full bg-[#8B5CF6] rounded-full"
-                          style={{ width: `${skill.level}%` }}
-                        ></div>
-                      </div>
+                      <h4 className="font-bold text-[#0F172A] dark:text-white text-sm">{skill.name}</h4>
                     </div>
                   </div>
                 ))}
@@ -299,7 +292,7 @@ export default function About() {
                   {tags.map((tag, i) => (
                     <span 
                       key={i} 
-                      className="px-5 py-2.5 bg-[#F4F4F5] dark:bg-white/5 rounded-full text-xs font-bold text-[#0F172A] dark:text-white/80 border border-[#E2E8F0] dark:border-white/10 hover:border-[#8B5CF6] hover:text-[#8B5CF6] transition-all cursor-default"
+                      className="px-5 py-2.5 bg-[#F4F4F5] dark:bg-white/5 rounded-full text-xs font-bold text-[#0F172A] dark:text-white/85 border border-[#E2E8F0] dark:border-white/10 hover:border-[#6D28D9] hover:text-[#6D28D9] dark:hover:border-[#A78BFA] dark:hover:text-[#A78BFA] transition-all cursor-default"
                     >
                       {tag}
                     </span>
@@ -323,9 +316,9 @@ export default function About() {
                 Our Work Method
               </div>
               <h2 className="text-4xl md:text-6xl font-bold text-[#0F172A] dark:text-white tracking-tight">
-                How I <span className="text-[#8B5CF6] italic font-serif font-light">Work</span>.
+                How I <span className="text-[#6D28D9] dark:text-[#A78BFA] italic font-serif font-light">Work</span>.
               </h2>
-              <p className="text-[#475569] dark:text-white/70 text-base sm:text-lg font-serif italic max-w-2xl mx-auto">
+              <p className="text-[#475569] dark:text-white/75 text-base sm:text-lg font-serif italic max-w-2xl mx-auto">
                 No agency layers, no delays. I combine business strategy with high-end development.
               </p>
             </div>
@@ -343,15 +336,15 @@ export default function About() {
                   className="p-8 bg-[#F8FAFC] dark:bg-white/5 border border-[#E2E8F0] dark:border-white/10 rounded-3xl space-y-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
                 >
                   <div className="space-y-4">
-                    <div className="w-12 h-12 bg-[#6D28D9]/10 rounded-2xl flex items-center justify-center text-[#8B5CF6]">
+                    <div className="w-12 h-12 bg-[#6D28D9]/10 rounded-2xl flex items-center justify-center text-[#6D28D9] dark:text-[#A78BFA]">
                       <card.icon size={24} className={card.icon === Star ? "fill-current" : ""} />
                     </div>
                     <div className="space-y-2">
                       <h3 className="text-xl font-bold text-[#0F172A] dark:text-white tracking-tight">{card.title}</h3>
-                      <p className="text-[#475569] dark:text-white/70 text-xs leading-relaxed">{card.desc}</p>
+                      <p className="text-[#475569] dark:text-white/75 text-xs leading-relaxed">{card.desc}</p>
                     </div>
                   </div>
-                  <div className="pt-4 border-t border-[#E2E8F0] dark:border-white/10 flex items-center gap-2 text-[10px] font-bold text-[#8B5CF6] uppercase tracking-widest">
+                  <div className="pt-4 border-t border-[#E2E8F0] dark:border-white/10 flex items-center gap-2 text-[10px] font-bold text-[#6D28D9] dark:text-[#A78BFA] uppercase tracking-widest">
                     <span>Phase 0{i+1}</span>
                     <div className="h-px bg-[#E2E8F0] dark:bg-white/10 flex-grow"></div>
                   </div>
@@ -375,19 +368,19 @@ export default function About() {
               transition={{ duration: 0.8 }}
               className="space-y-10"
             >
-              <span className="text-xs font-bold uppercase tracking-widest text-[#8B5CF6]">Let's Work Together</span>
+              <span className="text-xs font-bold uppercase tracking-widest text-[#A78BFA]">Let's Work Together</span>
               <h2 className="text-5xl md:text-7xl font-extrabold text-white tracking-tight leading-tight">
                 Ready to build <br />
-                <span className="text-[#8B5CF6] underline decoration-[#8B5CF6]/20 underline-offset-8 italic font-serif font-light">your vision?</span>
+                <span className="text-[#A78BFA] underline decoration-[#A78BFA]/30 underline-offset-8 italic font-serif font-light">your vision?</span>
               </h2>
-              <p className="text-[#a1a1aa] text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed">
+              <p className="text-[#CBD5E1] text-lg sm:text-xl max-w-2xl mx-auto leading-relaxed">
                 I am currently accepting new projects for ambitious merchants worldwide. Let's build a store that crushes metrics.
               </p>
               
               <div className="flex flex-col sm:flex-row items-center justify-center gap-6 pt-4">
                 <Link 
                   to="/apply" 
-                  className="w-full sm:w-auto px-8 py-5 rounded-2xl bg-[#6D28D9] hover:bg-[#8B5CF6] text-white font-bold text-lg shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2"
+                  className="w-full sm:w-auto px-8 py-5 rounded-2xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white font-bold text-lg shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2"
                 >
                   Apply to Work with Sheun Hub
                   <ArrowRight size={20} />

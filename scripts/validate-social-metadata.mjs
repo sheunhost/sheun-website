@@ -34,7 +34,19 @@ const testRoutes = [
   { route: '/contact', expectedType: 'website', isBlog: false, name: 'Contact' },
   { route: '/services/speed', expectedType: 'website', isBlog: false, name: 'Shopify Speed Service' },
   { route: '/services/seo', expectedType: 'website', isBlog: false, name: 'Shopify SEO Service' },
-  { route: '/services/cro', expectedType: 'website', isBlog: false, name: 'Shopify CRO Service' }
+  { route: '/services/cro', expectedType: 'website', isBlog: false, name: 'Shopify CRO Service' },
+  { route: '/shopify-migration', expectedType: 'website', isBlog: false, name: 'Shopify Migration Hub' },
+  { route: '/shopify-migration/woocommerce-to-shopify', expectedType: 'website', isBlog: false, name: 'WooCommerce to Shopify Migration' },
+  { route: '/shopify-migration/wix-to-shopify', expectedType: 'website', isBlog: false, name: 'Wix to Shopify Migration' },
+  { route: '/shopify-migration/wordpress-to-shopify', expectedType: 'website', isBlog: false, name: 'WordPress to Shopify Migration' },
+  { route: '/shopify-migration/squarespace-to-shopify', expectedType: 'website', isBlog: false, name: 'Squarespace to Shopify Migration' },
+  { route: '/shopify-migration/etsy-to-shopify', expectedType: 'website', isBlog: false, name: 'Etsy to Shopify Migration' },
+  { route: '/shopify-development', expectedType: 'website', isBlog: false, name: 'Shopify Development Category' },
+  { route: '/shopify-maintenance', expectedType: 'website', isBlog: false, name: 'Shopify Maintenance Category' },
+  { route: '/shopify-optimization', expectedType: 'website', isBlog: false, name: 'Shopify Optimization Category' },
+  { route: '/marketing-retention', expectedType: 'website', isBlog: false, name: 'Marketing & Retention Category' },
+  { route: '/services/app-conflicts', expectedType: 'website', isBlog: false, name: 'Shopify App Conflict Resolution' },
+  { route: '/blog/prepare-ecommerce-store-for-2027', expectedType: 'article', isBlog: false, name: 'Prepare Your E-commerce Store for 2027' }
 ];
 
 function extractTag(html, regex) {

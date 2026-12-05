@@ -19,14 +19,8 @@
   --color-muted: #71717a; /* Zinc 500 */
   --color-light: #f4f4f5; /* Zinc 100 */
 
-  --animate-marquee: marquee 25s linear infinite;
   --animate-float: float 6s ease-in-out infinite;
   --animate-spin-slow: spin 20s linear infinite;
-
-  @keyframes marquee {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
-  }
 
   @keyframes float {
     0%, 100% { transform: translateY(0); }
@@ -62,7 +56,15 @@
   }
 
   label {
-    @apply text-navy/80 font-semibold text-sm;
+    @apply text-[#1E293B] dark:text-white/90 font-semibold text-sm;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    @apply outline-2 outline-offset-2 outline-[#A78BFA];
   }
 }
 

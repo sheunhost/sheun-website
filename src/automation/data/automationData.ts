@@ -93,7 +93,7 @@ export const AUTOMATION_SERVICES: AutomationService[] = [
         sectionTitle: "Reengineering Modern Business Infrastructure with Generative Intelligence",
         paragraphs: [
           "Traditional process automation relied heavily on hardcoded rule sets. If a client submitted a PDF form with slightly modified formatting, or sent an email with nuanced phrasing, the entire automation would break, forcing staff back into manual data entry. AI Workflow Automation solves this fundamental limitation by combining robust middleware with generative AI intelligence.",
-          "By deploying self-correcting AI pipelines, your organization can turn messy real-world inputs—such as scanned physical documents, natural language emails, WhatsApp audio transcriptions, and raw webhooks—into pristine, structured database records in real time. This means your operational speed is no longer bounded by human processing bandwidth."
+          "By deploying self-correcting AI pipelines, your organization can turn messy real-world inputs (such as scanned physical documents, natural language emails, WhatsApp audio transcriptions, and raw webhooks) into pristine, structured database records in real time. This means your operational speed is no longer bounded by human processing bandwidth."
         ],
         keyTakeaways: [
           "Replaces static, fragile automation scripts with adaptive, context-aware AI agents.",
@@ -180,7 +180,7 @@ export const AUTOMATION_SERVICES: AutomationService[] = [
     heroHeadline: "Custom AI Chatbots That Answer Questions, Qualify Leads & Book Appointments",
     heroSubheadline: "Move beyond useless rule-based decision tree bots. We build custom conversational AI assistants trained on your knowledge base, documentation, and product catalog that interact naturally in 50+ languages.",
     iconName: "Bot",
-    overview: "Legacy website chatbots with static decision trees frustrate visitors and bounce qualified leads. Modern buyers demand immediate, human-grade answers to technical questions. Sheun Automation designs custom AI Chatbots powered by LLMs (OpenAI GPT-4, Gemini Pro, Claude 3.5) integrated directly into your business database. Our chatbots don't just chat—they execute real operational tasks: searching live inventory, querying account balances, scheduling qualified appointments on calendars, updating CRMs, and handing off warm leads to human reps with full conversation transcripts.",
+    overview: "Legacy website chatbots with static decision trees frustrate visitors and bounce qualified leads. Modern buyers demand immediate, human-grade answers to technical questions. Sheun Automation designs custom AI Chatbots powered by LLMs (OpenAI GPT-4, Gemini Pro, Claude 3.5) integrated directly into your business database. Our chatbots don't just chat; they execute real operational tasks: searching live inventory, querying account balances, scheduling qualified appointments on calendars, updating CRMs, and handing off warm leads to human reps with full conversation transcripts.",
     benefits: [
       { title: "24/7 Instant Response", description: "Provide zero-delay support and sales engagement to global visitors in any timezone.", metric: "0s Wait Time" },
       { title: "70% Reduction in Support Tickets", description: "Resolve repetitive customer inquiries automatically without bothering your tier-1 support agents.", metric: "70% Saved" },
@@ -327,7 +327,7 @@ export const AUTOMATION_SERVICES: AutomationService[] = [
     ],
     techStack: ["n8n Enterprise", "Make.com", "Python", "SQL", "Workato", "Zapier Enterprise", "Google Workspace API", "Microsoft Power Automate"],
     faqs: [
-      { question: "How does Business Process Automation differ from basic app integration?", answer: "Basic app integration connects two software tools to pass a single field (e.g. adding a lead form email to Mailchimp). Business Process Automation re-engineers multi-step, multi-department operational flows—including approval rules, document generation, state validation, exception handling, and audit logging." },
+      { question: "How does Business Process Automation differ from basic app integration?", answer: "Basic app integration connects two software tools to pass a single field (e.g. adding a lead form email to an email list). Business Process Automation re-engineers multi-step, multi-department operational flows, including approval rules, document generation, state validation, exception handling, and audit logging." },
       { question: "Will our staff need technical coding knowledge to use the new automated systems?", answer: "No. We build user-friendly interfaces (via Slack bots, web portals, or simple forms) so your team interacts with the system using natural button clicks or form inputs while the automation handles the complex logic behind the scenes." },
       { question: "Can BPA help us maintain compliance and audit logs?", answer: "Yes! Every step executed by our automated pipelines is timestamped, logged, and backed up in secure databases, giving your organization a complete audit trail for financial or legal compliance." },
       { question: "How do we measure the return on investment (ROI) of BPA?", answer: "We calculate ROI based on hours saved per employee, reduction in error rectification costs, faster invoice collection cycles, and eliminated software license redundancies. Most clients achieve 100% payback within 60 to 90 days." }
@@ -448,7 +448,7 @@ export const AUTOMATION_SERVICES: AutomationService[] = [
       { question: "Why are our emails going to the Promotions tab or Spam folder?", answer: "Spam filtering occurs due to improper DNS setup (missing SPF, DKIM, DMARC records), poor domain reputation, spam trigger words, or sending to inactive email addresses. We perform complete technical deliverability repairs and IP warming protocols to restore primary inbox placement." },
       { question: "Which email platform do you recommend for our business?", answer: "For E-commerce, we recommend Klaviyo for deep Shopify/WooCommerce integration. For B2B services and agencies, we recommend GoHighLevel or ActiveCampaign for multi-channel CRM capabilities." },
       { question: "How many automated email flows do we need?", answer: "We recommend starting with 5 core automated flows: 1. Welcome Nurture Series, 2. Abandoned Cart/Form Recovery, 3. Post-Purchase Thank You & Upsell, 4. Re-engagement Win-Back, and 5. Lead Scoring Alert Sequence." },
-      { question: "Can you write the email copy and design the templates for us?", answer: "Yes! Our team includes conversion copywriters and UI designers who handle everything—from writing high-converting headlines to designing mobile-optimized templates." }
+      { question: "Can you write the email copy and design the templates for us?", answer: "Yes! Our team includes conversion copywriters and UI designers who handle everything, from writing high-converting headlines to designing mobile-optimized templates." }
     ],
     detailedContent: [
       {

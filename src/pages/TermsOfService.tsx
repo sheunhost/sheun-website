@@ -12,7 +12,7 @@ export default function TermsOfService() {
         <div className="container mx-auto px-6 relative z-10">
           <div className="max-w-4xl space-y-8">
             <h1 className="text-5xl md:text-7xl font-bold text-white tracking-tighter">
-              Terms of <span className="italic font-serif font-light text-white/40">Service</span>
+              Terms of <span className="italic font-serif font-light text-white/75">Service</span>
             </h1>
             <p className="text-white/60 text-xl leading-relaxed">
               Effective Date: April 2026. Please read these terms carefully before engaging Sheun Hub.
@@ -28,12 +28,12 @@ export default function TermsOfService() {
               <div className="bg-light dark:bg-white/5 p-8 rounded-2xl sticky top-32 border border-transparent dark:border-white/10">
                 <h3 className="text-xl font-bold text-navy dark:text-white mb-6">Agreement Overview</h3>
                 <ul className="space-y-4">
-                  <li><a href="#acceptance" className="text-navy/60 dark:text-white/60 hover:text-green font-medium transition-colors">1. Acceptance</a></li>
-                  <li><a href="#services" className="text-navy/60 dark:text-white/60 hover:text-green font-medium transition-colors">2. Services</a></li>
-                  <li><a href="#responsibilities" className="text-navy/60 dark:text-white/60 hover:text-green font-medium transition-colors">3. Responsibilities</a></li>
-                  <li><a href="#payments" className="text-navy/60 dark:text-white/60 hover:text-green font-medium transition-colors">4. Payments</a></li>
-                  <li><a href="#ip" className="text-navy/60 dark:text-white/60 hover:text-green font-medium transition-colors">5. Intellectual Property</a></li>
-                  <li><a href="#liability" className="text-navy/60 dark:text-white/60 hover:text-green font-medium transition-colors">6. Liability</a></li>
+                  <li><a href="#acceptance" className="text-[#334155] dark:text-white/75 hover:text-[#6D28D9] dark:hover:text-[#A78BFA] font-medium transition-colors">1. Acceptance</a></li>
+                  <li><a href="#services" className="text-[#334155] dark:text-white/75 hover:text-[#6D28D9] dark:hover:text-[#A78BFA] font-medium transition-colors">2. Services</a></li>
+                  <li><a href="#responsibilities" className="text-[#334155] dark:text-white/75 hover:text-[#6D28D9] dark:hover:text-[#A78BFA] font-medium transition-colors">3. Responsibilities</a></li>
+                  <li><a href="#payments" className="text-[#334155] dark:text-white/75 hover:text-[#6D28D9] dark:hover:text-[#A78BFA] font-medium transition-colors">4. Payments</a></li>
+                  <li><a href="#ip" className="text-[#334155] dark:text-white/75 hover:text-[#6D28D9] dark:hover:text-[#A78BFA] font-medium transition-colors">5. Intellectual Property</a></li>
+                  <li><a href="#liability" className="text-[#334155] dark:text-white/75 hover:text-[#6D28D9] dark:hover:text-[#A78BFA] font-medium transition-colors">6. Liability</a></li>
                 </ul>
               </div>
             </div>
@@ -111,8 +111,8 @@ export default function TermsOfService() {
               </div>
 
               <div className="mt-16 pt-8 border-t border-navy/10 dark:border-white/10 text-center">
-                <p className="text-navy/60 dark:text-white/60 italic font-serif">
-                  For legal inquiries or clarifications on these terms, contact <a href="mailto:sheunhost@gmail.com" className="text-green font-bold px-1 hover:underline">sheunhost@gmail.com</a>.
+                <p className="text-[#475569] dark:text-white/75 italic font-serif">
+                  For legal inquiries or clarifications on these terms, contact <a href="mailto:sheunhost@gmail.com" className="text-[#6D28D9] dark:text-[#A78BFA] font-bold px-1 hover:underline">sheunhost@gmail.com</a>.
                 </p>
               </div>
             </div>

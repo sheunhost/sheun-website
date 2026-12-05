@@ -4,11 +4,13 @@ import {
 } from "lucide-react";
 import AutomationPageWrapper from "../components/AutomationPageWrapper";
 import { openCalendlyPopup } from "../../lib/utils";
+import { submitWeb3Form, isValidEmail, trackFormConversion } from "../../lib/formSubmit";
 
 export default function AutomationContact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
   const [formData, setFormData] = useState({
     fullName: "",
@@ -46,45 +48,58 @@ export default function AutomationContact() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    setIsSubmitting(true);
+    if (isSubmitting) return;
+
+    const fullName = formData.fullName.trim();
+    const email = formData.email.trim();
+    const companyName = formData.companyName.trim();
+
+    const newErrors: Record<string, string> = {};
+    if (fullName.length < 2) {
+      newErrors.fullName = "Please enter your full name.";
+    }
+    if (!isValidEmail(email)) {
+      newErrors.email = "Please enter a valid work email address.";
+    }
+    if (companyName.length < 2) {
+      newErrors.companyName = "Please enter your company name.";
+    }
+
+    setFieldErrors(newErrors);
     setErrorMessage(null);
+    if (Object.keys(newErrors).length > 0) {
+      setErrorMessage("Please complete the highlighted required fields.");
+      return;
+    }
 
-    const data = new FormData();
-    data.append("access_key", "c0573f7d-6191-4374-bc31-ee70ee9fa226");
-    data.append("from_name", "Sheun Hub Automation Division");
-    data.append("subject", `New Automation Project Intake: ${formData.fullName} (${formData.companyName})`);
-    data.append("name", formData.fullName);
-    data.append("email", formData.email);
-    data.append("company", formData.companyName);
-    data.append("phone", formData.phone);
-    data.append("industry", formData.industry);
-    data.append("budget_tier", formData.budget);
-    data.append("selected_services", formData.selectedServices.join(", ") || "General Systems Architecture");
-    data.append("current_stack", formData.currentStack);
-    data.append("message", formData.message);
+    setIsSubmitting(true);
 
-    try {
-      // 1. Submit to Web3Forms
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        body: data
-      });
-      const result = await response.json();
+    const servicesSummary = formData.selectedServices.join(", ") || "General Systems Architecture";
+    const formattedMessage = `NEW AUTOMATION PROJECT INTAKE - SHEUN HUB\n\nFull Name: ${fullName}\nWork Email: ${email}\nCompany Name: ${companyName}\nPhone: ${formData.phone.trim() || "Not provided"}\nIndustry: ${formData.industry}\nBudget Tier: ${formData.budget}\nInterested Capabilities: ${servicesSummary}\nCurrent Software Stack: ${formData.currentStack.trim() || "Not specified"}\n\nProject Overview & Bottleneck:\n${formData.message.trim() || "No additional notes provided"}`;
 
-      if (result.success) {
-        // Google Ads Conversion Tracking
-        if (typeof (window as any).gtag !== 'undefined') {
-          (window as any).gtag('event', 'conversion', {'send_to': 'AW-18133653660/tyjNCN6l37IcEJyx5sZD'});
-        }
-
-        setIsSuccess(true);
-      } else {
-        setErrorMessage(result.message || "Failed to submit request. Please try again or book via our calendar.");
+    const result = await submitWeb3Form({
+      subject: `New Automation Project Intake: ${fullName} (${companyName})`,
+      fromName: "Sheun Hub Automation Division",
+      name: fullName,
+      email,
+      message: formattedMessage,
+      fields: {
+        company: companyName,
+        phone: formData.phone.trim() || "Not provided",
+        industry: formData.industry,
+        budget_tier: formData.budget,
+        selected_services: servicesSummary,
+        current_stack: formData.currentStack.trim() || "Not specified"
       }
-    } catch (err: any) {
-      setErrorMessage("Network error. Please book directly through our calendar or email hello@sheun.online.");
-    } finally {
-      setIsSubmitting(false);
+    });
+
+    setIsSubmitting(false);
+
+    if (result.success) {
+      trackFormConversion();
+      setIsSuccess(true);
+    } else {
+      setErrorMessage(result.message);
     }
   };
 
@@ -212,8 +227,11 @@ export default function AutomationContact() {
                       Thank you, {formData.fullName}. Our lead systems architect has received your details and will deliver a personalized scoping review to <strong>{formData.email}</strong> shortly.
                     </p>
                     <button
+                      type="button"
                       onClick={() => {
                         setIsSuccess(false);
+                        setErrorMessage(null);
+                        setFieldErrors({});
                         setFormData({
                           fullName: "",
                           email: "",
@@ -226,84 +244,107 @@ export default function AutomationContact() {
                           message: ""
                         });
                       }}
-                      className="px-6 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200"
+                      className="px-6 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200 cursor-pointer"
                     >
                       Submit Another Scope
                     </button>
                   </div>
                 ) : (
-                  <form onSubmit={handleSubmit} className="space-y-6">
+                  <form onSubmit={handleSubmit} noValidate className="space-y-6">
                     {errorMessage && (
-                      <div className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-mono">
+                      <div role="alert" className="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-mono">
                         {errorMessage}
                       </div>
                     )}
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       <div>
-                        <label className="block text-xs font-mono font-bold text-slate-700 uppercase mb-1.5">
+                        <label htmlFor="auto-contact-name" className="block text-xs font-mono font-bold text-slate-700 uppercase mb-1.5">
                           Full Name *
                         </label>
                         <input
+                          id="auto-contact-name"
                           type="text"
                           required
+                          aria-invalid={Boolean(fieldErrors.fullName)}
                           value={formData.fullName}
-                          onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                          onChange={(e) => {
+                            setFormData({ ...formData, fullName: e.target.value });
+                            if (fieldErrors.fullName) setFieldErrors(prev => ({ ...prev, fullName: "" }));
+                            if (errorMessage) setErrorMessage(null);
+                          }}
                           placeholder="e.g. Rachel Chen"
-                          className="w-full bg-slate-50 border border-[#CBD5E1] rounded-xl px-4 py-3 text-sm text-[#0F172A] focus:outline-none focus:border-cyan-500 focus:bg-white"
+                          className={`w-full bg-slate-50 border ${fieldErrors.fullName ? "border-rose-500" : "border-[#CBD5E1]"} rounded-xl px-4 py-3 text-sm text-[#0F172A] placeholder:text-slate-500 focus:outline-none focus:border-cyan-500 focus:bg-white`}
                         />
+                        {fieldErrors.fullName && <p className="text-rose-600 text-xs mt-1">{fieldErrors.fullName}</p>}
                       </div>
 
                       <div>
-                        <label className="block text-xs font-mono font-bold text-slate-700 uppercase mb-1.5">
+                        <label htmlFor="auto-contact-email" className="block text-xs font-mono font-bold text-slate-700 uppercase mb-1.5">
                           Work Email *
                         </label>
                         <input
+                          id="auto-contact-email"
                           type="email"
                           required
+                          aria-invalid={Boolean(fieldErrors.email)}
                           value={formData.email}
-                          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                          onChange={(e) => {
+                            setFormData({ ...formData, email: e.target.value });
+                            if (fieldErrors.email) setFieldErrors(prev => ({ ...prev, email: "" }));
+                            if (errorMessage) setErrorMessage(null);
+                          }}
                           placeholder="rachel@company.com"
-                          className="w-full bg-slate-50 border border-[#CBD5E1] rounded-xl px-4 py-3 text-sm text-[#0F172A] focus:outline-none focus:border-cyan-500 focus:bg-white"
+                          className={`w-full bg-slate-50 border ${fieldErrors.email ? "border-rose-500" : "border-[#CBD5E1]"} rounded-xl px-4 py-3 text-sm text-[#0F172A] placeholder:text-slate-500 focus:outline-none focus:border-cyan-500 focus:bg-white`}
                         />
+                        {fieldErrors.email && <p className="text-rose-600 text-xs mt-1">{fieldErrors.email}</p>}
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       <div>
-                        <label className="block text-xs font-mono font-bold text-slate-700 uppercase mb-1.5">
+                        <label htmlFor="auto-contact-company" className="block text-xs font-mono font-bold text-slate-700 uppercase mb-1.5">
                           Company Name *
                         </label>
                         <input
+                          id="auto-contact-company"
                           type="text"
                           required
+                          aria-invalid={Boolean(fieldErrors.companyName)}
                           value={formData.companyName}
-                          onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
+                          onChange={(e) => {
+                            setFormData({ ...formData, companyName: e.target.value });
+                            if (fieldErrors.companyName) setFieldErrors(prev => ({ ...prev, companyName: "" }));
+                            if (errorMessage) setErrorMessage(null);
+                          }}
                           placeholder="e.g. Vantage Dental Care"
-                          className="w-full bg-slate-50 border border-[#CBD5E1] rounded-xl px-4 py-3 text-sm text-[#0F172A] focus:outline-none focus:border-cyan-500 focus:bg-white"
+                          className={`w-full bg-slate-50 border ${fieldErrors.companyName ? "border-rose-500" : "border-[#CBD5E1]"} rounded-xl px-4 py-3 text-sm text-[#0F172A] placeholder:text-slate-500 focus:outline-none focus:border-cyan-500 focus:bg-white`}
                         />
+                        {fieldErrors.companyName && <p className="text-rose-600 text-xs mt-1">{fieldErrors.companyName}</p>}
                       </div>
 
                       <div>
-                        <label className="block text-xs font-mono font-bold text-slate-700 uppercase mb-1.5">
+                        <label htmlFor="auto-contact-phone" className="block text-xs font-mono font-bold text-slate-700 uppercase mb-1.5">
                           Phone Number (Optional)
                         </label>
                         <input
+                          id="auto-contact-phone"
                           type="tel"
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                           placeholder="+1 (555) 234-5678"
-                          className="w-full bg-slate-50 border border-[#CBD5E1] rounded-xl px-4 py-3 text-sm text-[#0F172A] focus:outline-none focus:border-cyan-500 focus:bg-white"
+                          className="w-full bg-slate-50 border border-[#CBD5E1] rounded-xl px-4 py-3 text-sm text-[#0F172A] placeholder:text-slate-500 focus:outline-none focus:border-cyan-500 focus:bg-white"
                         />
                       </div>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       <div>
-                        <label className="block text-xs font-mono font-bold text-slate-700 uppercase mb-1.5">
+                        <label htmlFor="auto-contact-industry" className="block text-xs font-mono font-bold text-slate-700 uppercase mb-1.5">
                           Industry Focus
                         </label>
                         <select
+                          id="auto-contact-industry"
                           value={formData.industry}
                           onChange={(e) => setFormData({ ...formData, industry: e.target.value })}
                           className="w-full bg-slate-50 border border-[#CBD5E1] rounded-xl px-4 py-3 text-sm text-[#0F172A] focus:outline-none focus:border-cyan-500 focus:bg-white"
@@ -319,10 +360,11 @@ export default function AutomationContact() {
                       </div>
 
                       <div>
-                        <label className="block text-xs font-mono font-bold text-slate-700 uppercase mb-1.5">
+                        <label htmlFor="auto-contact-budget" className="block text-xs font-mono font-bold text-slate-700 uppercase mb-1.5">
                           Estimated Budget Tier
                         </label>
                         <select
+                          id="auto-contact-budget"
                           value={formData.budget}
                           onChange={(e) => setFormData({ ...formData, budget: e.target.value })}
                           className="w-full bg-slate-50 border border-[#CBD5E1] rounded-xl px-4 py-3 text-sm text-[#0F172A] focus:outline-none focus:border-cyan-500 focus:bg-white"
@@ -337,9 +379,9 @@ export default function AutomationContact() {
 
                     {/* Services Multi-Select Grid */}
                     <div>
-                      <label className="block text-xs font-mono font-bold text-slate-700 uppercase mb-2">
+                      <span className="block text-xs font-mono font-bold text-slate-700 uppercase mb-2">
                         Interested Capabilities (Select all that apply)
-                      </label>
+                      </span>
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         {availableServices.map((service) => {
                           const isSelected = formData.selectedServices.includes(service);
@@ -347,6 +389,7 @@ export default function AutomationContact() {
                             <button
                               type="button"
                               key={service}
+                              aria-pressed={isSelected}
                               onClick={() => handleServiceToggle(service)}
                               className={`p-3 rounded-xl border text-left text-xs font-medium transition-all flex items-center justify-between cursor-pointer ${
                                 isSelected
@@ -367,35 +410,37 @@ export default function AutomationContact() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-mono font-bold text-slate-700 uppercase mb-1.5">
+                      <label htmlFor="auto-contact-stack" className="block text-xs font-mono font-bold text-slate-700 uppercase mb-1.5">
                         Current Software Stack
                       </label>
                       <input
+                        id="auto-contact-stack"
                         type="text"
                         value={formData.currentStack}
                         onChange={(e) => setFormData({ ...formData, currentStack: e.target.value })}
                         placeholder="e.g. GoHighLevel, HubSpot, Shopify, Zapier, Google Workspace"
-                        className="w-full bg-slate-50 border border-[#CBD5E1] rounded-xl px-4 py-3 text-sm text-[#0F172A] focus:outline-none focus:border-cyan-500 focus:bg-white"
+                        className="w-full bg-slate-50 border border-[#CBD5E1] rounded-xl px-4 py-3 text-sm text-[#0F172A] placeholder:text-slate-500 focus:outline-none focus:border-cyan-500 focus:bg-white"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-mono font-bold text-slate-700 uppercase mb-1.5">
+                      <label htmlFor="auto-contact-message" className="block text-xs font-mono font-bold text-slate-700 uppercase mb-1.5">
                         Project Overview &amp; Primary Bottleneck
                       </label>
                       <textarea
+                        id="auto-contact-message"
                         rows={3}
                         value={formData.message}
                         onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                         placeholder="Describe your current manual bottlenecks, volume of inquiries, or system goals..."
-                        className="w-full bg-slate-50 border border-[#CBD5E1] rounded-xl px-4 py-3 text-sm text-[#0F172A] focus:outline-none focus:border-cyan-500 focus:bg-white"
+                        className="w-full bg-slate-50 border border-[#CBD5E1] rounded-xl px-4 py-3 text-sm text-[#0F172A] placeholder:text-slate-500 focus:outline-none focus:border-cyan-500 focus:bg-white"
                       />
                     </div>
 
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full py-4 rounded-2xl bg-gradient-to-r from-cyan-500 via-cyan-600 to-[#6D28D9] text-white font-extrabold text-base hover:opacity-95 shadow-lg shadow-cyan-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                      className="w-full py-4 rounded-2xl bg-gradient-to-r from-cyan-500 via-cyan-600 to-[#6D28D9] text-white font-extrabold text-base hover:opacity-95 shadow-lg shadow-cyan-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                     >
                       <Send className="w-4 h-4" />
                       <span>{isSubmitting ? "Submitting Scoping Form..." : "Submit Project Intake"}</span>

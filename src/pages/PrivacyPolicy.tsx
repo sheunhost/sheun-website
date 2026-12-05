@@ -12,7 +12,7 @@ export default function PrivacyPolicy() {
         <div className="container mx-auto px-6 relative z-10">
           <div className="max-w-4xl space-y-8">
             <h1 className="text-5xl md:text-7xl font-bold text-white tracking-tighter">
-              Privacy <span className="italic font-serif font-light text-white/40">Policy</span>
+              Privacy <span className="italic font-serif font-light text-white/75">Policy</span>
             </h1>
             <p className="text-white/60 text-xl leading-relaxed">
               Effective Date: April 2026. Your privacy is a priority at Sheun Hub.
@@ -28,11 +28,11 @@ export default function PrivacyPolicy() {
               <div className="bg-light dark:bg-white/5 p-8 rounded-2xl sticky top-32 border border-transparent dark:border-white/10">
                 <h3 className="text-xl font-bold text-navy dark:text-white mb-6">Quick Links</h3>
                 <ul className="space-y-4">
-                  <li><a href="#collection" className="text-navy/60 dark:text-white/60 hover:text-green font-medium transition-colors">Information Collection</a></li>
-                  <li><a href="#usage" className="text-navy/60 dark:text-white/60 hover:text-green font-medium transition-colors">How We Use It</a></li>
-                  <li><a href="#sharing" className="text-navy/60 dark:text-white/60 hover:text-green font-medium transition-colors">Information Sharing</a></li>
-                  <li><a href="#security" className="text-navy/60 dark:text-white/60 hover:text-green font-medium transition-colors">Data Security</a></li>
-                  <li><a href="#contact" className="text-navy/60 dark:text-white/60 hover:text-green font-medium transition-colors">Contact Us</a></li>
+                  <li><a href="#collection" className="text-[#334155] dark:text-white/75 hover:text-[#6D28D9] dark:hover:text-[#A78BFA] font-medium transition-colors">Information Collection</a></li>
+                  <li><a href="#usage" className="text-[#334155] dark:text-white/75 hover:text-[#6D28D9] dark:hover:text-[#A78BFA] font-medium transition-colors">How We Use It</a></li>
+                  <li><a href="#sharing" className="text-[#334155] dark:text-white/75 hover:text-[#6D28D9] dark:hover:text-[#A78BFA] font-medium transition-colors">Information Sharing</a></li>
+                  <li><a href="#security" className="text-[#334155] dark:text-white/75 hover:text-[#6D28D9] dark:hover:text-[#A78BFA] font-medium transition-colors">Data Security</a></li>
+                  <li><a href="#contact" className="text-[#334155] dark:text-white/75 hover:text-[#6D28D9] dark:hover:text-[#A78BFA] font-medium transition-colors">Contact Us</a></li>
                 </ul>
               </div>
             </div>
@@ -97,7 +97,7 @@ export default function PrivacyPolicy() {
                   <h2 className="text-3xl font-bold text-navy dark:text-white">5. Contact Us</h2>
                 </div>
                 <p className="leading-relaxed text-lg">
-                  If you have any questions about this Privacy Policy, please contact us at <a href="mailto:sheunhost@gmail.com" className="text-green font-bold">sheunhost@gmail.com</a>. Let's make sure your data is as safe as your business.
+                  If you have any questions about this Privacy Policy, please contact us at <a href="mailto:sheunhost@gmail.com" className="text-[#6D28D9] dark:text-[#A78BFA] font-bold hover:underline">sheunhost@gmail.com</a>. Let's make sure your data is as safe as your business.
                 </p>
               </div>
             </div>

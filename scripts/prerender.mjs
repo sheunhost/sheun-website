@@ -246,155 +246,397 @@ const blogPosts = {
   }
 };
 
+const categoryOverviewPages = {
+  "/shopify-migration": {
+    title: "Shopify Migration Services | WooCommerce, Wix, WordPress, Squarespace & Etsy | Sheun Hub",
+    heading: "Move Your Online Store to Shopify Without Compromising Your Business",
+    description: "Structured Shopify migration services for established merchants moving from WooCommerce, Wix, WordPress, Squarespace, or Etsy with 301 redirect planning and SEO attention.",
+    keywords: "Shopify migration services, WooCommerce to Shopify, Wix to Shopify, WordPress to Shopify, Squarespace to Shopify, Etsy to Shopify, Sheun Hub",
+    type: "website",
+    contentHtml: `
+      <article>
+        <h1>Move Your Online Store to Shopify Without Compromising Your Business</h1>
+        <p>Sheun Hub helps e-commerce businesses migrate products, variations, SKUs, collections, customer records, supported historical orders, pages, and SEO metadata to Shopify.</p>
+        <h2>Platform-Specific Migration Services</h2>
+        <ul>
+          <li><a href="/shopify-migration/woocommerce-to-shopify">WooCommerce to Shopify Migration</a></li>
+          <li><a href="/shopify-migration/wix-to-shopify">Wix to Shopify Migration</a></li>
+          <li><a href="/shopify-migration/wordpress-to-shopify">WordPress to Shopify Migration</a></li>
+          <li><a href="/shopify-migration/squarespace-to-shopify">Squarespace to Shopify Migration</a></li>
+          <li><a href="/shopify-migration/etsy-to-shopify">Etsy to Shopify Migration</a></li>
+        </ul>
+      </article>
+    `
+  },
+  "/shopify-development": {
+    title: "Shopify Store Development & Custom Liquid Services | Sheun Hub",
+    heading: "Shopify Store Development & Custom Storefront Architecture",
+    description: "Online Store 2.0 store builds, dropshipping setups, custom Liquid sections, Shopify Plus engineering, and app integrations by Sheun Hub.",
+    keywords: "Shopify store development, Shopify Liquid developer, Shopify Plus development, Shopify store setup, Sheun Hub",
+    type: "website",
+    contentHtml: `
+      <article>
+        <h1>Shopify Store Development &amp; Custom Storefront Architecture</h1>
+        <p>Build, customize, and structure Shopify storefronts built around Online Store 2.0 best practices and maintainable Liquid code.</p>
+        <ul>
+          <li><a href="/services/setup">Shopify Store Setup</a></li>
+          <li><a href="/services/dropshipping">Dropshipping Store Build</a></li>
+          <li><a href="/services/custom">Custom Shopify Liquid Development</a></li>
+          <li><a href="/services/plus">Shopify Plus Development &amp; Upgrades</a></li>
+          <li><a href="/services/apps">App Configuration &amp; Integrations</a></li>
+        </ul>
+      </article>
+    `
+  },
+  "/shopify-maintenance": {
+    title: "Shopify Maintenance, Bug Fixing & Technical Support | Sheun Hub",
+    heading: "Shopify Maintenance & Technical Store Support",
+    description: "Dependable Shopify bug fixing, theme troubleshooting, app conflict resolution, and ongoing technical support from Sheun Hub.",
+    keywords: "Shopify maintenance, Shopify bug fixing, Shopify theme troubleshooting, Shopify app conflict resolution, Shopify technical support",
+    type: "website",
+    contentHtml: `
+      <article>
+        <h1>Shopify Maintenance &amp; Technical Store Support</h1>
+        <p>Resolve broken Liquid code, theme display bugs, app script conflicts, and recurring technical bottlenecks safely in staging themes.</p>
+        <ul>
+          <li><a href="/services/bug">Shopify Bug Fixing</a></li>
+          <li><a href="/services/theme-troubleshooting">Theme Troubleshooting</a></li>
+          <li><a href="/services/app-conflicts">App Conflict Resolution</a></li>
+          <li><a href="/services/technical-support">Ongoing Technical Store Support</a></li>
+        </ul>
+      </article>
+    `
+  },
+  "/shopify-optimization": {
+    title: "Shopify SEO, Speed & Conversion Optimization | Sheun Hub",
+    heading: "Shopify Growth, SEO & Performance Optimization",
+    description: "Technical Shopify SEO, storefront speed cleanup, and conversion rate UX improvements designed to strengthen visibility and buyer clarity.",
+    keywords: "Shopify SEO, Shopify speed optimization, Shopify CRO, technical Shopify optimization, Sheun Hub",
+    type: "website",
+    contentHtml: `
+      <article>
+        <h1>Shopify Growth, SEO &amp; Performance Optimization</h1>
+        <p>Strengthen organic search foundations, streamline mobile loading behavior, and remove storefront UX friction.</p>
+        <ul>
+          <li><a href="/services/seo">Shopify SEO Optimization</a></li>
+          <li><a href="/services/speed">Shopify Speed &amp; Performance Optimization</a></li>
+          <li><a href="/services/cro">Conversion Rate Optimization (CRO)</a></li>
+          <li><a href="/shopify-seo-sprint">Shopify SEO Sprint</a></li>
+          <li><a href="/shopify-store-audit">Shopify Store Audit</a></li>
+        </ul>
+      </article>
+    `
+  },
+  "/marketing-retention": {
+    title: "E-Commerce Marketing & Customer Retention Systems | Sheun Hub",
+    heading: "E-Commerce Marketing & Customer Retention",
+    description: "Email and SMS lifecycle workflows, paid social campaign alignment, and creator or affiliate retention systems connected cleanly to Shopify.",
+    keywords: "Shopify email marketing, Shopify retention, paid ads storefront alignment, creator affiliate systems",
+    type: "website",
+    contentHtml: `
+      <article>
+        <h1>E-Commerce Marketing &amp; Customer Retention</h1>
+        <p>Support repeat purchases and acquisition funnels once your Shopify storefront foundation, speed, and tracking are in place.</p>
+        <ul>
+          <li><a href="/services/email-marketing">Email &amp; SMS Marketing Automation</a></li>
+          <li><a href="/services/paid-ads">Paid Ads &amp; Social Funnels</a></li>
+          <li><a href="/services/influencer-affiliate">Influencer &amp; Affiliate Systems</a></li>
+        </ul>
+      </article>
+    `
+  }
+};
+
+const migrationPages = {
+  "/shopify-migration/woocommerce-to-shopify": {
+    title: "WooCommerce to Shopify Migration Service | SEO & Data Mapping | Sheun Hub",
+    heading: "WooCommerce to Shopify Migration Built for Established Stores",
+    description: "Move products, variants, customer records, supported historical orders, and mapped 301 URL redirects from WooCommerce to Shopify with Sheun Hub.",
+    keywords: "WooCommerce to Shopify migration, migrate WooCommerce to Shopify, WooCommerce 301 redirects, Sheun Hub",
+    categoryName: "Shopify Migration",
+    categoryPath: "/shopify-migration",
+    contentHtml: `
+      <article>
+        <h1>WooCommerce to Shopify Migration Built for Established Stores</h1>
+        <p>Transition away from plugin maintenance, hosting patches, and fragile WordPress checkout stacks into reliable Shopify architecture with 301 URL mapping and catalog verification.</p>
+        <p><a href="/shopify-migration">Back to Shopify Migration Hub</a> | <a href="/apply?service=woocommerce-to-shopify">Request Migration Quote</a></p>
+      </article>
+    `
+  },
+  "/shopify-migration/wix-to-shopify": {
+    title: "Wix to Shopify Migration Service | Clean OS 2.0 Rebuild | Sheun Hub",
+    heading: "Move From Wix Stores to Scalable Shopify Infrastructure",
+    description: "Migrate products, variants, images, pages, and SEO redirects from Wix to a structured Online Store 2.0 Shopify storefront.",
+    keywords: "Wix to Shopify migration, move Wix store to Shopify, Wix redirect mapping, Sheun Hub",
+    categoryName: "Shopify Migration",
+    categoryPath: "/shopify-migration",
+    contentHtml: `
+      <article>
+        <h1>Move From Wix Stores to Scalable Shopify Infrastructure</h1>
+        <p>Rebuild Wix storefront layouts in clean Online Store 2.0 sections while migrating catalog records and planning 301 redirects for legacy Wix URL paths.</p>
+        <p><a href="/shopify-migration">Back to Shopify Migration Hub</a> | <a href="/apply?service=wix-to-shopify">Request Migration Quote</a></p>
+      </article>
+    `
+  },
+  "/shopify-migration/wordpress-to-shopify": {
+    title: "WordPress to Shopify Migration Service | Content & Store Setup | Sheun Hub",
+    heading: "Transition Your WordPress Site & Content Into Shopify",
+    description: "Move WordPress editorial articles, pages, clean HTML content, and permalink redirects alongside a structured Shopify store build.",
+    keywords: "WordPress to Shopify migration, WordPress permalink redirects Shopify, move WordPress blog to Shopify, Sheun Hub",
+    categoryName: "Shopify Migration",
+    categoryPath: "/shopify-migration",
+    contentHtml: `
+      <article>
+        <h1>Transition Your WordPress Site &amp; Content Into Shopify</h1>
+        <p>Convert WordPress pages, editorial archives, stripped page-builder shortcodes, and permalink rules cleanly into Shopify pages, blogs, and storefront templates.</p>
+        <p><a href="/shopify-migration">Back to Shopify Migration Hub</a> | <a href="/apply?service=wordpress-to-shopify">Request Migration Quote</a></p>
+      </article>
+    `
+  },
+  "/shopify-migration/squarespace-to-shopify": {
+    title: "Squarespace to Shopify Migration Service | Design & Catalog Move | Sheun Hub",
+    heading: "Squarespace to Shopify Migration Preserving Brand Aesthetic",
+    description: "Migrate Squarespace products, digital or physical catalog fields, editorial pages, and 301 redirects to Shopify cleanly.",
+    keywords: "Squarespace to Shopify migration, migrate Squarespace store to Shopify, Squarespace 301 mapping, Sheun Hub",
+    categoryName: "Shopify Migration",
+    categoryPath: "/shopify-migration",
+    contentHtml: `
+      <article>
+        <h1>Squarespace to Shopify Migration Preserving Brand Aesthetic</h1>
+        <p>Keep editorial visual restraint while gaining Shopify inventory logic, multi-currency markets, and scalable e-commerce checkout capabilities.</p>
+        <p><a href="/shopify-migration">Back to Shopify Migration Hub</a> | <a href="/apply?service=squarespace-to-shopify">Request Migration Quote</a></p>
+      </article>
+    `
+  },
+  "/shopify-migration/etsy-to-shopify": {
+    title: "Etsy to Shopify Migration Service | Independent Brand Store | Sheun Hub",
+    heading: "Expand Beyond Etsy Into Your Own Branded Shopify Store",
+    description: "Move Etsy product listings, variation matrices, SKU fields, and images onto an independent Shopify store you own and control.",
+    keywords: "Etsy to Shopify migration, move Etsy shop to Shopify, independent ecommerce brand, Sheun Hub",
+    categoryName: "Shopify Migration",
+    categoryPath: "/shopify-migration",
+    contentHtml: `
+      <article>
+        <h1>Expand Beyond Etsy Into Your Own Branded Shopify Store</h1>
+        <p>Turn marketplace listings and variation matrices into clean Shopify products, collections, and independent customer retention workflows.</p>
+        <p><a href="/shopify-migration">Back to Shopify Migration Hub</a> | <a href="/apply?service=etsy-to-shopify">Request Migration Quote</a></p>
+      </article>
+    `
+  }
+};
+
 const servicePages = {
   "setup": {
-    title: "Shopify Store Setup & Redesign Services | Sheun Hub",
-    heading: "Shopify Store Setup & Complete Store Redesign",
-    description: "Professional Shopify store setup, modern redesigns, and custom theme development tailored for conversions and high-volume sales.",
-    keywords: "Shopify Store Setup, Shopify redesign, Shopify theme customization, professional Shopify developer",
+    title: "Shopify Store Setup Services | Online Store 2.0 | Sheun Hub",
+    heading: "Shopify Store Setup & Complete Launch Readiness",
+    description: "Structured Shopify store setup covering theme implementation, catalog collections, payment and shipping configuration, responsive QA, and launch checks.",
+    keywords: "Shopify Store Setup, Shopify store build, Online Store 2.0 setup, Sheun Hub",
+    categoryName: "Shopify Store Development",
+    categoryPath: "/shopify-development",
     path: "/services/setup"
   },
   "dropshipping": {
-    title: "Shopify Dropshipping Store Builds & Sourcing Setup | Sheun Hub",
-    heading: "High-Converting Shopify Dropshipping Store Builds",
-    description: "Automated dropshipping stores engineered for high conversion rates, fast US/EU suppliers, custom branding, and streamlined order fulfillment.",
-    keywords: "Shopify Dropshipping Store, dropshipping setup, automated Shopify store, Zendrop integration",
+    title: "Shopify Dropshipping Store Build | Sheun Hub",
+    heading: "Structured Shopify Dropshipping Store Builds",
+    description: "Clean Shopify dropshipping storefront architecture with reliable supplier workflow setup, product organization, and clear mobile UX.",
+    keywords: "Shopify Dropshipping Store, dropshipping storefront setup, supplier integration, Sheun Hub",
+    categoryName: "Shopify Store Development",
+    categoryPath: "/shopify-development",
     path: "/services/dropshipping"
   },
-  "migration": {
-    title: "WooCommerce to Shopify Migration Services | Sheun Hub",
-    heading: "WooCommerce to Shopify Migration with Zero SEO Loss",
-    description: "Seamless e-commerce migration from WooCommerce, Magento, or BigCommerce to Shopify with preserved SEO rankings, 301 redirects, and customer data integrity.",
-    keywords: "WooCommerce to Shopify migration, migrate to Shopify, Shopify migration expert, 301 redirect mapping",
-    path: "/services/migration"
-  },
   "custom": {
-    title: "Custom Shopify Liquid Development & Sections | Sheun Hub",
+    title: "Custom Shopify Liquid Development & OS 2.0 Sections | Sheun Hub",
     heading: "Custom Shopify Liquid Theme Development",
-    description: "Bespoke Shopify Liquid development, custom Theme 2.0 sections, Metaobjects, and tailored storefront features without heavy app dependencies.",
-    keywords: "custom Shopify development, Shopify Liquid developer, bespoke Shopify theme sections, custom Shopify code",
+    description: "Custom Shopify Liquid sections, Metaobjects, dynamic product templates, and tailored storefront behavior without unnecessary app bloat.",
+    keywords: "custom Shopify development, Shopify Liquid developer, custom theme sections, Sheun Hub",
+    categoryName: "Shopify Store Development",
+    categoryPath: "/shopify-development",
     path: "/services/custom"
   },
   "plus": {
-    title: "Shopify Plus & Enterprise Engineering | Sheun Hub",
-    heading: "Shopify Plus & Enterprise E-Commerce Engineering",
-    description: "Enterprise-grade Shopify Plus solutions, Checkout Extensibility customizations, custom API integrations, and scalable B2B architecture.",
-    keywords: "Shopify Plus developer, Shopify Plus agency, Checkout Extensibility, Shopify enterprise engineering",
+    title: "Shopify Plus Development & Storefront Upgrades | Sheun Hub",
+    heading: "Shopify Plus Development & Technical Upgrades",
+    description: "Shopify Plus storefront customizations, Checkout Extensibility blocks, international market workflows, and B2B catalog configurations.",
+    keywords: "Shopify Plus developer, Checkout Extensibility, Shopify Plus upgrades, Sheun Hub",
+    categoryName: "Shopify Store Development",
+    categoryPath: "/shopify-development",
     path: "/services/plus"
   },
-  "bug": {
-    title: "Shopify Bug Fixing & Liquid Troubleshooting | Sheun Hub",
-    heading: "Shopify Bug Fixing & Rapid Technical Troubleshooting",
-    description: "Fast, reliable Shopify bug fixes, broken Liquid code repairs, checkout troubleshooting, and layout conflict resolution within 24 hours.",
-    keywords: "Shopify bug fix, fix Shopify code, Shopify developer emergency, Liquid bug fixing",
-    path: "/services/bug"
-  },
-  "seo": {
-    title: "Technical Shopify SEO Services & Organic Growth | Sheun Hub",
-    heading: "Technical Shopify SEO & Search Engine Optimization",
-    description: "Comprehensive Shopify SEO audits, schema structured data implementation, collection page optimization, and organic traffic growth strategies.",
-    keywords: "Shopify SEO services, Shopify SEO expert, technical ecommerce SEO, rank Shopify store",
-    path: "/services/seo"
-  },
-  "cro": {
-    title: "Shopify CRO & Conversion Rate Optimization | Sheun Hub",
-    heading: "Shopify Conversion Rate Optimization (CRO)",
-    description: "Data-driven Shopify CRO audits, A/B testing, checkout funnel optimization, and mobile UX refinements to turn traffic into paying customers.",
-    keywords: "Shopify CRO, Shopify conversion optimization, ecommerce CRO audit, checkout optimization",
-    path: "/services/cro"
-  },
   "apps": {
-    title: "Custom Shopify App Integration & API Middleware | Sheun Hub",
-    heading: "Custom Shopify App Integration & API Middleware",
-    description: "Seamless third-party app installations, API middleware development, ERP/CRM synchronization, and custom webhooks without theme bloat.",
-    keywords: "Shopify app integration, Shopify API developer, custom Shopify webhooks, Shopify private apps",
+    title: "Shopify App Configuration & Integrations | Sheun Hub",
+    heading: "Shopify App Configuration & Storefront Integrations",
+    description: "Clean third-party app selection, configuration, theme integration, and script hygiene so Shopify storefronts stay maintainable.",
+    keywords: "Shopify app configuration, Shopify integrations, storefront apps, Sheun Hub",
+    categoryName: "Shopify Store Development",
+    categoryPath: "/shopify-development",
     path: "/services/apps"
   },
+  "bug": {
+    title: "Shopify Bug Fixing & Code Troubleshooting | Sheun Hub",
+    heading: "Shopify Bug Fixing & Technical Troubleshooting",
+    description: "Targeted diagnosis and repair for broken Liquid code, unresponsive cart drawers, layout regressions, and theme template errors.",
+    keywords: "Shopify bug fixing, fix Shopify Liquid error, Shopify technical repair, Sheun Hub",
+    categoryName: "Shopify Maintenance & Technical Support",
+    categoryPath: "/shopify-maintenance",
+    path: "/services/bug"
+  },
+  "theme-troubleshooting": {
+    title: "Shopify Theme Troubleshooting & Layout Repairs | Sheun Hub",
+    heading: "Shopify Theme Troubleshooting & Mobile Layout Fixes",
+    description: "Resolve broken theme sections, CSS layout shifts, responsive navigation glitches, and Shopify OS 2.0 upgrade regressions safely.",
+    keywords: "Shopify theme troubleshooting, fix Shopify theme layout, Liquid template repair, Sheun Hub",
+    categoryName: "Shopify Maintenance & Technical Support",
+    categoryPath: "/shopify-maintenance",
+    path: "/services/theme-troubleshooting"
+  },
+  "app-conflicts": {
+    title: "Shopify App Conflict Resolution & Script Cleanup | Sheun Hub",
+    heading: "Shopify App Conflict Resolution",
+    description: "Isolate JavaScript collisions, duplicate tracking snippets, and uninstalled app leftovers breaking your Shopify theme or cart behavior.",
+    keywords: "Shopify app conflict resolution, remove leftover Shopify app code, fix storefront JS conflict, Sheun Hub",
+    categoryName: "Shopify Maintenance & Technical Support",
+    categoryPath: "/shopify-maintenance",
+    path: "/services/app-conflicts"
+  },
+  "technical-support": {
+    title: "Ongoing Shopify Technical Support & Store Maintenance | Sheun Hub",
+    heading: "Ongoing Technical Store Support for Shopify",
+    description: "Dependable ongoing Shopify maintenance covering theme updates, QA checks before product drops, template adjustments, and technical support.",
+    keywords: "Shopify ongoing technical support, Shopify maintenance partner, store updates QA, Sheun Hub",
+    categoryName: "Shopify Maintenance & Technical Support",
+    categoryPath: "/shopify-maintenance",
+    path: "/services/technical-support"
+  },
+  "seo": {
+    title: "Technical Shopify SEO Optimization Services | Sheun Hub",
+    heading: "Technical Shopify SEO & Store Search Optimization",
+    description: "Shopify SEO metadata cleanup, structured collection headings, Product schema markup, internal linking, and indexability hygiene.",
+    keywords: "Shopify SEO services, technical Shopify SEO, Shopify metadata cleanup, Sheun Hub",
+    categoryName: "Shopify Growth & Optimization",
+    categoryPath: "/shopify-optimization",
+    path: "/services/seo"
+  },
   "speed": {
-    title: "Shopify Speed Optimization & Core Web Vitals | Sheun Hub",
-    heading: "Shopify Speed Optimization & Core Web Vitals",
-    description: "Achieve sub-1.5s mobile loading times and 90+ Google Lighthouse scores with expert Shopify performance optimization and script pruning.",
-    keywords: "Shopify Speed Optimization, Core Web Vitals Shopify, improve Shopify speed, Shopify pagespeed expert",
+    title: "Shopify Speed & Performance Optimization | Sheun Hub",
+    heading: "Shopify Speed & Performance Cleanup",
+    description: "Audit heavy scripts, clean leftover app snippets, optimize hero and catalog image delivery, and improve Shopify Core Web Vitals.",
+    keywords: "Shopify speed optimization, improve Shopify pagespeed, Core Web Vitals cleanup, Sheun Hub",
+    categoryName: "Shopify Growth & Optimization",
+    categoryPath: "/shopify-optimization",
     path: "/services/speed"
   },
+  "cro": {
+    title: "Shopify Conversion Rate Optimization (CRO) | Sheun Hub",
+    heading: "Shopify Conversion Rate Optimization & UX Refinement",
+    description: "Identify storefront friction points across navigation, product pages, cart drawers, and mobile buying flows with practical UX updates.",
+    keywords: "Shopify CRO, Shopify UX optimization, product page improvements, Sheun Hub",
+    categoryName: "Shopify Growth & Optimization",
+    categoryPath: "/shopify-optimization",
+    path: "/services/cro"
+  },
   "email-marketing": {
-    title: "Shopify Retention Marketing (Email & SMS) | Sheun Hub",
+    title: "Shopify Email & SMS Retention Marketing | Sheun Hub",
     heading: "Shopify Email & SMS Marketing Automation",
-    description: "High-converting Klaviyo email marketing flows, abandoned checkout recovery sequences, and SMS retention funnels to increase customer lifetime value.",
-    keywords: "Shopify email marketing, Klaviyo flows, Shopify SMS marketing, ecommerce retention funnels",
+    description: "Connect lifecycle flows including welcome series, browse abandonment, cart recovery, and post-purchase retention cleanly to Shopify.",
+    keywords: "Shopify email marketing, lifecycle automation, SMS retention Shopify, Sheun Hub",
+    categoryName: "Marketing & Customer Retention",
+    categoryPath: "/marketing-retention",
     path: "/services/email-marketing"
   },
   "paid-ads": {
-    title: "Shopify Paid Ads & Social Funnels | Sheun Hub",
-    heading: "Shopify Paid Ads & Social Acquisition Funnels",
-    description: "High-ROAS Meta Ads, TikTok campaigns, and Google Shopping feed optimization designed specifically for direct-to-consumer Shopify brands.",
-    keywords: "Shopify paid ads, Meta ads for Shopify, TikTok ads ecommerce, Google Shopping Shopify",
+    title: "Shopify Paid Ads & Social Funnel Alignment | Sheun Hub",
+    heading: "Shopify Paid Ads & Social Landing Alignment",
+    description: "Align product feed hygiene, tracking tags, and landing page clarity for paid acquisition campaigns on Shopify.",
+    keywords: "Shopify paid ads alignment, Shopify product feed, landing page UX, Sheun Hub",
+    categoryName: "Marketing & Customer Retention",
+    categoryPath: "/marketing-retention",
     path: "/services/paid-ads"
   },
   "influencer-affiliate": {
-    title: "Shopify Influencer & Affiliate Marketing Systems | Sheun Hub",
-    heading: "Influencer Seeding & Affiliate Marketing Systems",
-    description: "Automated creator seeding pipelines, user-generated content (UGC) workflows, and multi-tier affiliate tracking systems for Shopify stores.",
-    keywords: "Shopify influencer marketing, affiliate tracking Shopify, UGC creator pipeline, ecommerce influencer seeding",
+    title: "Shopify Influencer & Affiliate Retention Systems | Sheun Hub",
+    heading: "Shopify Influencer & Affiliate Systems",
+    description: "Integrate referral codes, affiliate attribution tracking apps, and UGC storefront sections cleanly into your Shopify store.",
+    keywords: "Shopify affiliate system, influencer tracking Shopify, creator UGC Shopify, Sheun Hub",
+    categoryName: "Marketing & Customer Retention",
+    categoryPath: "/marketing-retention",
     path: "/services/influencer-affiliate"
   }
 };
 
 const mainPages = {
   "/": {
-    title: "Shopify Developer & E-Commerce Expert | Sheun Hub",
-    heading: "Shopify Development & E-Commerce Growth by Sheun Hub",
-    description: "Scale your e-commerce brand with Sheun Hub, specialists in high-converting Shopify development, theme customization, and strategic growth.",
-    keywords: "Shopify Developer, Shopify Expert, Shopify Partner, custom Shopify theme, e-commerce development",
+    title: "Shopify Development & E-Commerce Growth | Sheun Hub",
+    heading: "Shopify Development & E-Commerce Growth",
+    description: "Sheun Hub helps businesses build, migrate, optimize, and grow their Shopify stores with custom development, Shopify SEO, store optimization, and ongoing support.",
+    keywords: "Shopify Development, E-Commerce Growth, Shopify Migration, Shopify SEO, Store Optimization, Sheun Hub",
     type: "website"
   },
   "/about": {
-    title: "About Sheun Hub | Shopify Partner & E-Commerce Engineer",
-    heading: "About Sheun Hub and Our E-Commerce Mission",
-    description: "Learn about Sheun Hub, our technical engineering standards, and Emmanuel Adedayo (Sheun), lead Shopify developer and growth engineer.",
-    keywords: "About Sheun Hub, Shopify Partner, Emmanuel Adedayo, Shopify Developer Expert, ecommerce engineer",
+    title: "About Sheun Hub | Shopify Migration & Development Studio",
+    heading: "About Sheun Hub and Lead Developer Emmanuel Adedayo",
+    description: "Learn about Sheun Hub, led by Shopify Partner Emmanuel Adedayo, helping international merchants migrate to Shopify and maintain reliable stores.",
+    keywords: "About Sheun Hub, Emmanuel Adedayo, Shopify Partner, Shopify Migration Specialist",
     type: "website"
   },
   "/services": {
-    title: "Shopify Development & E-Commerce Services | Sheun Hub",
-    heading: "Shopify Development and E-Commerce Services",
-    description: "Explore full-service Shopify store builds, migrations, speed optimization, CRO audits, and retention marketing by Sheun Hub.",
-    keywords: "Shopify services, Shopify store setup, Shopify speed optimization, WooCommerce to Shopify migration",
+    title: "All Shopify Services | 5 Core Categories | Sheun Hub",
+    heading: "Shopify Migration, Development, Maintenance & Optimization Services",
+    description: "Explore all five Shopify service categories from Sheun Hub: Shopify Migration, Store Development, Maintenance and Support, Optimization, and Retention.",
+    keywords: "Shopify services, Shopify migration, Shopify store development, Shopify maintenance, Sheun Hub",
     type: "website"
   },
   "/portfolio": {
-    title: "Shopify Store Portfolio & Case Studies | Sheun Hub",
-    heading: "Shopify Development Portfolio and Proven Results",
-    description: "Case studies and proven store development results delivered for global e-commerce brands by Sheun Hub.",
-    keywords: "Shopify portfolio, Shopify case studies, ecommerce store examples, Shopify developer work",
+    title: "Shopify Storefront Portfolio & Concept Designs | Sheun Hub",
+    heading: "Shopify Storefront Portfolio and Design Case Studies",
+    description: "Storefront designs and architecture concepts built by Sheun Hub across beauty, skincare, apparel, and pet care.",
+    keywords: "Shopify portfolio, Shopify storefront designs, ecommerce examples, Sheun Hub",
     type: "website"
   },
   "/calculator": {
-    title: "Shopify Store ROI & Pricing Calculator | Sheun Hub",
-    heading: "Shopify Project Pricing and Revenue Calculator",
-    description: "Estimate your project investment, revenue projections, and ROI for custom Shopify development with Sheun Hub.",
-    keywords: "Shopify cost calculator, Shopify development price, ecommerce ROI calculator",
+    title: "Shopify Store ROI Calculator | Sheun Hub",
+    heading: "E-Commerce Conversion and Profit Simulator",
+    description: "Explore how conversion rate improvements affect monthly store revenue and net profit projections.",
+    keywords: "Shopify calculator, ecommerce conversion simulator, Sheun Hub",
     type: "website"
   },
   "/apply": {
-    title: "Apply for a Project | Sheun Hub",
-    heading: "Apply to Work with Sheun Hub on Your Shopify Store",
-    description: "Submit your Shopify project specifications and get a tailored proposal from Sheun Hub within 24 hours.",
-    keywords: "hire Shopify developer, apply for Shopify project, Shopify agency quote",
+    title: "Request a Shopify Migration or Development Quote | Sheun Hub",
+    heading: "Request a Project Quote from Sheun Hub",
+    description: "Submit your migration platform, catalog size, or Shopify development brief to receive a tailored proposal from Sheun Hub.",
+    keywords: "Request Shopify Quote, Shopify Migration Quote, Hire Shopify Developer, Sheun Hub",
     type: "website"
   },
   "/blog": {
-    title: "Shopify Tips, Guides & E-Commerce Insights | Sheun Hub",
-    heading: "Shopify Tips, Technical Guides, and E-Commerce Insights",
-    description: "In-depth guides on Shopify speed optimization, dropshipping apps, technical SEO, and conversion optimization from Sheun Hub.",
-    keywords: "Shopify blog, Shopify tips, ecommerce guides, Shopify speed guide, dropshipping apps",
+    title: "Shopify Guides, Migration Checklists & Insights | Sheun Hub",
+    heading: "Shopify Guides, Checklists and Technical Insights",
+    description: "Practical articles on Shopify migration, technical SEO, speed optimization, Shopify settings, and 2027 store readiness from Sheun Hub.",
+    keywords: "Shopify blog, Shopify migration guides, Shopify speed guide, Prepare Your Ecommerce Store for 2027, Sheun Hub",
     type: "blog"
   },
+  "/blog/prepare-ecommerce-store-for-2027": {
+    title: "Prepare Your E-commerce Store for 2027 | Technical Readiness Guide | Sheun Hub",
+    heading: "Prepare Your E-commerce Store for 2027",
+    description: "Technical readiness checklist for e-commerce brands planning a Shopify migration, Online Store 2.0 upgrade, speed cleanup, or international Markets rollout.",
+    keywords: "Prepare Your E-commerce Store for 2027, Shopify migration planning, Online Store 2.0 checklist, Shopify Markets readiness, Sheun Hub",
+    type: "article",
+    contentHtml: `
+      <article>
+        <h1>Prepare Your E-commerce Store for 2027</h1>
+        <p>By Emmanuel Adedayo | Sheun Hub Seasonal Technical Readiness Guide</p>
+        <p>A practical checklist for auditing legacy platform constraints, migrating cleanly to Shopify, upgrading to Online Store 2.0, cleaning leftover scripts, verifying canonicals and structured data, and preparing international shipping and tax settings.</p>
+        <nav>
+          <a href="/shopify-migration">Shopify Migration Hub</a> |
+          <a href="/shopify-development">Shopify Store Development</a> |
+          <a href="/shopify-optimization">Shopify Growth &amp; Optimization</a>
+        </nav>
+      </article>
+    `
+  },
   "/contact": {
-    title: "Contact Sheun Hub | Hire a Shopify Expert",
-    heading: "Get in Touch with Sheun Hub",
-    description: "Get in touch with Sheun Hub for Shopify development, technical store audits, and growth consultation.",
-    keywords: "contact Shopify developer, hire Shopify expert, Sheun Hub contact",
+    title: "Contact Sheun Hub | Shopify Migration & Development Studio",
+    heading: "Contact Sheun Hub",
+    description: "Get in touch with Sheun Hub for Shopify migration quotes, custom store builds, maintenance support, or store audits.",
+    keywords: "contact Shopify developer, Shopify migration quote, Sheun Hub contact",
     type: "website"
   },
   "/privacy-policy": {
@@ -895,20 +1137,19 @@ function generateSchemaForRoute(route, pageInfo, blogPost) {
           "name": "Sheun Hub",
           "url": "https://www.sheun.online",
           "logo": "https://www.sheun.online/logo.png",
-          "image": "https://www.sheun.online/og-image.jpg",
-          "description": "High-converting Shopify development, custom Liquid theme engineering, store migrations, and technical SEO sprints.",
+          "image": "https://www.sheun.online/og-image.png",
+          "description": "Sheun Hub helps e-commerce businesses migrate to Shopify, build professionally developed online stores, resolve technical problems, and improve store performance.",
+          "areaServed": ["US", "GB", "CA", "AU", "EU"],
           "founder": {
             "@type": "Person",
-            "name": "Emmanuel Adedayo (Sheun)",
-            "jobTitle": "Founder & Lead Developer",
+            "name": "Emmanuel Adedayo",
+            "jobTitle": "Shopify Developer & E-Commerce Specialist",
             "url": "https://www.sheun.online/about",
             "sameAs": [
-              "https://github.com/sheunhost",
-              "https://twitter.com/sheunhub",
-              "https://www.linkedin.com/in/sheun-hub-26b876321"
+              "https://www.linkedin.com/in/sheun-hub-26b876321",
+              "https://www.upwork.com/freelancers/~017eb19011cd354946"
             ]
-          },
-          "priceRange": "$$$"
+          }
         },
         {
           "@type": "WebSite",
@@ -920,6 +1161,90 @@ function generateSchemaForRoute(route, pageInfo, blogPost) {
           }
         }
       ]
+    };
+  }
+
+  if (route === '/blog/prepare-ecommerce-store-for-2027') {
+    return {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "@id": `${canonicalUrl}#article`,
+      "headline": pageInfo.heading,
+      "name": pageInfo.title,
+      "description": pageInfo.description,
+      "image": "https://www.sheun.online/og-image.png",
+      "datePublished": "2026-11-15T08:00:00Z",
+      "dateModified": "2026-12-04T08:00:00Z",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": canonicalUrl
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Emmanuel Adedayo",
+        "url": "https://www.sheun.online/about"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Sheun Hub",
+        "url": "https://www.sheun.online",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://www.sheun.online/logo.png"
+        }
+      }
+    };
+  }
+
+  if (categoryOverviewPages[route]) {
+    return {
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      "@id": `${canonicalUrl}#collection`,
+      "url": canonicalUrl,
+      "name": pageInfo.title,
+      "description": pageInfo.description,
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Sheun Hub",
+        "url": "https://www.sheun.online"
+      },
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.sheun.online" },
+          { "@type": "ListItem", "position": 2, "name": "Services", "item": "https://www.sheun.online/services" },
+          { "@type": "ListItem", "position": 3, "name": pageInfo.heading, "item": canonicalUrl }
+        ]
+      }
+    };
+  }
+
+  if (route.startsWith('/shopify-migration/') || route.startsWith('/services/')) {
+    const parentName = pageInfo.categoryName || "Shopify Services";
+    const parentUrl = `https://www.sheun.online${pageInfo.categoryPath || '/services'}`;
+    return {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "@id": `${canonicalUrl}#service`,
+      "name": pageInfo.heading || pageInfo.title,
+      "serviceType": pageInfo.heading || pageInfo.title,
+      "description": pageInfo.description,
+      "url": canonicalUrl,
+      "areaServed": ["US", "GB", "CA", "AU", "EU"],
+      "provider": {
+        "@type": "ProfessionalService",
+        "name": "Sheun Hub",
+        "url": "https://www.sheun.online"
+      },
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.sheun.online" },
+          { "@type": "ListItem", "position": 2, "name": parentName, "item": parentUrl },
+          { "@type": "ListItem", "position": 3, "name": pageInfo.heading || pageInfo.title, "item": canonicalUrl }
+        ]
+      }
     };
   }
 
@@ -937,7 +1262,7 @@ function generateSchemaForRoute(route, pageInfo, blogPost) {
       },
       "url": "https://www.sheun.online/automation",
       "logo": "https://www.sheun.online/logo.png",
-      "image": "https://www.sheun.online/og-image.jpg",
+      "image": "https://www.sheun.online/og-image.png",
       "description": "Custom AI voice agents, GoHighLevel CRM architectures, and automated API pipelines that eliminate manual tasks and scale business operations.",
       "founder": {
         "@type": "Person",
@@ -1052,9 +1377,9 @@ function buildPrerenderedHtml(baseHtmlTemplate, route, pageInfo, blogPost) {
   const canonicalUrl = `https://www.sheun.online${route === '/' ? '' : route}`;
   const title = pageInfo.title;
   const description = pageInfo.description;
-  const keywords = pageInfo.keywords || "Shopify Developer, Shopify Expert, Sheun Hub";
+  const keywords = pageInfo.keywords || "Shopify Developer, Shopify Migration, Sheun Hub";
   const type = blogPost ? "article" : (pageInfo.type || "website");
-  const ogImage = blogPost ? blogPost.image : "https://www.sheun.online/og-image.jpg";
+  const ogImage = blogPost ? blogPost.image : "https://www.sheun.online/og-image.png";
   const schema = generateSchemaForRoute(route, pageInfo, blogPost);
   const jsonLdString = JSON.stringify(schema, null, 2);
 
@@ -1137,11 +1462,6 @@ ${jsonLdString}
     </section>
   `);
 
-  // Load main stylesheet asynchronously to unblock first paint while critical CSS prevents FOUC
-  html = html.replace(
-    /<link rel="stylesheet" crossorigin href="([^"]+)">/i,
-    '<link rel="preload" as="style" href="$1" onload="this.onload=null;this.rel=\'stylesheet\'"><noscript><link rel="stylesheet" href="$1"></noscript>'
-  );
 
   // Prerendered React HTML inside #root generated via react-dom/server
   let prerenderedRootHtml = '';
@@ -1184,7 +1504,17 @@ async function runPrerender() {
     allTargets.push({ route, pageInfo, blogPost });
   }
 
-  // 2. Services
+  // 2. Category Overview Pages
+  for (const [route, pageInfo] of Object.entries(categoryOverviewPages)) {
+    allTargets.push({ route, pageInfo, blogPost: undefined });
+  }
+
+  // 3. Platform Migration Pages
+  for (const [route, pageInfo] of Object.entries(migrationPages)) {
+    allTargets.push({ route, pageInfo, blogPost: undefined });
+  }
+
+  // 4. Individual Service Pages
   for (const [serviceKey, serviceInfo] of Object.entries(servicePages)) {
     allTargets.push({
       route: `/services/${serviceKey}`,

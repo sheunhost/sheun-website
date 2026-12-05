@@ -1,12 +1,14 @@
 import { useState, useEffect, FormEvent } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Calendar, Clock, X, CheckCircle2, Send, Video, ShieldCheck, ExternalLink, ArrowRight } from "lucide-react";
+import { Calendar, Clock, X, CheckCircle2, Send, Video, ShieldCheck, ExternalLink, AlertCircle } from "lucide-react";
+import { submitWeb3Form, isValidEmail, isLikelyValidUrl, trackFormConversion } from "../lib/formSubmit";
 
 export default function DirectCallBookingModal() {
   const [isOpen, setIsOpen] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -26,6 +28,7 @@ export default function DirectCallBookingModal() {
       setIsOpen(true);
       setIsSuccess(false);
       setErrorMsg("");
+      setFieldErrors({});
     };
 
     window.addEventListener("open-call-booking-modal", handleOpen);
@@ -45,8 +48,33 @@ export default function DirectCallBookingModal() {
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setIsSubmitting(true);
+    if (isSubmitting) return;
+
     setErrorMsg("");
+    const newErrors: Record<string, string> = {};
+
+    if (name.trim().length < 2) {
+      newErrors.name = "Please enter your name.";
+    }
+    if (!isValidEmail(email)) {
+      newErrors.email = "Please enter a valid work email.";
+    }
+    if (!isLikelyValidUrl(storeUrl)) {
+      newErrors.storeUrl = "Please enter a valid store URL (e.g. mystore.com).";
+    }
+    if (!date) {
+      newErrors.date = "Please choose a preferred date.";
+    } else if (date < minDate) {
+      newErrors.date = `Please select ${minDate} or a later date.`;
+    }
+
+    setFieldErrors(newErrors);
+    if (Object.keys(newErrors).length > 0) {
+      setErrorMsg("Please fix the highlighted fields before confirming.");
+      return;
+    }
+
+    setIsSubmitting(true);
 
     const submissionDate = new Date().toLocaleString("en-US", {
       dateStyle: "full",
@@ -55,45 +83,31 @@ export default function DirectCallBookingModal() {
 
     const formattedMessage = `NEW FREE 30-MINUTE STRATEGY CALL BOOKING\n\nDuration: 30 Minutes (Free 1-on-1 Session)\nCustomer Name: ${name.trim()}\nWork Email: ${email.trim()}\nShopify Store / Website: ${storeUrl.trim()}\nPreferred Date: ${date}\nPreferred 30-Min Slot: ${timeSlot}\nCall Focus: ${topic}\nProject Notes: ${notes.trim() || "None provided"}\nSubmission Date: ${submissionDate}`;
 
-    const formData = new FormData();
-    formData.append("access_key", "c0573f7d-6191-4374-bc31-ee70ee9fa226");
-    formData.append("subject", `NEW 30-MIN CALL BOOKING: ${name.trim()} (${date})`);
-    formData.append("from_name", "Sheun Hub Direct Call Booking");
-    formData.append("replyto", email.trim());
-    formData.append("Call Duration", "30 Minutes (Free Call)");
-    formData.append("Customer Name", name.trim());
-    formData.append("Work Email", email.trim());
-    formData.append("Shopify Store URL", storeUrl.trim());
-    formData.append("Preferred Call Date", date);
-    formData.append("Preferred 30-Min Slot", timeSlot);
-    formData.append("Call Focus Topic", topic);
-    formData.append("Project Notes", notes.trim() || "None provided");
-    formData.append("message", formattedMessage);
-
-    try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        body: formData
-      });
-      const data = await response.json();
-
-      if (data.success) {
-        setIsSuccess(true);
-        // Google Ads Conversion Tracking
-        if (typeof (window as any).gtag !== "undefined") {
-          (window as any).gtag("event", "conversion", {
-            send_to: "AW-18133653660/tyjNCN6l37IcEJyx5sZD"
-          });
-        }
-      } else {
-        setErrorMsg("Failed to book call. Please try again or reach out to sheunhost@gmail.com directly.");
+    const result = await submitWeb3Form({
+      subject: `NEW 30-MIN CALL BOOKING: ${name.trim()} (${date})`,
+      fromName: "Sheun Hub Direct Call Booking",
+      name: name.trim(),
+      email: email.trim(),
+      message: formattedMessage,
+      fields: {
+        "Call Duration": "30 Minutes (Free Call)",
+        "Customer Name": name.trim(),
+        "Work Email": email.trim(),
+        "Shopify Store URL": storeUrl.trim(),
+        "Preferred Call Date": date,
+        "Preferred 30-Min Slot": timeSlot,
+        "Call Focus Topic": topic,
+        "Project Notes": notes.trim() || "None provided"
       }
-    } catch (err) {
-      console.error("Booking error:", err);
-      // Fallback display success if network glitch on third party
+    });
+
+    setIsSubmitting(false);
+
+    if (result.success) {
       setIsSuccess(true);
-    } finally {
-      setIsSubmitting(false);
+      trackFormConversion();
+    } else {
+      setErrorMsg(result.message);
     }
   };
 
@@ -104,6 +118,8 @@ export default function DirectCallBookingModal() {
     setStoreUrl("");
     setDate("");
     setNotes("");
+    setErrorMsg("");
+    setFieldErrors({});
     setIsOpen(false);
   };
 
@@ -122,6 +138,9 @@ export default function DirectCallBookingModal() {
 
           {/* Modal Container */}
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="booking-modal-title"
             initial={{ opacity: 0, scale: 0.95, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
@@ -133,8 +152,9 @@ export default function DirectCallBookingModal() {
 
             {/* Close Button */}
             <button
+              type="button"
               onClick={() => setIsOpen(false)}
-              className="absolute top-5 right-5 p-2 rounded-full bg-slate-100 dark:bg-white/10 text-slate-500 dark:text-white/70 hover:text-slate-900 dark:hover:text-white transition-colors"
+              className="absolute top-5 right-5 p-2 rounded-full bg-slate-100 dark:bg-white/10 text-slate-500 dark:text-white/70 hover:text-slate-900 dark:hover:text-white transition-colors cursor-pointer"
               aria-label="Close modal"
             >
               <X size={20} />
@@ -146,7 +166,7 @@ export default function DirectCallBookingModal() {
                   <CheckCircle2 size={36} />
                 </div>
                 <div className="space-y-2">
-                  <h3 className="text-2xl font-bold">30-Minute Call Confirmed!</h3>
+                  <h3 id="booking-modal-title" className="text-2xl font-bold">30-Minute Call Confirmed!</h3>
                   <p className="text-slate-600 dark:text-white/70 text-sm max-w-md mx-auto leading-relaxed">
                     Thank you, <span className="font-semibold text-slate-900 dark:text-white">{name || "there"}</span>! Your free 30-minute strategy call request has been received.
                   </p>
@@ -169,100 +189,130 @@ export default function DirectCallBookingModal() {
                 </button>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="space-y-5">
+              <form onSubmit={handleSubmit} noValidate className="space-y-5">
                 {/* Header */}
                 <div className="space-y-1.5 pr-8">
-                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#D946EF]/10 border border-[#D946EF]/20 text-[#D946EF] text-xs font-bold uppercase tracking-wider">
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#A21CAF]/10 dark:bg-[#E879F9]/15 border border-[#A21CAF]/25 dark:border-[#E879F9]/30 text-[#A21CAF] dark:text-[#E879F9] text-xs font-bold uppercase tracking-wider">
                     <Video size={13} />
                     <span>Free 30-Minute Video Call</span>
                   </div>
-                  <h3 className="text-2xl font-bold tracking-tight">Book a Free 30-Minute Strategy Call</h3>
-                  <p className="text-xs sm:text-sm text-slate-600 dark:text-white/60">
+                  <h3 id="booking-modal-title" className="text-2xl font-bold tracking-tight">Book a Free 30-Minute Strategy Call</h3>
+                  <p className="text-xs sm:text-sm text-slate-600 dark:text-white/75">
                     No sign-in or account required. Select your preferred date and 30-minute time slot, and we will send your Google Meet invite directly.
                   </p>
                 </div>
 
                 {errorMsg && (
-                  <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-500 text-xs font-medium">
-                    {errorMsg}
+                  <div role="alert" className="p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 text-xs font-medium flex items-start gap-2">
+                    <AlertCircle size={15} className="shrink-0 mt-0.5" />
+                    <span>{errorMsg}</span>
                   </div>
                 )}
 
                 {/* Name & Email Row */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
-                    <label className="block text-xs font-bold uppercase text-slate-600 dark:text-white/70 mb-1">
+                    <label htmlFor="booking-name" className="block text-xs font-bold uppercase text-slate-600 dark:text-white/70 mb-1">
                       Your Name *
                     </label>
                     <input
+                      id="booking-name"
                       type="text"
                       name="Customer Name"
                       required
+                      aria-invalid={Boolean(fieldErrors.name)}
                       placeholder="e.g. Alex Morgan"
                       value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:border-[#D946EF]"
+                      onChange={(e) => {
+                        setName(e.target.value);
+                        if (fieldErrors.name) setFieldErrors(prev => ({ ...prev, name: "" }));
+                        if (errorMsg) setErrorMsg("");
+                      }}
+                      className={`w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border ${fieldErrors.name ? "border-red-500" : "border-slate-200 dark:border-white/15"} text-sm text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/55 focus:outline-none focus:border-[#A21CAF]`}
                     />
+                    {fieldErrors.name && <p className="text-red-600 dark:text-red-400 text-[11px] mt-1">{fieldErrors.name}</p>}
                   </div>
                   <div>
-                    <label className="block text-xs font-bold uppercase text-slate-600 dark:text-white/70 mb-1">
+                    <label htmlFor="booking-email" className="block text-xs font-bold uppercase text-slate-600 dark:text-white/80 mb-1">
                       Work Email *
                     </label>
                     <input
+                      id="booking-email"
                       type="email"
                       name="Work Email"
                       required
+                      aria-invalid={Boolean(fieldErrors.email)}
                       placeholder="founder@mystore.com"
                       value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:border-[#D946EF]"
+                      onChange={(e) => {
+                        setEmail(e.target.value);
+                        if (fieldErrors.email) setFieldErrors(prev => ({ ...prev, email: "" }));
+                        if (errorMsg) setErrorMsg("");
+                      }}
+                      className={`w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border ${fieldErrors.email ? "border-red-500" : "border-slate-200 dark:border-white/15"} text-sm text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/55 focus:outline-none focus:border-[#A21CAF]`}
                     />
+                    {fieldErrors.email && <p className="text-red-600 dark:text-red-400 text-[11px] mt-1">{fieldErrors.email}</p>}
                   </div>
                 </div>
 
                 {/* Store URL */}
                 <div>
-                  <label className="block text-xs font-bold uppercase text-slate-600 dark:text-white/70 mb-1">
+                  <label htmlFor="booking-store-url" className="block text-xs font-bold uppercase text-slate-600 dark:text-white/80 mb-1">
                     Shopify Store / Website URL *
                   </label>
                   <input
+                    id="booking-store-url"
                     type="text"
                     name="Shopify Store URL"
                     required
+                    aria-invalid={Boolean(fieldErrors.storeUrl)}
                     placeholder="https://mystore.com"
                     value={storeUrl}
-                    onChange={(e) => setStoreUrl(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:border-[#D946EF]"
+                    onChange={(e) => {
+                      setStoreUrl(e.target.value);
+                      if (fieldErrors.storeUrl) setFieldErrors(prev => ({ ...prev, storeUrl: "" }));
+                      if (errorMsg) setErrorMsg("");
+                    }}
+                    className={`w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border ${fieldErrors.storeUrl ? "border-red-500" : "border-slate-200 dark:border-white/15"} text-sm text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/55 focus:outline-none focus:border-[#A21CAF]`}
                   />
+                  {fieldErrors.storeUrl && <p className="text-red-600 dark:text-red-400 text-[11px] mt-1">{fieldErrors.storeUrl}</p>}
                 </div>
 
                 {/* Preferred Date & 30-Minute Time Slot */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                   <div>
-                    <label className="block text-xs font-bold uppercase text-slate-600 dark:text-white/70 mb-1 flex items-center gap-1">
+                    <label htmlFor="booking-date" className="block text-xs font-bold uppercase text-slate-600 dark:text-white/70 mb-1 flex items-center gap-1">
                       <Calendar size={13} className="text-[#FF6B4A]" />
                       <span>Preferred Date *</span>
                     </label>
                     <input
+                      id="booking-date"
                       type="date"
                       name="Preferred Call Date"
                       required
+                      aria-invalid={Boolean(fieldErrors.date)}
                       min={minDate}
                       value={date}
-                      onChange={(e) => setDate(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:border-[#D946EF]"
+                      onChange={(e) => {
+                        setDate(e.target.value);
+                        if (fieldErrors.date) setFieldErrors(prev => ({ ...prev, date: "" }));
+                        if (errorMsg) setErrorMsg("");
+                      }}
+                      className={`w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border ${fieldErrors.date ? "border-red-500" : "border-slate-200 dark:border-white/15"} text-sm text-slate-900 dark:text-white [color-scheme:light] dark:[color-scheme:dark] focus:outline-none focus:border-[#D946EF]`}
                     />
+                    {fieldErrors.date && <p className="text-red-600 dark:text-red-400 text-[11px] mt-1">{fieldErrors.date}</p>}
                   </div>
                   <div>
-                    <label className="block text-xs font-bold uppercase text-slate-600 dark:text-white/70 mb-1 flex items-center gap-1">
+                    <label htmlFor="booking-slot" className="block text-xs font-bold uppercase text-slate-600 dark:text-white/70 mb-1 flex items-center gap-1">
                       <Clock size={13} className="text-[#D946EF]" />
                       <span>Preferred 30-Min Slot *</span>
                     </label>
                     <select
+                      id="booking-slot"
                       name="Preferred 30-Min Slot"
                       value={timeSlot}
                       onChange={(e) => setTimeSlot(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B132B] border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:border-[#D946EF]"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B132B] border border-slate-200 dark:border-white/15 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#D946EF]"
                     >
                       <option value="10:00 - 10:30 UTC (05:00 AM - 05:30 AM EST)">10:00 AM - 10:30 AM UTC</option>
                       <option value="11:00 - 11:30 UTC (06:00 AM - 06:30 AM EST)">11:00 AM - 11:30 AM UTC</option>
@@ -281,37 +331,39 @@ export default function DirectCallBookingModal() {
 
                 {/* Call Focus */}
                 <div>
-                  <label className="block text-xs font-bold uppercase text-slate-600 dark:text-white/70 mb-1">
+                  <label htmlFor="booking-topic" className="block text-xs font-bold uppercase text-slate-600 dark:text-white/70 mb-1">
                     Call Focus / Topics
                   </label>
                   <select
+                    id="booking-topic"
                     name="Call Focus Topic"
                     value={topic}
                     onChange={(e) => setTopic(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B132B] border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:border-[#D946EF]"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-[#0B132B] border border-slate-200 dark:border-white/15 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-[#D946EF]"
                   >
-                    <option value="Shopify SEO & Conversion Optimization">Shopify Technical SEO & Conversion Optimization</option>
+                    <option value="Shopify SEO & Conversion Optimization">Shopify Technical SEO &amp; Conversion Optimization</option>
                     <option value="48-Hour Shopify SEO Sprint">48-Hour Shopify SEO Sprint ($250)</option>
-                    <option value="Custom Liquid Development & Theme Builds">Custom Liquid Development & Theme Builds</option>
+                    <option value="Custom Liquid Development & Theme Builds">Custom Liquid Development &amp; Theme Builds</option>
                     <option value="WooCommerce or Magento to Shopify Migration">Store Migration (WooCommerce / Magento to Shopify)</option>
-                    <option value="Shopify Speed & Core Web Vitals Optimization">Shopify Speed & Core Web Vitals Optimization</option>
-                    <option value="AI Workflow & CRM Business Automation">AI Workflow & CRM Business Automation</option>
-                    <option value="General Consultation & Retainer">General Consultation & Monthly Retainer</option>
+                    <option value="Shopify Speed & Core Web Vitals Optimization">Shopify Speed &amp; Core Web Vitals Optimization</option>
+                    <option value="AI Workflow & CRM Business Automation">AI Workflow &amp; CRM Business Automation</option>
+                    <option value="General Consultation & Retainer">General Consultation &amp; Monthly Retainer</option>
                   </select>
                 </div>
 
                 {/* Brief Notes */}
                 <div>
-                  <label className="block text-xs font-bold uppercase text-slate-600 dark:text-white/70 mb-1">
+                  <label htmlFor="booking-notes" className="block text-xs font-bold uppercase text-slate-600 dark:text-white/70 mb-1">
                     What would you like to achieve? (Optional)
                   </label>
                   <textarea
+                    id="booking-notes"
                     rows={2}
                     name="Project Notes"
                     placeholder="Briefly describe what you would like to discuss during our 30-minute call..."
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
-                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-sm focus:outline-none focus:border-[#D946EF] resize-none"
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/15 text-sm text-slate-900 dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/55 focus:outline-none focus:border-[#D946EF] resize-none"
                   />
                 </div>
 
@@ -319,23 +371,23 @@ export default function DirectCallBookingModal() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-4 rounded-xl bg-gradient-to-r from-[#FF6B4A] via-[#D946EF] to-[#6D28D9] text-white font-bold text-base hover:opacity-95 shadow-lg shadow-[#D946EF]/30 transition-all flex items-center justify-center gap-2 group disabled:opacity-75 disabled:cursor-not-allowed cursor-pointer"
+                  className="w-full py-4 rounded-xl bg-gradient-to-r from-[#C2410C] via-[#A21CAF] to-[#6D28D9] text-white font-bold text-base hover:opacity-95 shadow-lg shadow-[#A21CAF]/30 transition-all flex items-center justify-center gap-2 group disabled:opacity-75 disabled:cursor-not-allowed cursor-pointer"
                 >
                   <span>{isSubmitting ? "Confirming 30-Min Call..." : "Confirm Free 30-Minute Strategy Call"}</span>
                   <Send size={18} className={`transform transition-transform ${isSubmitting ? "animate-pulse" : "group-hover:translate-x-1"}`} />
                 </button>
 
                 {/* Trust Footer with Calendly Alternative Link */}
-                <div className="pt-2 border-t border-slate-200 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500 dark:text-white/60">
+                <div className="pt-2 border-t border-slate-200 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-600 dark:text-white/75">
                   <span className="flex items-center gap-1">
-                    <ShieldCheck size={14} className="text-emerald-500" />
+                    <ShieldCheck size={14} className="text-emerald-600 dark:text-emerald-400" />
                     100% Free 30-Minute Session. No account or login required.
                   </span>
                   <a
                     href="https://calendly.com/sheunhost/30min"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-[#D946EF] hover:underline font-semibold"
+                    className="inline-flex items-center gap-1 text-[#A21CAF] dark:text-[#E879F9] hover:underline font-semibold"
                   >
                     <span>Prefer Calendly link?</span>
                     <ExternalLink size={12} />

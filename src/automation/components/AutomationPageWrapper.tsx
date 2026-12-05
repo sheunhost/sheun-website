@@ -34,7 +34,7 @@ export default function AutomationPageWrapper({
 
   const defaultDesc = description || "Sheun Hub builds intelligent AI workflows, custom GoHighLevel CRMs, AI chatbots, voice agents, and business process automations that scale operations without extra headcount.";
   
-  const defaultImage = image || "https://www.sheun.online/og-image.jpg";
+  const defaultImage = image || "https://www.sheun.online/og-image.png";
   
   const currentPath = canonical || location.pathname;
   const canonicalUrl = `https://www.sheun.online${currentPath === "/" ? "/automation" : currentPath}`;

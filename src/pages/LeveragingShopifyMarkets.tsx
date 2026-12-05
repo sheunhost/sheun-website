@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Clock, Calendar, CheckCircle2, ShieldCheck, Globe, DollarSign, MessageSquare, Send, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useId } from "react";
 import PageWrapper from "../components/PageWrapper";
 import BlogArticleHeader from "../components/BlogArticleHeader";
 import SocialShare from "../components/SocialShare";
@@ -9,29 +9,58 @@ import { generateContentBlocks, faqsData } from "../data/blogExpandedData";
 import { PullQuote, CalloutBox, FAQSection } from "../components/BlogDeepDive";
 import { blogPostsData } from "../data/blogPostsData";
 
+const DEFAULT_COMMENTS = [
+  { name: "Elena R.", text: "Enabling localized price rounding and DDP duties at checkout doubled our European conversion rate in 30 days." }
+];
+
 export default function LeveragingShopifyMarkets({ isEmbedded = false }: { isEmbedded?: boolean }) {
+  const nameInputId = useId();
+  const commentInputId = useId();
   const [comments, setComments] = useState<{name: string, text: string}[]>(() => {
-    const saved = localStorage.getItem('comments_ShopifyMarkets');
-    if (saved) return JSON.parse(saved);
-    return [
-      { name: "Elena R.", text: "Enabling localized price rounding and DDP duties at checkout doubled our European conversion rate in 30 days." }
-    ];
+    try {
+      const saved = localStorage.getItem('comments_ShopifyMarkets');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch {
+      // Ignore malformed storage
+    }
+    return DEFAULT_COMMENTS;
   });
 
   useEffect(() => {
-    localStorage.setItem('comments_ShopifyMarkets', JSON.stringify(comments));
+    try {
+      localStorage.setItem('comments_ShopifyMarkets', JSON.stringify(comments));
+    } catch {
+      // Ignore storage write errors
+    }
   }, [comments]);
 
   const [newComment, setNewComment] = useState("");
   const [commentName, setCommentName] = useState("");
+  const [commentError, setCommentError] = useState<string | null>(null);
+  const [commentSuccess, setCommentSuccess] = useState(false);
 
   const handleAddComment = (e: React.FormEvent) => {
     e.preventDefault();
-    if(newComment.trim() && commentName.trim()) {
-      setComments([...comments, { name: commentName, text: newComment }]);
-      setNewComment("");
-      setCommentName("");
+    const trimmedName = commentName.trim();
+    const trimmedComment = newComment.trim();
+    if (trimmedName.length < 2) {
+      setCommentError("Please enter your name (at least 2 characters).");
+      setCommentSuccess(false);
+      return;
     }
+    if (trimmedComment.length < 3) {
+      setCommentError("Please enter a comment before posting.");
+      setCommentSuccess(false);
+      return;
+    }
+    setComments([...comments, { name: trimmedName, text: trimmedComment }]);
+    setNewComment("");
+    setCommentName("");
+    setCommentError(null);
+    setCommentSuccess(true);
   };
 
   const articleBody = (
@@ -86,7 +115,7 @@ export default function LeveragingShopifyMarkets({ isEmbedded = false }: { isEmb
       {/* Discussion & Comments */}
       <div className="pt-12 mt-12 border-t border-navy/10 dark:border-white/10">
         <div className="flex items-center gap-3 mb-8">
-          <MessageSquare className="w-6 h-6 text-green" />
+          <MessageSquare className="w-6 h-6 text-[#6D28D9] dark:text-[#A78BFA]" />
           <h3 className="text-2xl font-bold text-navy dark:text-white tracking-tight">Discussion ({comments.length})</h3>
         </div>
 
@@ -94,25 +123,35 @@ export default function LeveragingShopifyMarkets({ isEmbedded = false }: { isEmb
           {comments.map((comment, i) => (
             <div key={i} className="bg-light dark:bg-white/5 p-6 rounded-2xl border border-navy/5 dark:border-white/5 space-y-2">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 bg-green/20 text-green rounded-full flex items-center justify-center font-bold text-xs">{comment.name.charAt(0)}</div>
+                <div className="w-8 h-8 bg-[#6D28D9]/15 dark:bg-[#A78BFA]/20 text-[#6D28D9] dark:text-[#A78BFA] rounded-full flex items-center justify-center font-bold text-xs">{comment.name.charAt(0)}</div>
                 <span className="font-bold text-navy dark:text-white text-base">{comment.name}</span>
               </div>
-              <p className="text-navy/70 dark:text-white/70 leading-relaxed text-sm pl-11">{comment.text}</p>
+              <p className="text-navy/75 dark:text-white/75 leading-relaxed text-sm pl-11">{comment.text}</p>
             </div>
           ))}
         </div>
 
-        <form onSubmit={handleAddComment} className="bg-white dark:bg-navy/60 p-6 sm:p-8 rounded-2xl border border-navy/10 dark:border-white/10 space-y-4">
+        <form onSubmit={handleAddComment} noValidate className="bg-white dark:bg-navy/60 p-6 sm:p-8 rounded-2xl border border-navy/10 dark:border-white/10 space-y-4">
           <h4 className="text-lg font-bold text-navy dark:text-white mb-2">Leave a Comment</h4>
           <div>
-            <label className="text-xs font-bold text-navy/50 dark:text-white/50 uppercase tracking-wider block mb-1">Name *</label>
-            <input type="text" required value={commentName} onChange={(e) => setCommentName(e.target.value)} className="w-full bg-light dark:bg-white/5 border border-navy/10 dark:border-white/10 rounded-xl py-3 px-4 focus:border-green outline-none transition-all font-medium text-navy dark:text-white placeholder:text-navy/30 dark:text-white/30 text-sm" placeholder="Your Name" />
+            <label htmlFor={nameInputId} className="text-xs font-bold text-[#475569] dark:text-white/80 uppercase tracking-wider block mb-1">Name *</label>
+            <input id={nameInputId} type="text" required value={commentName} onChange={(e) => { setCommentName(e.target.value); if (commentError) setCommentError(null); if (commentSuccess) setCommentSuccess(false); }} className="w-full bg-light dark:bg-white/5 border border-navy/15 dark:border-white/15 rounded-xl py-3 px-4 focus:border-[#6D28D9] dark:focus:border-[#A78BFA] outline-none transition-all font-medium text-navy dark:text-white placeholder:text-[#52525B] dark:placeholder:text-white/60 text-sm" placeholder="Your Name" />
           </div>
           <div>
-            <label className="text-xs font-bold text-navy/50 dark:text-white/50 uppercase tracking-wider block mb-1">Your Context / Comment *</label>
-            <textarea required value={newComment} onChange={(e) => setNewComment(e.target.value)} rows={4} className="w-full bg-light dark:bg-white/5 border border-navy/10 dark:border-white/10 rounded-xl py-3 px-4 focus:border-green outline-none transition-all font-medium text-navy dark:text-white placeholder:text-navy/30 dark:text-white/30 resize-none text-sm" placeholder="Share your international expansion questions..." />
+            <label htmlFor={commentInputId} className="text-xs font-bold text-[#475569] dark:text-white/80 uppercase tracking-wider block mb-1">Your Context / Comment *</label>
+            <textarea id={commentInputId} required value={newComment} onChange={(e) => { setNewComment(e.target.value); if (commentError) setCommentError(null); if (commentSuccess) setCommentSuccess(false); }} rows={4} className="w-full bg-light dark:bg-white/5 border border-navy/15 dark:border-white/15 rounded-xl py-3 px-4 focus:border-[#6D28D9] dark:focus:border-[#A78BFA] outline-none transition-all font-medium text-navy dark:text-white placeholder:text-[#52525B] dark:placeholder:text-white/60 resize-none text-sm" placeholder="Share your international expansion questions..." />
           </div>
-          <button type="submit" className="bg-navy dark:bg-white dark:text-navy text-white px-6 py-3 rounded-xl font-bold text-sm tracking-wider uppercase inline-flex items-center gap-2 hover:bg-green hover:text-navy transition-all shadow-md">
+          {commentError && (
+            <p role="alert" className="text-xs font-semibold text-red-600 dark:text-red-400">
+              {commentError}
+            </p>
+          )}
+          {commentSuccess && (
+            <p role="status" className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+              Comment posted!
+            </p>
+          )}
+          <button type="submit" className="bg-navy dark:bg-[#6D28D9] text-white px-6 py-3 rounded-xl font-bold text-sm tracking-wider uppercase inline-flex items-center gap-2 hover:bg-[#6D28D9] dark:hover:bg-[#5B21B6] transition-all shadow-md cursor-pointer">
             Post Comment <Send size={15} />
           </button>
         </form>
@@ -132,7 +171,7 @@ export default function LeveragingShopifyMarkets({ isEmbedded = false }: { isEmb
       description="Unlock global eCommerce revenue with Shopify Markets. Master localized currency conversion, multi-language catalogs, customs duty computation, and international shipping."
       keywords="Shopify Markets, International eCommerce Shopify, Shopify Multi Currency, Shopify Localization, Cross Border eCommerce, Sheun Hub Markets"
       canonical="/leveraging-shopify-markets"
-      image="https://images.unsplash.com/photo-1526304640581-d334cdbbf45e?w=1200&h=630&auto=format&fit=crop&q=80"
+      image="/blog/blog-7.jpg"
       type="article"
       articlePublishedTime="2026-05-01T08:00:00Z"
       articleModifiedTime="2026-09-21T08:00:00Z"

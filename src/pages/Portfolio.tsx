@@ -53,47 +53,47 @@ const projects: Project[] = [
   {
     id: "b2",
     name: "LumiereSkin",
-    tag: "💄 Beauty — Luxury Skincare",
+    tag: "Beauty & Luxury Skincare",
     category: "💄 Beauty & Skincare",
-    desc: "Designed with a clean visual hierarchy and user-focused layout, LumiereSkin presents its skincare collection through soft, elegant sections and immersive visuals. The website highlights key elements like product benefits, natural ingredients, and daily skincare essentials in a structured and easy-to-follow flow. Balanced spacing and minimal distractions create a calm browsing experience, making the interface feel modern, refined, and effortlessly soothing to explore. ✨🧴🌿",
+    desc: "Designed with a clean visual hierarchy and user-focused layout, LumiereSkin presents its skincare collection through soft, structured sections highlighting product benefits, ingredients, and daily routines.",
     image: "/portfolio/lumiereskin.webp",
-    label: "🎨 Past Project design by Sheun Hub"
+    label: "Storefront design by Sheun Hub"
   },
   {
     id: "f2",
     name: "Summer Collection",
-    tag: "👗 Fashion — Streetwear",
+    tag: "Fashion & Streetwear",
     category: "👗 Fashion",
-    desc: "Hi There,\n\nThis is a Website concept for a Trendy Fashion E-commerce Website.\n\nHope you guys will like it.\n\nLet me know your thoughts on that. Your feedback and appreciation is always welcome 🙂\n\nI'm available for new projects",
+    desc: "Apparel e-commerce storefront concept built around editorial collection navigation, clean product variant presentation, and responsive mobile merchandising.",
     image: "/portfolio/summer.webp",
-    label: "🎨 Past Project design by Sheun Hub"
+    label: "Storefront design by Sheun Hub"
   },
   {
     id: "f3",
     name: "Momento",
-    tag: "👗 Fashion — Unisex Streetwear",
+    tag: "Unisex Streetwear",
     category: "👗 Fashion",
-    desc: "A bold, gender-neutral fashion concept designed for the modern era. Featuring high-contrast layouts, versatile product displays for both male and female collections, and a seamless shopping experience.",
+    desc: "A bold, gender-neutral fashion concept featuring high-contrast layouts, versatile collection filtering, and streamlined mobile product discovery.",
     image: "/portfolio/momento.webp",
-    label: "🎨 Past Project design by Sheun Hub"
+    label: "Storefront design by Sheun Hub"
   },
   {
     id: "b3",
     name: "OFINO",
-    tag: "💄 Beauty — Luxury Skincare",
+    tag: "Beauty & Skincare",
     category: "💄 Beauty & Skincare",
-    desc: "A clean and modern skincare website design concept focused on elegance and simplicity. The layout highlights product collections, beauty treatments, and customer-focused experiences with a minimal yet luxurious aesthetic. Designed to enhance user experience while keeping the brand’s natural and glowing identity at the core.",
+    desc: "Clean skincare storefront concept focused on product collections, educational blocks, and minimalist visual clarity.",
     image: "/portfolio/ofino.webp",
-    label: "🎨 Past Project design by Sheun Hub"
+    label: "Storefront design by Sheun Hub"
   },
   {
     id: "p3",
     name: "Pupp's",
-    tag: "🐾 Pets — Premium Care",
+    tag: "Pets & Care",
     category: "🐾 Pets",
-    desc: "Expert Pet Care with Love & Trust! Grooming, Health, Nutrition & More, Because Your Furry Friend Deserves the Best!",
+    desc: "Structured pet care storefront concept organizing grooming, nutrition, and essential pet product lines with clear category hierarchy.",
     image: "/portfolio/pupps.webp",
-    label: "🎨 Past Project design by Sheun Hub"
+    label: "Storefront design by Sheun Hub"
   }
 ];
 
@@ -156,7 +156,7 @@ export default function Portfolio() {
         "@type": "CollectionPage",
         "name": "Shopify Portfolio - Sheun Hub",
         "description": "Explore my showcase of high-converting Shopify stores, dropshipping concepts, and eCommerce custom designs.",
-        "url": "https://sheun.online/portfolio",
+        "url": "https://www.sheun.online/portfolio",
         "about": {
           "@type": "Thing",
           "name": "Shopify and E-Commerce Portfolio"
@@ -178,28 +178,25 @@ export default function Portfolio() {
             </div>
 
             <h1 className="text-5xl sm:text-7xl lg:text-8xl font-bold text-[#0F172A] dark:text-white tracking-tight leading-[1.05] font-sans">
-              Proven <span className="whitespace-nowrap">E-Commerce</span> <span className="text-[#10b981] underline decoration-[#10b981]/20 underline-offset-8">Designs</span> & Builds.
+              Proven <span className="whitespace-nowrap">E-Commerce</span> <span className="text-[#047857] dark:text-[#34D399] underline decoration-[#047857]/30 dark:decoration-[#34D399]/30 underline-offset-8">Designs</span> & Builds.
             </h1>
 
             <p className="text-[#475569] dark:text-white/70 text-lg sm:text-xl leading-relaxed max-w-2xl font-sans">
               Explore custom Shopify theme designs, WooCommerce migration layouts, custom page template solutions, and high-performance product displays crafted by Sheun Hub.
             </p>
 
-            {/* Stats Row */}
+            {/* Focus Highlights Row */}
             <div className="flex flex-wrap items-center gap-6 sm:gap-8 bg-[#F8FAFC] dark:bg-white/5 border border-[#E2E8F0] dark:border-white/10 p-6 rounded-3xl w-fit shadow-sm">
               <div className="flex items-center gap-3 text-[#0F172A] dark:text-white font-bold">
-                <span className="text-xl">🛍️</span>
-                <span className="text-xs uppercase tracking-wider">8+ Projects</span>
+                <span className="text-xs uppercase tracking-wider">Storefront Builds</span>
               </div>
               <div className="w-px h-8 bg-[#E2E8F0] dark:bg-white/10 hidden sm:block" />
               <div className="flex items-center gap-3 text-[#0F172A] dark:text-white font-bold">
-                <span className="text-xl">👗</span>
-                <span className="text-xs uppercase tracking-wider">3 Niches</span>
+                <span className="text-xs uppercase tracking-wider">Fashion, Skincare &amp; Pets</span>
               </div>
               <div className="w-px h-8 bg-[#E2E8F0] dark:bg-white/10 hidden sm:block" />
               <div className="flex items-center gap-3 text-[#0F172A] dark:text-white font-bold">
-                <span className="text-xl">⭐</span>
-                <span className="text-xs uppercase tracking-wider">5-Star Rated</span>
+                <span className="text-xs uppercase tracking-wider">Online Store 2.0 Ready</span>
               </div>
             </div>
           </div>
@@ -214,16 +211,16 @@ export default function Portfolio() {
             {/* Left Column: Static Info & Feature Items */}
             <div className="lg:col-span-6 space-y-6">
               <div className="space-y-3">
-                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#10B981]/10 border border-[#10B981]/30 text-xs font-bold uppercase tracking-wider text-[#10B981]">
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#047857]/10 dark:bg-[#34D399]/10 border border-[#047857]/30 dark:border-[#34D399]/30 text-xs font-bold uppercase tracking-wider text-[#047857] dark:text-[#34D399]">
                   <Sparkles size={14} />
                   Multi-Viewport Architecture
                 </div>
                 <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#0F172A] dark:text-white tracking-tight leading-[1.15]">
                   Responsive Fidelity <br />
-                  <span className="text-[#10B981] underline decoration-[#10B981]/30 underline-offset-8">Across Every Screen</span>
+                  <span className="text-[#047857] dark:text-[#34D399] underline decoration-[#047857]/30 dark:decoration-[#34D399]/30 underline-offset-8">Across Every Screen</span>
                 </h2>
                 <p className="text-[#475569] dark:text-white/70 text-base leading-relaxed">
-                  Over 72% of Shopify revenue happens on mobile devices. Every project we engineer is balanced across desktop fluid grids, touch-optimized interactions, and frictionless checkouts.
+                  With most shoppers browsing on mobile devices, every storefront we engineer is tested across desktop fluid grids, touch-friendly mobile drawers, and clean checkout flows.
                 </p>
               </div>
 
@@ -293,8 +290,8 @@ export default function Portfolio() {
                   onClick={() => setActiveCategory(cat)}
                   className={`px-5 py-2.5 rounded-full text-xs font-bold transition-all border shadow-sm ${
                     activeCategory === cat
-                      ? "bg-[#10b981] text-[#0F172A] dark:text-white border-[#10b981]"
-                      : "bg-white dark:bg-white/5 text-[#71717a] dark:text-white/70 border-[#E2E8F0] dark:border-white/10 hover:bg-[#F4F4F5] dark:hover:bg-white/10 hover:text-[#0F172A] dark:hover:text-white"
+                      ? "bg-[#047857] dark:bg-[#10b981] text-white dark:text-[#09090b] border-[#047857] dark:border-[#10b981]"
+                      : "bg-white dark:bg-white/5 text-[#475569] dark:text-white/80 border-[#E2E8F0] dark:border-white/10 hover:bg-[#F4F4F5] dark:hover:bg-white/10 hover:text-[#0F172A] dark:hover:text-white"
                   }`}
                 >
                   {cat}
@@ -332,14 +329,14 @@ export default function Portfolio() {
                   {/* Info block under card */}
                   <div className="pt-5 pb-2 px-1 space-y-2">
                     <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold uppercase tracking-widest text-[#10b981]">
+                      <span className="text-[10px] font-bold uppercase tracking-widest text-[#047857] dark:text-[#34D399]">
                         {project.tag}
                       </span>
-                      <span className="text-xs font-bold text-[#71717a] dark:text-white/70">
+                      <span className="text-xs font-bold text-[#475569] dark:text-white/75">
                         {project.category.replace(/[^\w\s&]/g, "").trim()}
                       </span>
                     </div>
-                    <h3 className="text-xl font-bold text-[#0F172A] dark:text-white group-hover:text-[#10b981] transition-colors">{project.name}</h3>
+                    <h3 className="text-xl font-bold text-[#0F172A] dark:text-white group-hover:text-[#047857] dark:group-hover:text-[#34D399] transition-colors">{project.name}</h3>
                   </div>
                 </div>
               ))}
@@ -348,16 +345,16 @@ export default function Portfolio() {
               {activeCategory === "All" && (
                 <div className="relative rounded-3xl overflow-hidden group hover:shadow-2xl transition-all border border-[#10b981]/30 dark:border-[#10b981]/30 bg-gradient-to-br from-[#09090b] to-[#1e293b] text-white p-8 flex flex-col justify-between">
                   <div className="space-y-4">
-                    <span className="text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full bg-[#10b981]/20 text-[#10b981]">
+                    <span className="text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full bg-[#10b981]/20 text-[#34D399]">
                       🚀 Your Brand Here
                     </span>
                     <h3 className="text-2xl font-bold tracking-tight">Ready for a Custom Store Build?</h3>
-                    <p className="text-white/70 text-sm leading-relaxed">
+                    <p className="text-white/80 text-sm leading-relaxed">
                       Let's engineer a high-converting, lightning-fast Shopify store tailored specifically to your revenue goals.
                     </p>
                   </div>
                   <div className="pt-8">
-                    <Link to="/apply" className="inline-flex items-center justify-center gap-2 w-full bg-[#10b981] text-[#09090b] px-6 py-4 rounded-2xl font-bold text-sm hover:bg-[#059669] transition-colors shadow-lg">
+                    <Link to="/apply" className="inline-flex items-center justify-center gap-2 w-full bg-[#10b981] text-[#09090b] px-6 py-4 rounded-2xl font-bold text-sm hover:bg-[#34D399] transition-colors shadow-lg">
                       Start Your Project <ArrowRight size={16} />
                     </Link>
                   </div>
@@ -370,17 +367,17 @@ export default function Portfolio() {
               <div className="relative z-10 max-w-3xl mx-auto space-y-8">
                 <h2 className="text-5xl md:text-7xl font-bold text-white tracking-tight leading-none">
                   Ready to build <br />
-                  <span className="text-[#10b981] underline decoration-[#10b981]/20 underline-offset-8 italic font-serif font-light">your vision?</span>
+                  <span className="text-[#34D399] underline decoration-[#34D399]/30 underline-offset-8 italic font-serif font-light">your vision?</span>
                 </h2>
                 <div className="flex flex-col sm:flex-row justify-center items-center gap-6 pt-4">
-                  <Link to="/apply#apply-form" className="w-full sm:w-auto bg-[#10b981] text-[#09090b] px-12 py-5 rounded-2xl font-bold text-lg hover:bg-[#059669] transition-all duration-300 shadow-lg">
+                  <Link to="/apply#apply-form" className="w-full sm:w-auto bg-[#10b981] text-[#09090b] px-12 py-5 rounded-2xl font-bold text-lg hover:bg-[#34D399] transition-all duration-300 shadow-lg">
                     Start a Project
                   </Link>
                   <div className="flex items-center gap-4">
-                    <a href="https://www.linkedin.com/in/sheun-hub-26b876321" target="_blank" rel="noopener noreferrer" className="p-4 bg-white/5 hover:bg-[#10b981] hover:text-[#09090b] text-white rounded-2xl transition-all border border-white/10 shrink-0 flex items-center justify-center overflow-hidden" aria-label="LinkedIn profile">
+                    <a href="https://www.linkedin.com/in/sheun-hub-26b876321" target="_blank" rel="noopener noreferrer" className="p-4 bg-white/10 hover:bg-white/20 text-white rounded-2xl transition-all border border-white/15 shrink-0 flex items-center justify-center overflow-hidden" aria-label="LinkedIn profile">
                       <LinkedInIcon className="w-5 h-5 text-[#0A66C2]" />
                     </a>
-                    <a href="mailto:sheunhost@gmail.com" className="p-4 bg-white/5 hover:bg-[#10b981] hover:text-[#09090b] text-white rounded-2xl transition-all border border-white/10 shrink-0 flex items-center justify-center overflow-hidden" aria-label="Email Sheun Hub">
+                    <a href="mailto:sheunhost@gmail.com" className="p-4 bg-white/10 hover:bg-white/20 text-white rounded-2xl transition-all border border-white/15 shrink-0 flex items-center justify-center overflow-hidden" aria-label="Email Sheun Hub">
                       <GmailIcon className="w-5 h-5 text-[#EA4335]" />
                     </a>
                   </div>
@@ -477,10 +474,10 @@ export default function Portfolio() {
                 
                 <div className="space-y-4">
                   <div className="flex items-center gap-3 flex-wrap">
-                    <span className="text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full w-fit bg-[#10b981]/10 text-[#049669]">
+                    <span className="text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full w-fit bg-[#047857]/10 dark:bg-[#34D399]/15 text-[#047857] dark:text-[#34D399]">
                       {selectedProject.tag}
                     </span>
-                    <span className="text-[#71717a] dark:text-white/70 text-[10px] font-bold uppercase tracking-widest">
+                    <span className="text-[#475569] dark:text-white/75 text-[10px] font-bold uppercase tracking-widest">
                       {selectedProject.category.replace(/[^\w\s&]/g, "").trim()}
                     </span>
                   </div>
@@ -488,12 +485,12 @@ export default function Portfolio() {
                   <h3 className="text-3xl font-bold text-[#0F172A] dark:text-white tracking-tight">{selectedProject.name}</h3>
                   
                   {selectedProject.services && (
-                    <p className="text-[#10b981] font-bold uppercase tracking-wider text-xs">
+                    <p className="text-[#047857] dark:text-[#34D399] font-bold uppercase tracking-wider text-xs">
                       {selectedProject.services.join(" · ")}
                     </p>
                   )}
                   
-                  <p className="text-[#475569] dark:text-white/70 leading-relaxed text-base">
+                  <p className="text-[#475569] dark:text-white/80 leading-relaxed text-base">
                     {selectedProject.desc}
                   </p>
                 </div>
@@ -504,14 +501,14 @@ export default function Portfolio() {
                       href={`https://${selectedProject.url}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center flex-grow gap-2 bg-[#10b981] text-[#09090b] px-6 py-3.5 rounded-2xl font-bold text-sm hover:bg-[#059669] transition-colors"
+                      className="inline-flex items-center justify-center flex-grow gap-2 bg-[#10b981] text-[#09090b] px-6 py-3.5 rounded-2xl font-bold text-sm hover:bg-[#34D399] transition-colors"
                     >
                       Visit Live Store <ExternalLink size={16} />
                     </a>
                   ) : (
                     <Link 
                       to={`/contact?concept=${encodeURIComponent(selectedProject.name)}#contact-form`} 
-                      className="inline-flex items-center justify-center flex-grow gap-2 bg-[#09090b] dark:bg-white/15 text-white px-6 py-3.5 rounded-2xl font-bold text-sm hover:bg-[#10b981] dark:hover:bg-[#10b981] hover:text-[#09090b] dark:hover:text-[#09090b] transition-colors"
+                      className="inline-flex items-center justify-center flex-grow gap-2 bg-[#09090b] dark:bg-white/15 text-white px-6 py-3.5 rounded-2xl font-bold text-sm hover:bg-[#047857] dark:hover:bg-[#10b981] hover:text-white dark:hover:text-[#09090b] transition-colors"
                     >
                       Get Custom Project Roadmap <ArrowRight size={16} />
                     </Link>
@@ -546,7 +543,7 @@ export default function Portfolio() {
               <button
                 onClick={() => setFullScreenIndex(null)}
                 aria-label="Close full screen view"
-                className="w-12 h-12 md:w-16 md:h-16 bg-white/10 rounded-full flex items-center justify-center text-white hover:bg-[#10b981] hover:text-[#09090b] transition-all shadow-2xl backdrop-blur-md"
+                className="w-12 h-12 md:w-16 md:h-16 bg-white/15 rounded-full flex items-center justify-center text-white hover:bg-[#34D399] hover:text-[#09090b] transition-all shadow-2xl backdrop-blur-md"
               >
                 <X size={24} />
               </button>
@@ -557,7 +554,7 @@ export default function Portfolio() {
               <button
                 onClick={handlePrev}
                 aria-label="Previous project"
-                className="w-12 h-12 md:w-16 md:h-16 bg-white/10 rounded-full flex items-center justify-center text-white hover:bg-[#10b981] hover:text-[#09090b] transition-all shadow-2xl backdrop-blur-md pointer-events-auto group"
+                className="w-12 h-12 md:w-16 md:h-16 bg-white/15 rounded-full flex items-center justify-center text-white hover:bg-[#34D399] hover:text-[#09090b] transition-all shadow-2xl backdrop-blur-md pointer-events-auto group"
               >
                 <ArrowRight size={24} className="rotate-180 group-active:scale-90 transition-transform" />
               </button>
@@ -567,7 +564,7 @@ export default function Portfolio() {
               <button
                 onClick={handleNext}
                 aria-label="Next project"
-                className="w-12 h-12 md:w-16 md:h-16 bg-white/10 rounded-full flex items-center justify-center text-white hover:bg-[#10b981] hover:text-[#09090b] transition-all shadow-2xl backdrop-blur-md pointer-events-auto group"
+                className="w-12 h-12 md:w-16 md:h-16 bg-white/15 rounded-full flex items-center justify-center text-white hover:bg-[#34D399] hover:text-[#09090b] transition-all shadow-2xl backdrop-blur-md pointer-events-auto group"
               >
                 <ArrowRight size={24} className="group-active:scale-90 transition-transform" />
               </button>

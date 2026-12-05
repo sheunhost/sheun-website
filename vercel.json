@@ -14,8 +14,8 @@
       "permanent": true
     },
     {
-      "source": "/shopify-migration",
-      "destination": "/services/migration",
+      "source": "/services/migration",
+      "destination": "/shopify-migration",
       "permanent": true
     },
     {

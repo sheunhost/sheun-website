@@ -35,7 +35,7 @@ export default function Calculator() {
         "name": "E-commerce ROI Calculator",
         "applicationCategory": "BusinessApplication",
         "description": "Calculate your e-commerce store's potential revenue growth.",
-        "url": "https://sheun.online/calculator",
+        "url": "https://www.sheun.online/calculator",
         "provider": {
           "@type": "Organization",
           "name": "Sheun Hub"
@@ -44,7 +44,7 @@ export default function Calculator() {
     >
       {/* Hero Section */}
       <section className="page-hero-padding pb-20 bg-navy relative overflow-hidden">
-        <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5 mix-blend-overlay"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(#ffffff_1px,transparent_1px)] bg-[size:24px_24px] opacity-5 pointer-events-none"></div>
         <div className="absolute top-0 right-0 w-1/2 h-full bg-green/5 blur-[120px] rounded-full pointer-events-none"></div>
 
         <div className="container mx-auto px-6 relative z-10">
@@ -54,7 +54,7 @@ export default function Calculator() {
               animate={{ opacity: 1, y: 0 }}
               className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 text-white text-sm mb-6 font-medium"
             >
-              <CalcIcon size={16} className="text-green" />
+              <CalcIcon size={16} className="text-[#A78BFA]" />
               <span>Store Profit Simulator</span>
             </motion.div>
             
@@ -107,7 +107,7 @@ export default function Calculator() {
                   step="500"
                   value={visitors} 
                   onChange={(e) => setVisitors(Number(e.target.value))}
-                  className="w-full h-2 bg-navy/10 dark:bg-white/10 rounded-lg appearance-none cursor-pointer accent-green"
+                  className="w-full h-2 bg-navy/10 dark:bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#6D28D9] dark:accent-[#A78BFA]"
                 />
               </div>
 
@@ -124,7 +124,7 @@ export default function Calculator() {
                   step="5"
                   value={aov} 
                   onChange={(e) => setAov(Number(e.target.value))}
-                  className="w-full h-2 bg-navy/10 dark:bg-white/10 rounded-lg appearance-none cursor-pointer accent-green"
+                  className="w-full h-2 bg-navy/10 dark:bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#6D28D9] dark:accent-[#A78BFA]"
                 />
               </div>
 
@@ -141,7 +141,7 @@ export default function Calculator() {
                   step="0.1"
                   value={convRate} 
                   onChange={(e) => setConvRate(Number(e.target.value))}
-                  className="w-full h-2 bg-navy/10 dark:bg-white/10 rounded-lg appearance-none cursor-pointer accent-green"
+                  className="w-full h-2 bg-navy/10 dark:bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#6D28D9] dark:accent-[#A78BFA]"
                 />
               </div>
 
@@ -158,7 +158,7 @@ export default function Calculator() {
                   step="1"
                   value={margin} 
                   onChange={(e) => setMargin(Number(e.target.value))}
-                  className="w-full h-2 bg-navy/10 dark:bg-white/10 rounded-lg appearance-none cursor-pointer accent-green"
+                  className="w-full h-2 bg-navy/10 dark:bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#6D28D9] dark:accent-[#A78BFA]"
                 />
               </div>
             </motion.div>
@@ -171,18 +171,18 @@ export default function Calculator() {
               className="lg:col-span-7"
             >
               <div className="bg-navy rounded-[3rem] p-8 md:p-12 text-white h-full flex flex-col justify-between relative overflow-hidden">
-                <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')] opacity-10 mix-blend-overlay"></div>
+                <div className="absolute inset-0 bg-[radial-gradient(#ffffff_1px,transparent_1px)] bg-[size:20px_20px] opacity-10 pointer-events-none"></div>
                 <div className="absolute top-0 right-0 w-64 h-64 bg-green/10 rounded-full blur-[80px]"></div>
                 
                 <div className="relative z-10 space-y-12">
                   
                   {/* Current Status */}
                   <div>
-                    <h3 className="text-white/60 font-medium uppercase tracking-wider text-sm mb-4">Current Monthly Profit</h3>
+                    <h3 className="text-white/75 font-medium uppercase tracking-wider text-sm mb-4">Current Monthly Profit</h3>
                     <div className="text-4xl md:text-6xl font-bold font-sans text-white">
                       ${currentProfit.toLocaleString(undefined, { maximumFractionDigits: 0 })}
                     </div>
-                    <div className="text-white/40 mt-2 text-sm">
+                    <div className="text-white/75 mt-2 text-sm">
                       Based on ${currentRevenue.toLocaleString(undefined, { maximumFractionDigits: 0 })} revenue and {currentOrders.toLocaleString()} orders.
                     </div>
                   </div>
@@ -191,13 +191,13 @@ export default function Calculator() {
 
                   {/* Optimized Status */}
                   <div>
-                    <h3 className="text-green font-medium uppercase tracking-wider text-sm mb-4 flex items-center gap-2">
+                    <h3 className="text-[#A78BFA] font-medium uppercase tracking-wider text-sm mb-4 flex items-center gap-2">
                       <TrendingUp size={16} /> Projected Optimized Profit
                     </h3>
-                    <div className="text-5xl md:text-7xl font-bold font-sans text-green drop-shadow-[0_0_20px_rgba(0,255,157,0.2)]">
+                    <div className="text-5xl md:text-7xl font-bold font-sans text-[#A78BFA] drop-shadow-[0_0_20px_rgba(167,139,250,0.2)]">
                       ${optimizedProfit.toLocaleString(undefined, { maximumFractionDigits: 0 })}
                     </div>
-                    <div className="text-white/60 mt-3 text-sm flex items-start sm:items-center gap-2 flex-col sm:flex-row">
+                    <div className="text-white/75 mt-3 text-sm flex items-start sm:items-center gap-2 flex-col sm:flex-row">
                       <span className="bg-white/10 px-3 py-1 rounded-full text-white inline-block">
                         Opt. Revenue: ${optimizedRevenue.toLocaleString(undefined, { maximumFractionDigits: 0 })}
                       </span>
@@ -209,13 +209,13 @@ export default function Calculator() {
 
                   {/* Action box */}
                   <div className="bg-white/5 border border-white/10 rounded-3xl p-6 md:p-8 mt-6 backdrop-blur-sm relative overflow-hidden group">
-                    <div className="absolute inset-0 bg-green/0 group-hover:bg-green/5 transition-colors duration-500"></div>
-                    <p className="text-white/80 text-lg mb-4 relative z-10">
+                    <div className="absolute inset-0 bg-[#6D28D9]/0 group-hover:bg-[#6D28D9]/10 transition-colors duration-500"></div>
+                    <p className="text-white/85 text-lg mb-4 relative z-10">
                       By optimizing your UX and store speed, we could potentially increase your profit by <span className="text-white font-bold text-xl">${profitIncrease.toLocaleString(undefined, { maximumFractionDigits: 0 })}</span> every month without spending an extra dime on ads.
                     </p>
                     <Link
                       to="/contact"
-                      className="inline-flex items-center gap-3 text-green font-bold hover:text-white transition-colors relative z-10"
+                      className="inline-flex items-center gap-3 text-[#A78BFA] font-bold hover:text-white transition-colors relative z-10"
                     >
                       Book a Free Audit <ArrowRight size={20} />
                     </Link>

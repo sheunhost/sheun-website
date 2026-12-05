@@ -47,7 +47,7 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
   }, [messages, isOpen]);
 
   const handleSendMessage = async (textToSend?: string) => {
-    const query = textToSend || inputPrompt.trim();
+    const query = (textToSend || inputPrompt).trim();
     if (!query || isLoading) return;
 
     const userMsg: ChatMessage = {
@@ -73,23 +73,37 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
         })
       });
 
-      const data = await response.json();
+      const rawText = await response.text();
+      let data: { reply?: string; error?: string } = {};
+      if (rawText) {
+        try {
+          data = JSON.parse(rawText);
+        } catch {
+          data = {};
+        }
+      }
 
-      if (!response.ok || data.error) {
-        throw new Error(data.error || "Failed to receive response from AI model.");
+      if (!response.ok || data.error || !data.reply) {
+        throw new Error(
+          data.error ||
+            "AI assistant is temporarily unavailable right now. Please use the contact form or email sheunhost@gmail.com."
+        );
       }
 
       const assistantMsg: ChatMessage = {
         id: `ai-${Date.now()}`,
         role: "assistant",
-        content: data.reply || "I am analyzing your store query. Feel free to ask more details!",
+        content: data.reply,
         timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
       };
 
       setMessages((prev) => [...prev, assistantMsg]);
     } catch (err: any) {
       console.error("[Chatbot] Error calling /api/gemini/chat:", err);
-      setErrorMessage(err.message || "Failed to connect to AI server. Please try again.");
+      setErrorMessage(
+        err?.message ||
+          "AI assistant is temporarily unavailable right now. Please use the contact form or email sheunhost@gmail.com."
+      );
     } finally {
       setIsLoading(false);
     }
@@ -121,27 +135,30 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
           {/* Top Header */}
           <div className="p-4 sm:p-5 bg-navy text-white flex items-center justify-between border-b border-white/10 shrink-0">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-green via-emerald-400 to-teal-500 flex items-center justify-center text-navy font-bold shadow-md">
+              <div className="w-10 h-10 rounded-2xl bg-[#6D28D9] flex items-center justify-center text-white font-bold shadow-md">
                 <Bot size={20} />
               </div>
               <div>
                 <div className="flex items-center gap-2">
                   <h3 className="font-bold text-sm text-white tracking-tight">Sheun Hub AI Assistant</h3>
-                  <span className="w-2 h-2 rounded-full bg-green animate-pulse" />
+                  <span className="w-2 h-2 rounded-full bg-[#A78BFA] animate-pulse" />
                 </div>
-                <p className="text-[10px] text-white/60 font-sans">Powered by Gemini 3.8 Flash</p>
+                <p className="text-[10px] text-white/75 font-sans">Powered by Gemini 3.8 Flash</p>
               </div>
             </div>
 
             <div className="flex items-center gap-1">
               <button
+                type="button"
                 onClick={handleClearChat}
                 className="p-2 rounded-xl text-white/60 hover:text-white hover:bg-white/10 transition-colors"
                 title="Clear chat history"
+                aria-label="Clear chat history"
               >
                 <Trash2 size={16} />
               </button>
               <button
+                type="button"
                 onClick={onClose}
                 className="p-2 rounded-xl text-white/60 hover:text-white hover:bg-white/10 transition-colors"
                 aria-label="Close chatbot"
@@ -159,7 +176,7 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
                 className={`flex gap-3 ${msg.role === "user" ? "justify-end" : "justify-start"}`}
               >
                 {msg.role === "assistant" && (
-                  <div className="w-7 h-7 rounded-xl bg-green/20 text-green flex items-center justify-center shrink-0 mt-0.5">
+                  <div className="w-7 h-7 rounded-xl bg-[#6D28D9]/15 dark:bg-[#8B5CF6]/20 text-[#6D28D9] dark:text-[#A78BFA] flex items-center justify-center shrink-0 mt-0.5">
                     <Bot size={14} />
                   </div>
                 )}
@@ -167,12 +184,12 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
                 <div
                   className={`max-w-[80%] p-3.5 rounded-2xl space-y-1 ${
                     msg.role === "user"
-                      ? "bg-gradient-to-r from-[#FF6B4A] via-[#D946EF] to-[#6D28D9] text-white rounded-tr-none shadow-md"
-                      : "bg-navy/5 dark:bg-white/10 text-navy dark:text-white rounded-tl-none border border-navy/5 dark:border-white/5"
+                      ? "bg-gradient-to-r from-[#C2410C] via-[#A21CAF] to-[#6D28D9] text-white rounded-tr-none shadow-md"
+                      : "bg-navy/5 dark:bg-white/10 text-navy dark:text-white rounded-tl-none border border-navy/10 dark:border-white/10"
                   }`}
                 >
                   <p className="whitespace-pre-wrap leading-relaxed">{msg.content}</p>
-                  <span className={`block text-[9px] text-right font-mono ${msg.role === "user" ? "text-white/60" : "text-navy/40 dark:text-white/40"}`}>
+                  <span className={`block text-[9px] text-right font-mono ${msg.role === "user" ? "text-white/80" : "text-[#475569] dark:text-white/70"}`}>
                     {msg.timestamp}
                   </span>
                 </div>
@@ -188,20 +205,20 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
             {/* Typing Indicator */}
             {isLoading && (
               <div className="flex gap-3 justify-start">
-                <div className="w-7 h-7 rounded-xl bg-green/20 text-green flex items-center justify-center shrink-0">
+                <div className="w-7 h-7 rounded-xl bg-[#6D28D9]/15 dark:bg-[#8B5CF6]/20 text-[#6D28D9] dark:text-[#A78BFA] flex items-center justify-center shrink-0">
                   <Bot size={14} />
                 </div>
                 <div className="bg-navy/5 dark:bg-white/10 p-3.5 rounded-2xl rounded-tl-none flex items-center gap-1.5">
-                  <span className="w-2 h-2 rounded-full bg-green animate-bounce" style={{ animationDelay: "0ms" }} />
-                  <span className="w-2 h-2 rounded-full bg-green animate-bounce" style={{ animationDelay: "150ms" }} />
-                  <span className="w-2 h-2 rounded-full bg-green animate-bounce" style={{ animationDelay: "300ms" }} />
+                  <span className="w-2 h-2 rounded-full bg-[#6D28D9] dark:bg-[#A78BFA] animate-bounce" style={{ animationDelay: "0ms" }} />
+                  <span className="w-2 h-2 rounded-full bg-[#6D28D9] dark:bg-[#A78BFA] animate-bounce" style={{ animationDelay: "150ms" }} />
+                  <span className="w-2 h-2 rounded-full bg-[#6D28D9] dark:bg-[#A78BFA] animate-bounce" style={{ animationDelay: "300ms" }} />
                 </div>
               </div>
             )}
 
             {/* Error Message */}
             {errorMessage && (
-              <div className="p-3 bg-red-500/10 border border-red-500/20 text-red-400 text-xs rounded-xl text-center">
+              <div className="p-3 bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 text-xs rounded-xl text-center">
                 {errorMessage}
               </div>
             )}
@@ -211,12 +228,13 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
 
           {/* Starter Quick Prompts */}
           {messages.length <= 2 && !isLoading && (
-            <div className="px-4 py-2 border-t border-navy/5 dark:border-white/5 bg-navy/5 dark:bg-white/5 flex gap-2 overflow-x-auto [scrollbar-width:none] shrink-0">
+            <div className="px-4 py-2 border-t border-navy/10 dark:border-white/10 bg-navy/5 dark:bg-white/5 flex gap-2 overflow-x-auto [scrollbar-width:none] shrink-0">
               {STARTER_PROMPTS.map((promptText, i) => (
                 <button
+                  type="button"
                   key={i}
                   onClick={() => handleSendMessage(promptText)}
-                  className="px-3 py-1.5 rounded-full bg-white dark:bg-navy border border-navy/10 dark:border-white/10 text-[11px] text-navy/70 dark:text-white/70 hover:text-green hover:border-green transition-all whitespace-nowrap shrink-0 flex items-center gap-1"
+                  className="px-3 py-1.5 rounded-full bg-white dark:bg-navy border border-navy/15 dark:border-white/15 text-[11px] text-[#334155] dark:text-white/85 hover:text-[#6D28D9] dark:hover:text-[#A78BFA] hover:border-[#6D28D9] dark:hover:border-[#A78BFA] transition-all whitespace-nowrap shrink-0 flex items-center gap-1 cursor-pointer"
                 >
                   <span>{promptText}</span>
                   <ArrowRight size={10} />
@@ -234,16 +252,18 @@ export default function Chatbot({ isOpen, onClose }: ChatbotProps) {
             className="p-3.5 border-t border-navy/10 dark:border-white/10 bg-white dark:bg-navy flex items-center gap-2 shrink-0"
           >
             <input
+              id="chatbot-message-input"
               type="text"
+              aria-label="Ask Sheun Hub AI"
               value={inputPrompt}
               onChange={(e) => setInputPrompt(e.target.value)}
               placeholder="Ask Sheun Hub AI..."
-              className="flex-grow bg-navy/5 dark:bg-white/10 border border-navy/10 dark:border-white/15 rounded-full px-4 py-3 text-xs text-navy dark:text-white placeholder:text-navy/40 dark:placeholder:text-white/40 focus:outline-none focus:border-green transition-all"
+              className="flex-grow bg-navy/5 dark:bg-white/10 border border-navy/15 dark:border-white/15 rounded-full px-4 py-3 text-xs text-navy dark:text-white placeholder:text-[#52525B] dark:placeholder:text-white/60 focus:outline-none focus:border-[#6D28D9] transition-all"
             />
             <button
               type="submit"
               disabled={!inputPrompt.trim() || isLoading}
-              className="p-3 rounded-full bg-green text-navy hover:scale-105 disabled:opacity-40 disabled:hover:scale-100 transition-all shrink-0 shadow-md"
+              className="p-3 rounded-full bg-[#6D28D9] hover:bg-[#5B21B6] text-white hover:scale-105 disabled:opacity-40 disabled:hover:scale-100 transition-all shrink-0 shadow-md cursor-pointer"
               aria-label="Send message"
             >
               <Send size={15} />

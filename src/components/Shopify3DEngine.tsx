@@ -16,28 +16,28 @@ const metrics: PerformanceMetric[] = [
     metric: "99/100",
     label: "Google PageSpeed",
     detail: "Zero unused JavaScript, server-side caching, and sub-1.2s mobile LCP load times.",
-    color: "#10B981"
+    color: "#34D399"
   },
   {
     title: "Architecture Mesh",
     metric: "< 45KB",
     label: "Critical CSS & Assets",
     detail: "Purged Liquid template assets with minimal DOM nodes and zero layout shifts.",
-    color: "#8B5CF6"
+    color: "#A78BFA"
   },
   {
     title: "Checkout Pipeline",
     metric: "2.4x",
     label: "Conversion Multiplier",
     detail: "Streamlined single-page checkout flow with frictionless multi-currency routing.",
-    color: "#D946EF"
+    color: "#F0ABFC"
   },
   {
     title: "Dynamic SEO Graph",
     metric: "100%",
     label: "Rich Snippets Validated",
     detail: "JSON-LD structured data graph for products, reviews, and breadcrumb indexing.",
-    color: "#FF6B4A"
+    color: "#FF8A70"
   }
 ];
 
@@ -382,19 +382,19 @@ export default function Shopify3DEngine() {
         
         {/* Header Section (Semantic HTML for Search Engines) */}
         <div className="max-w-3xl mb-16 space-y-4">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-bold uppercase tracking-wider text-[#D946EF]">
-            <Sparkles size={14} className="text-[#FF6B4A]" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-bold uppercase tracking-wider text-[#F0ABFC]">
+            <Sparkles size={14} className="text-[#FF8A70]" />
             Real-Time Liquid Architecture
           </div>
           
           <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.1]">
             The 3D Shopify <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF6B4A] via-[#D946EF] to-[#8B5CF6]">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF8A70] via-[#F0ABFC] to-[#A78BFA]">
               Performance Engine
             </span>
           </h2>
           
-          <p className="text-white/60 text-lg sm:text-xl font-light leading-relaxed">
+          <p className="text-white/80 text-lg sm:text-xl font-light leading-relaxed">
             High conversions depend on technical speed. Explore the core systems behind Sheun Hub's custom Liquid themes, sub-second load times, and conversion architecture.
           </p>
         </div>
@@ -449,7 +449,7 @@ export default function Shopify3DEngine() {
                   </div>
                   <div>
                     <h3 className="text-white font-bold text-lg">Shopify Speed Architecture</h3>
-                    <p className="text-white/50 text-xs mt-1 max-w-xs">
+                    <p className="text-white/75 text-xs mt-1 max-w-xs">
                       {loadError 
                         ? "Hardware acceleration fallback active. High-efficiency static rendering enabled." 
                         : "Streaming optimized 3D nodes into viewport..."}
@@ -460,7 +460,7 @@ export default function Shopify3DEngine() {
 
               {/* Hint badge */}
               <div className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 pointer-events-none">
-                <span className="text-[10px] uppercase font-bold tracking-widest text-white/40 bg-black/40 px-3 py-1 rounded-full border border-white/5">
+                <span className="text-[10px] uppercase font-bold tracking-widest text-white/75 bg-black/60 px-3 py-1 rounded-full border border-white/15">
                   {isMobile ? "Optimized Low-Power Engine" : "Hover or Drag to Rotate"}
                 </span>
               </div>
@@ -491,7 +491,7 @@ export default function Shopify3DEngine() {
                           />
                           <h3 className="font-bold text-white text-base tracking-tight">{item.title}</h3>
                         </div>
-                        <p className="text-white/60 text-xs sm:text-sm leading-relaxed pl-5.5">
+                        <p className="text-white/80 text-xs sm:text-sm leading-relaxed pl-5.5">
                           {item.detail}
                         </p>
                       </div>
@@ -503,7 +503,7 @@ export default function Shopify3DEngine() {
                         >
                           {item.metric}
                         </div>
-                        <div className="text-[10px] text-white/40 uppercase tracking-wider font-semibold">
+                        <div className="text-[10px] text-white/75 uppercase tracking-wider font-semibold">
                           {item.label}
                         </div>
                       </div>
@@ -515,12 +515,12 @@ export default function Shopify3DEngine() {
 
             {/* Quick Action Link */}
             <div className="pt-4 flex items-center justify-between border-t border-white/10">
-              <span className="text-xs text-white/50 font-medium">
+              <span className="text-xs text-white/75 font-medium">
                 Want to test your store's performance score?
               </span>
               <a 
                 href="/calculator" 
-                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FF6B4A] hover:text-[#ff8a6f] transition-colors"
+                className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#FF8A70] hover:text-white transition-colors"
               >
                 Speed Calculator <ArrowRight size={14} />
               </a>

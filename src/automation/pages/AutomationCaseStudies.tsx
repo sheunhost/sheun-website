@@ -84,7 +84,7 @@ export default function AutomationCaseStudies() {
                 <div className="space-y-2">
                   <p className="text-sm text-slate-200 italic leading-relaxed">{cs.testimonial.quote}</p>
                   <div className="text-xs font-bold text-white">
-                    — {cs.testimonial.author}, <span className="text-slate-400">{cs.testimonial.role} at {cs.testimonial.company}</span>
+                    - {cs.testimonial.author}, <span className="text-slate-400">{cs.testimonial.role} at {cs.testimonial.company}</span>
                   </div>
                 </div>
               </div>

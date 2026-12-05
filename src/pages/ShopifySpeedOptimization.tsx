@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Clock, Calendar, CheckCircle2, ArrowRight, Zap, Code, MessageSquare, Send } from "lucide-react";
 import { Link } from "react-router-dom";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useId } from "react";
 import PageWrapper from "../components/PageWrapper";
 import BlogArticleHeader from "../components/BlogArticleHeader";
 import SocialShare from "../components/SocialShare";
@@ -9,29 +9,58 @@ import { generateContentBlocks, faqsData } from "../data/blogExpandedData";
 import { PullQuote, CalloutBox, FAQSection } from "../components/BlogDeepDive";
 import { blogPostsData } from "../data/blogPostsData";
 
+const DEFAULT_COMMENTS = [
+  { name: "Alex R.", text: "This guide helped us cut our mobile load time from 4.8s down to 1.3s. Massive boost in conversion rate!" }
+];
+
 export default function ShopifySpeedOptimization({ isEmbedded = false }: { isEmbedded?: boolean }) {
+  const nameInputId = useId();
+  const commentInputId = useId();
   const [comments, setComments] = useState<{name: string, text: string}[]>(() => {
-    const saved = localStorage.getItem('comments_ShopifySpeed');
-    if (saved) return JSON.parse(saved);
-    return [
-      { name: "Alex R.", text: "This guide helped us cut our mobile load time from 4.8s down to 1.3s. Massive boost in conversion rate!" }
-    ];
+    try {
+      const saved = localStorage.getItem('comments_ShopifySpeed');
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) return parsed;
+      }
+    } catch {
+      // Ignore malformed storage
+    }
+    return DEFAULT_COMMENTS;
   });
 
   useEffect(() => {
-    localStorage.setItem('comments_ShopifySpeed', JSON.stringify(comments));
+    try {
+      localStorage.setItem('comments_ShopifySpeed', JSON.stringify(comments));
+    } catch {
+      // Ignore storage write errors
+    }
   }, [comments]);
 
   const [newComment, setNewComment] = useState("");
   const [commentName, setCommentName] = useState("");
+  const [commentError, setCommentError] = useState<string | null>(null);
+  const [commentSuccess, setCommentSuccess] = useState(false);
 
   const handleAddComment = (e: React.FormEvent) => {
     e.preventDefault();
-    if(newComment.trim() && commentName.trim()) {
-      setComments([...comments, { name: commentName, text: newComment }]);
-      setNewComment("");
-      setCommentName("");
+    const trimmedName = commentName.trim();
+    const trimmedComment = newComment.trim();
+    if (trimmedName.length < 2) {
+      setCommentError("Please enter your name (at least 2 characters).");
+      setCommentSuccess(false);
+      return;
     }
+    if (trimmedComment.length < 3) {
+      setCommentError("Please enter a comment before posting.");
+      setCommentSuccess(false);
+      return;
+    }
+    setComments([...comments, { name: trimmedName, text: trimmedComment }]);
+    setNewComment("");
+    setCommentName("");
+    setCommentError(null);
+    setCommentSuccess(true);
   };
 
   const articleBody = (
@@ -58,7 +87,7 @@ export default function ShopifySpeedOptimization({ isEmbedded = false }: { isEmb
         </p>
         
         <div className="bg-navy p-8 sm:p-10 rounded-2xl text-white my-8 space-y-4 font-sans border border-white/10">
-          <h4 className="text-green font-bold text-xs uppercase tracking-widest flex items-center gap-2">
+          <h4 className="text-[#A78BFA] font-bold text-xs uppercase tracking-widest flex items-center gap-2">
             <Code size={18} /> Technical Implementation: Responsive Images
           </h4>
           <p className="text-white/70 text-sm leading-relaxed">
@@ -76,12 +105,12 @@ export default function ShopifySpeedOptimization({ isEmbedded = false }: { isEmb
         <p>
           Custom brand fonts are beautiful, but they cause FOUT (Flash of Unstyled Text) or FOIT (Flash of Invisible Text). In 2026, you should prioritize <strong>System Fonts</strong> for body copy or enforce non-blocking font swapping.
         </p>
-        <div className="bg-light dark:bg-white/5 p-6 sm:p-8 rounded-2xl border-l-4 border-green my-8">
+        <div className="bg-light dark:bg-white/5 p-6 sm:p-8 rounded-2xl border-l-4 border-[#6D28D9] dark:border-[#A78BFA] my-8">
           <h4 className="text-lg font-bold text-navy dark:text-white mb-2 font-sans">CSS Optimization Rule:</h4>
-          <div className="bg-white dark:bg-navy p-3 rounded-xl border border-navy/5 dark:border-white/5 font-mono text-xs text-green mb-3 inline-block">
+          <div className="bg-white dark:bg-navy p-3 rounded-xl border border-navy/5 dark:border-white/5 font-mono text-xs text-[#6D28D9] dark:text-[#A78BFA] mb-3 inline-block">
             font-display: swap;
           </div>
-          <p className="text-sm m-0 italic text-navy/70 dark:text-white/70">Adding this single line to your <code>@font-face</code> declarations ensures the browser shows a fallback font instantly while your custom font downloads in the background.</p>
+          <p className="text-sm m-0 italic text-navy/75 dark:text-white/75">Adding this single line to your <code>@font-face</code> declarations ensures the browser shows a fallback font instantly while your custom font downloads in the background.</p>
         </div>
 
         <h2 className="text-2xl sm:text-3xl font-bold text-navy dark:text-white mt-12 mb-6 font-sans tracking-tight">3. Reducing the "App Tax"</h2>
@@ -90,29 +119,29 @@ export default function ShopifySpeedOptimization({ isEmbedded = false }: { isEmb
         </p>
         <ul className="space-y-4 my-6 list-none p-0">
           <li className="flex gap-3">
-            <CheckCircle2 className="text-green mt-1 shrink-0" size={20} />
+            <CheckCircle2 className="text-[#6D28D9] dark:text-[#A78BFA] mt-1 shrink-0" size={20} />
             <div className="text-navy dark:text-white text-base"><strong>GTM Consolidation:</strong> Move all your individual tracking scripts into a single optimized Google Tag Manager container.</div>
           </li>
           <li className="flex gap-3">
-            <CheckCircle2 className="text-green mt-1 shrink-0" size={20} />
+            <CheckCircle2 className="text-[#6D28D9] dark:text-[#A78BFA] mt-1 shrink-0" size={20} />
             <div className="text-navy dark:text-white text-base"><strong>Lazy Load Video:</strong> Never use autoplaying Shopify videos above the fold without <code>preload="none"</code> tags if they aren't critical to the UX.</div>
           </li>
         </ul>
 
         <div className="bg-navy p-8 sm:p-12 rounded-3xl text-white my-12 shadow-xl font-sans border border-white/10">
           <div className="flex items-center gap-5 mb-6">
-            <div className="w-14 h-14 bg-green/20 rounded-2xl flex items-center justify-center shrink-0">
-              <Zap className="text-green" size={28} />
+            <div className="w-14 h-14 bg-[#6D28D9]/25 rounded-2xl flex items-center justify-center shrink-0">
+              <Zap className="text-[#A78BFA]" size={28} />
             </div>
             <div>
               <h3 className="text-2xl sm:text-3xl font-bold m-0 text-white">Need a Speed Specialist?</h3>
-              <p className="text-white/50 uppercase tracking-widest text-xs font-bold mt-1">Deep-Dive Technical Performance Audits</p>
+              <p className="text-white/75 uppercase tracking-widest text-xs font-bold mt-1">Deep-Dive Technical Performance Audits</p>
             </div>
           </div>
-          <p className="text-white/75 text-base sm:text-lg leading-relaxed mb-8">
+          <p className="text-white/80 text-base sm:text-lg leading-relaxed mb-8">
             Speed isn't just about apps. It's about how your Liquid code communicates with your HTML. I rebuild theme architectures to achieve 90+ Mobile Core Web Vital scores.
           </p>
-          <Link to="/apply#apply-form" className="bg-green text-navy font-bold px-8 py-4 rounded-xl inline-flex items-center gap-3 hover:scale-105 transition-transform shadow-lg">
+          <Link to="/apply#apply-form" className="bg-[#6D28D9] hover:bg-[#5B21B6] text-white font-bold px-8 py-4 rounded-xl inline-flex items-center gap-3 transition-colors shadow-lg">
             Audit My Store Speed <ArrowRight size={18} />
           </Link>
         </div>
@@ -130,7 +159,7 @@ export default function ShopifySpeedOptimization({ isEmbedded = false }: { isEmb
       {/* Discussion & Comments */}
       <div className="pt-12 mt-12 border-t border-navy/10 dark:border-white/10">
         <div className="flex items-center gap-3 mb-8">
-          <MessageSquare className="w-6 h-6 text-green" />
+          <MessageSquare className="w-6 h-6 text-[#6D28D9] dark:text-[#A78BFA]" />
           <h3 className="text-2xl font-bold text-navy dark:text-white tracking-tight">Discussion ({comments.length})</h3>
         </div>
 
@@ -138,25 +167,35 @@ export default function ShopifySpeedOptimization({ isEmbedded = false }: { isEmb
           {comments.map((comment, i) => (
             <div key={i} className="bg-light dark:bg-white/5 p-6 rounded-2xl border border-navy/5 dark:border-white/5 space-y-2">
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 bg-green/20 text-green rounded-full flex items-center justify-center font-bold text-xs">{comment.name.charAt(0)}</div>
+                <div className="w-8 h-8 bg-[#6D28D9]/15 dark:bg-[#A78BFA]/20 text-[#6D28D9] dark:text-[#A78BFA] rounded-full flex items-center justify-center font-bold text-xs">{comment.name.charAt(0)}</div>
                 <span className="font-bold text-navy dark:text-white text-base">{comment.name}</span>
               </div>
-              <p className="text-navy/70 dark:text-white/70 leading-relaxed text-sm pl-11">{comment.text}</p>
+              <p className="text-navy/75 dark:text-white/75 leading-relaxed text-sm pl-11">{comment.text}</p>
             </div>
           ))}
         </div>
 
-        <form onSubmit={handleAddComment} className="bg-white dark:bg-navy/60 p-6 sm:p-8 rounded-2xl border border-navy/10 dark:border-white/10 space-y-4">
+        <form onSubmit={handleAddComment} noValidate className="bg-white dark:bg-navy/60 p-6 sm:p-8 rounded-2xl border border-navy/10 dark:border-white/10 space-y-4">
           <h4 className="text-lg font-bold text-navy dark:text-white mb-2">Leave a Comment</h4>
           <div>
-            <label className="text-xs font-bold text-navy/50 dark:text-white/50 uppercase tracking-wider block mb-1">Name *</label>
-            <input type="text" required value={commentName} onChange={(e) => setCommentName(e.target.value)} className="w-full bg-light dark:bg-white/5 border border-navy/10 dark:border-white/10 rounded-xl py-3 px-4 focus:border-green outline-none transition-all font-medium text-navy dark:text-white placeholder:text-navy/30 dark:text-white/30 text-sm" placeholder="Your Name" />
+            <label htmlFor={nameInputId} className="text-xs font-bold text-[#475569] dark:text-white/80 uppercase tracking-wider block mb-1">Name *</label>
+            <input id={nameInputId} type="text" required value={commentName} onChange={(e) => { setCommentName(e.target.value); if (commentError) setCommentError(null); if (commentSuccess) setCommentSuccess(false); }} className="w-full bg-light dark:bg-white/5 border border-navy/15 dark:border-white/15 rounded-xl py-3 px-4 focus:border-[#6D28D9] dark:focus:border-[#A78BFA] outline-none transition-all font-medium text-navy dark:text-white placeholder:text-[#52525B] dark:placeholder:text-white/60 text-sm" placeholder="Your Name" />
           </div>
           <div>
-            <label className="text-xs font-bold text-navy/50 dark:text-white/50 uppercase tracking-wider block mb-1">Your Context / Comment *</label>
-            <textarea required value={newComment} onChange={(e) => setNewComment(e.target.value)} rows={4} className="w-full bg-light dark:bg-white/5 border border-navy/10 dark:border-white/10 rounded-xl py-3 px-4 focus:border-green outline-none transition-all font-medium text-navy dark:text-white placeholder:text-navy/30 dark:text-white/30 resize-none text-sm" placeholder="Share your speed optimization experience or questions..." />
+            <label htmlFor={commentInputId} className="text-xs font-bold text-[#475569] dark:text-white/80 uppercase tracking-wider block mb-1">Your Context / Comment *</label>
+            <textarea id={commentInputId} required value={newComment} onChange={(e) => { setNewComment(e.target.value); if (commentError) setCommentError(null); if (commentSuccess) setCommentSuccess(false); }} rows={4} className="w-full bg-light dark:bg-white/5 border border-navy/15 dark:border-white/15 rounded-xl py-3 px-4 focus:border-[#6D28D9] dark:focus:border-[#A78BFA] outline-none transition-all font-medium text-navy dark:text-white placeholder:text-[#52525B] dark:placeholder:text-white/60 resize-none text-sm" placeholder="Share your speed optimization experience or questions..." />
           </div>
-          <button type="submit" className="bg-navy dark:bg-white dark:text-navy text-white px-6 py-3 rounded-xl font-bold text-sm tracking-wider uppercase inline-flex items-center gap-2 hover:bg-green hover:text-navy transition-all shadow-md">
+          {commentError && (
+            <p role="alert" className="text-xs font-semibold text-red-600 dark:text-red-400">
+              {commentError}
+            </p>
+          )}
+          {commentSuccess && (
+            <p role="status" className="text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+              Comment posted!
+            </p>
+          )}
+          <button type="submit" className="bg-navy dark:bg-[#6D28D9] text-white px-6 py-3 rounded-xl font-bold text-sm tracking-wider uppercase inline-flex items-center gap-2 hover:bg-[#6D28D9] dark:hover:bg-[#5B21B6] transition-all shadow-md cursor-pointer">
             Post Comment <Send size={15} />
           </button>
         </form>
@@ -176,7 +215,7 @@ export default function ShopifySpeedOptimization({ isEmbedded = false }: { isEmb
       description="Step-by-step guide to Shopify speed optimization and Core Web Vitals. Eliminate script bloat, lazy-load assets, and achieve sub-1.5s mobile load times."
       keywords="Shopify Speed Optimization, Core Web Vitals Shopify, improve Shopify pagespeed, Shopify developer speed, Shopify speed optimization, Shopify speed expert"
       canonical="/shopify-speed-optimization"
-      image="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&h=630&auto=format&fit=crop&q=80"
+      image="/blog/blog-2.jpg"
       type="article"
       articlePublishedTime="2026-04-10T08:00:00Z"
       articleModifiedTime="2026-09-21T08:00:00Z"

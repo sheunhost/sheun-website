@@ -24,20 +24,31 @@ async function startServer() {
     });
   });
 
+  const isValidEmail = (email: unknown): email is string => {
+    if (typeof email !== "string") return false;
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
+  };
+
   // Subscription endpoint (Web3Forms handles direct form notifications)
   app.post("/api/connect/subscribe", (req, res) => {
-    res.status(200).json({ success: true, message: "Subscription received" });
+    const email = typeof req.body?.email === "string" ? req.body.email.trim() : "";
+    if (!isValidEmail(email)) {
+      return res.status(400).json({
+        success: false,
+        error: "Please provide a valid email address.",
+      });
+    }
+    return res.status(200).json({ success: true, message: "Subscription received", email });
   });
 
   // SEO Review Booking Notification Endpoint
   app.post("/api/booking/seo-review", async (req, res) => {
-    const {
-      customerName,
-      shopifyStoreUrl,
-      workEmail,
-      monthlyOrganicRevenue,
-      submissionDate
-    } = req.body;
+    const customerName = typeof req.body?.customerName === "string" ? req.body.customerName.trim() : "";
+    const shopifyStoreUrl = typeof req.body?.shopifyStoreUrl === "string" ? req.body.shopifyStoreUrl.trim() : "";
+    const workEmail = typeof req.body?.workEmail === "string" ? req.body.workEmail.trim() : "";
+    const monthlyOrganicRevenue =
+      typeof req.body?.monthlyOrganicRevenue === "string" ? req.body.monthlyOrganicRevenue.trim() : "";
+    const submissionDate = typeof req.body?.submissionDate === "string" ? req.body.submissionDate.trim() : "";
 
     console.log("[Backend: SEO Review Booking Received]", {
       customerName,
@@ -47,10 +58,10 @@ async function startServer() {
       submissionDate
     });
 
-    if (!customerName || !shopifyStoreUrl || !workEmail) {
+    if (!customerName || !shopifyStoreUrl || !isValidEmail(workEmail)) {
       return res.status(400).json({
         success: false,
-        error: "Missing required fields: Customer Name, Shopify Store URL, and Work Email are required."
+        error: "Missing or invalid required fields: Customer Name, Shopify Store URL, and valid Work Email are required."
       });
     }
 
@@ -62,7 +73,6 @@ async function startServer() {
     const emailTemplate = `NEW SEO REVIEW BOOKING\n\nCustomer Name: ${customerName}\nShopify Store URL: ${shopifyStoreUrl}\nWork Email: ${workEmail}\nMonthly Organic Revenue: ${monthlyOrganicRevenue || "Not specified"}\nSubmission Date: ${formattedDate}`;
 
     console.log("[Backend: Formatted Email Notification Content]:\n" + emailTemplate);
-
 
     return res.status(200).json({
       success: true,

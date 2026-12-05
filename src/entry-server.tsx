@@ -10,15 +10,15 @@ export function renderPage(url: string) {
   const helmetContext = {} as any;
   const html = renderToString(
     <React.StrictMode>
-      <LazyMotion features={domAnimation}>
-        <HelmetProvider context={helmetContext}>
-          <ThemeProvider defaultTheme="light" storageKey="ui-theme">
-            <MemoryRouter initialEntries={[url]}>
+      <HelmetProvider context={helmetContext}>
+        <ThemeProvider defaultTheme="light" storageKey="ui-theme">
+          <MemoryRouter initialEntries={[url]}>
+            <LazyMotion features={domAnimation}>
               <AppContent />
-            </MemoryRouter>
-          </ThemeProvider>
-        </HelmetProvider>
-      </LazyMotion>
+            </LazyMotion>
+          </MemoryRouter>
+        </ThemeProvider>
+      </HelmetProvider>
     </React.StrictMode>
   );
 

@@ -3,6 +3,11 @@ import { ReactNode } from "react";
 import { SEO } from "./SEO";
 import { useLocation } from "react-router-dom";
 
+interface BreadcrumbItem {
+  name: string;
+  path: string;
+}
+
 interface PageWrapperProps {
   children: ReactNode;
   className?: string;
@@ -10,13 +15,14 @@ interface PageWrapperProps {
   description?: string;
   canonical?: string;
   keywords?: string;
-  schema?: Record<string, any>;
+  schema?: Record<string, any> | Record<string, any>[];
   image?: string;
   type?: 'website' | 'article';
   articlePublishedTime?: string;
   articleModifiedTime?: string;
   articleAuthor?: string;
   articleSection?: string;
+  breadcrumbs?: BreadcrumbItem[];
 }
 
 export default function PageWrapper({ 
@@ -32,15 +38,16 @@ export default function PageWrapper({
   articlePublishedTime,
   articleModifiedTime,
   articleAuthor,
-  articleSection
+  articleSection,
+  breadcrumbs
 }: PageWrapperProps) {
   const location = useLocation();
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
   
   // If title is explicitly provided, use it. Otherwise, fallback to the default global title.
-  const fullTitle = title ? title : "Shopify Development & Growth by Sheun Hub | Sheun Hub";
-  const defaultDesc = "Professional Shopify Expert Portfolio for Sheun Hub. High-converting store builds, custom development, and eCommerce growth by Sheun Hub.";
+  const fullTitle = title ? title : "Shopify Migration, Development & Support | Sheun Hub";
+  const defaultDesc = "Sheun Hub helps e-commerce businesses migrate to Shopify, build professionally developed online stores, resolve technical problems, and improve store performance.";
   const defaultImage = "/og-image.png";
   const ogImage = image || defaultImage;
   
@@ -72,22 +79,22 @@ export default function PageWrapper({
     ],
     "areaServed": "Worldwide",
     "knowsAbout": [
-      "Shopify Development",
-      "Shopify SEO",
-      "Shopify Technical SEO",
-      "Liquid Programming",
-      "Shopify Custom Theme Development",
-      "Shopify App Integration",
-      "E-commerce Migration",
+      "Shopify Migration",
       "WooCommerce to Shopify Migration",
+      "Wix to Shopify Migration",
+      "WordPress to Shopify Migration",
+      "Squarespace to Shopify Migration",
+      "Etsy to Shopify Migration",
+      "Shopify Development",
+      "Liquid Programming",
+      "Shopify Maintenance & Technical Support",
+      "Shopify SEO",
       "Shopify Speed Optimization",
-      "Conversion Rate Optimization (CRO)",
-      "Headless Shopify Commerce",
-      "Shopify Plus Enterprise Customization"
+      "Conversion Rate Optimization (CRO)"
     ],
     "offers": {
       "@type": "Offer",
-      "serviceType": "Shopify Custom Development, SEO Audits, and Conversion Optimization",
+      "serviceType": "Shopify Migration, Custom Store Development, Maintenance, and Optimization",
       "seller": {
         "@type": "Organization",
         "name": "Sheun Hub"
@@ -97,24 +104,30 @@ export default function PageWrapper({
 
   const finalSchema = schema || defaultSchema;
 
-
   const breadcrumbSchema = currentPath !== '/' ? {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://www.sheun.online"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": fullTitle.split('|')[0].trim(),
-        "item": canonicalUrl
-      }
-    ]
+    "itemListElement": breadcrumbs && breadcrumbs.length > 0
+      ? breadcrumbs.map((crumb, index) => ({
+          "@type": "ListItem",
+          "position": index + 1,
+          "name": crumb.name,
+          "item": `https://www.sheun.online${crumb.path === "/" ? "" : crumb.path}`
+        }))
+      : [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.sheun.online"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": fullTitle.split('|')[0].trim(),
+            "item": canonicalUrl
+          }
+        ]
   } : null;
 
 

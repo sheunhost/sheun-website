@@ -1,28 +1,44 @@
 # Sheun Hub
 
-> Certified Shopify Developer & Technical E-Commerce Growth Agency providing store setup, custom Liquid theme engineering, WooCommerce migrations, and performance optimization.
+> Sheun Hub helps e-commerce businesses migrate to Shopify, build professionally developed online stores, resolve technical problems, and improve store performance across the US, UK, Canada, Australia, and Europe.
 
-## Primary Pages
+## Core Service Categories
 
-- [Homepage](https://sheun.online/): High-converting Shopify store development, custom Liquid coding, and e-commerce scaling.
-- [Services](https://sheun.online/services): Full suite of Shopify store builds, custom theme design, and data migrations.
-- [48-Hour Shopify SEO Sprint](https://sheun.online/shopify-seo-sprint): Technical SEO audits, metadata overrides, and organic speed optimization.
-- [Shopify Audit](https://sheun.online/shopify-store-audit): Comprehensive store analysis covering conversion bottlenecks, speed, and UX.
-- [Portfolio](https://sheun.online/portfolio): Case studies, live store demonstrations, and client success metrics.
-- [About](https://sheun.online/about): Background, Shopify Partner status, and core engineering philosophy.
-- [Contact](https://sheun.online/contact): Get in touch for custom store projects, speed optimization, and consulting.
+- [Shopify Migration Overview](https://www.sheun.online/shopify-migration): Structured e-commerce platform migrations with 301 redirect planning, catalog validation, and SEO foundation preservation.
+- [Shopify Store Development](https://www.sheun.online/shopify-development): Online Store 2.0 store builds, dropshipping setups, custom Liquid sections, Shopify Plus upgrades, and app integrations.
+- [Shopify Maintenance and Technical Support](https://www.sheun.online/shopify-maintenance): Shopify bug fixing, theme troubleshooting, app conflict resolution, and ongoing technical store support.
+- [Shopify Growth and Optimization](https://www.sheun.online/shopify-optimization): Technical Shopify SEO, page speed performance work, and conversion rate optimization (CRO).
+- [Marketing and Customer Retention](https://www.sheun.online/marketing-retention): Email and SMS lifecycle automation, paid ad landing alignment, and creator or affiliate programs.
 
-## E-Commerce Resources & Guides
+## Platform-Specific Shopify Migration Pages
 
-- [Shopify Settings Guide](https://sheun.online/shopify-settings-guide): Essential admin settings for checkout conversion and global delivery.
-- [Shopify Speed Optimization](https://sheun.online/shopify-speed-optimization): Step-by-step guide to Core Web Vitals and sub-1.5s load times.
-- [WooCommerce to Shopify Migration](https://sheun.online/woocommerce-to-shopify-migration): Zero-data-loss migration strategies for customer, product, and order records.
-- [Best Dropshipping Apps](https://sheun.online/best-dropshipping-apps): Vetted sourcing, fulfillment, and review apps for dropshipping stores.
-- [Fashion Dropshipping Guide](https://sheun.online/fashion-dropshipping-guide): Custom theme strategies and supplier workflows for fashion brands.
-- [Leveraging Shopify Markets](https://sheun.online/leveraging-shopify-markets): Global expansion, multi-currency rounding, and localized checkout strategies.
+- [WooCommerce to Shopify Migration](https://www.sheun.online/shopify-migration/woocommerce-to-shopify): Migrate products, variable SKUs, customer records, supported order history, and permalink 301 redirects from WooCommerce.
+- [Wix to Shopify Migration](https://www.sheun.online/shopify-migration/wix-to-shopify): Move from Wix Stores into scalable Shopify architecture with clean URL structure and responsive OS 2.0 layouts.
+- [WordPress to Shopify Migration](https://www.sheun.online/shopify-migration/wordpress-to-shopify): Transition WordPress CMS pages, editorial posts, custom post types, and shortcodes into Shopify commerce.
+- [Squarespace to Shopify Migration](https://www.sheun.online/shopify-migration/squarespace-to-shopify): Migrate Squarespace catalogs, design layouts, and content pages onto Shopify without losing aesthetic clarity.
+- [Etsy to Shopify Migration](https://www.sheun.online/shopify-migration/etsy-to-shopify): Launch an independent Shopify storefront alongside or beyond Etsy, structuring listings, variants, and customer ownership cleanly.
+
+## Primary Pages & Technical Offers
+
+- [Homepage](https://www.sheun.online/): Sheun Hub Shopify migration, store development, maintenance, and optimization overview.
+- [All Services](https://www.sheun.online/services): Complete five-category directory covering all twenty Shopify services.
+- [Portfolio](https://www.sheun.online/portfolio): Storefront concepts and past project designs across fashion, skincare, and pet care.
+- [Request a Quote](https://www.sheun.online/apply): Adaptive project brief with conditional migration catalog and platform fields.
+- [Shopify SEO Sprint](https://www.sheun.online/shopify-seo-sprint): Focused technical SEO implementation and metadata cleanup.
+- [Shopify Store Audit](https://www.sheun.online/shopify-store-audit): Technical review of store UX, speed bottlenecks, and configuration settings.
+- [About Sheun Hub](https://www.sheun.online/about): Founder background (Emmanuel Adedayo) and Shopify Partner working principles.
+- [Contact](https://www.sheun.online/contact): Direct email contact (`sheunhost@gmail.com`) and store enquiry form.
+
+## E-Commerce Guides & Seasonal Planning
+
+- [Prepare Your E-commerce Store for 2027](https://www.sheun.online/blog/prepare-ecommerce-store-for-2027): Seasonal technical readiness checklist covering migrations, Online Store 2.0, script cleanup, SEO, and international markets.
+- [Shopify Settings Guide](https://www.sheun.online/shopify-settings-guide): Key Shopify admin settings affecting checkout conversion and global delivery.
+- [Shopify Speed Optimization](https://www.sheun.online/shopify-speed-optimization): Practical steps for Core Web Vitals and storefront speed improvements.
+- [WooCommerce to Shopify Migration Checklist](https://www.sheun.online/woocommerce-to-shopify-migration): Detailed URL mapping and SEO preservation steps.
+- [Shopify SEO Guide](https://www.sheun.online/shopify-seo-guide): Fundamentals of on-page and technical Shopify SEO.
+- [Leveraging Shopify Markets](https://www.sheun.online/leveraging-shopify-markets): Multi-currency rounding, duties calculation, and international storefront setup.
 
 ## AI Automation Division
 
-- [AI Automation Overview](https://sheun.online/automation): Custom GoHighLevel CRM setups, AI voice agents, and business automation middleware.
-- [Automation Services](https://sheun.online/automation/services): Workflow automation, chatbot integration, and CRM data pipelines.
-- [Automation Solutions](https://sheun.online/automation/solutions): Industry-specific automation blueprints for agency and e-commerce operations.
+- [AI Automation Overview](https://www.sheun.online/automation): CRM architectures, workflow middleware, and automated business pipelines.
+- [Automation Services](https://www.sheun.online/automation/services): Workflow automation, chatbot integration, and CRM data pipelines.

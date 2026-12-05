@@ -31,6 +31,7 @@ import {
 import { Helmet } from "react-helmet-async";
 import PageWrapper from "../components/PageWrapper";
 import SeoSprint3DScanner from "../components/SeoSprint3DScanner";
+import { submitWeb3Form, isValidEmail, isLikelyValidUrl, trackFormConversion } from "../lib/formSubmit";
 
 interface FaqItem {
   q: string;
@@ -202,6 +203,8 @@ export default function ShopifySeoSprint() {
   const [storeUrl, setStoreUrl] = useState("");
   const [email, setEmail] = useState("");
   const [revenue, setRevenue] = useState("$10k - $50k / month");
+  const [formError, setFormError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
 
   const toggleFaq = (index: number) => {
     setOpenFaq(openFaq === index ? null : index);
@@ -210,12 +213,30 @@ export default function ShopifySeoSprint() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const handleAuditSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    
+    if (isSubmitting) return;
+
     const trimmedName = storeName.trim();
     const trimmedUrl = storeUrl.trim();
     const trimmedEmail = email.trim();
     const selectedRevenue = revenue;
+
+    const newErrors: Record<string, string> = {};
+    if (trimmedName.length < 2) {
+      newErrors.storeName = "Please enter your name.";
+    }
+    if (!isLikelyValidUrl(trimmedUrl)) {
+      newErrors.storeUrl = "Please enter a valid Shopify store URL (e.g. mystore.com).";
+    }
+    if (!isValidEmail(trimmedEmail)) {
+      newErrors.email = "Please enter a valid work email address.";
+    }
+
+    setFieldErrors(newErrors);
+    setFormError("");
+    if (Object.keys(newErrors).length > 0) return;
+
+    setIsSubmitting(true);
+
     const submissionDate = new Date().toLocaleString("en-US", {
       dateStyle: "full",
       timeStyle: "medium"
@@ -223,54 +244,42 @@ export default function ShopifySeoSprint() {
 
     const emailTemplateMessage = `NEW SEO REVIEW BOOKING\n\nCustomer Name: ${trimmedName}\nShopify Store URL: ${trimmedUrl}\nWork Email: ${trimmedEmail}\nMonthly Organic Revenue: ${selectedRevenue}\nSubmission Date: ${submissionDate}`;
 
-    // 1. Send structured data payload to backend endpoint
-    try {
-      await fetch("/api/booking/seo-review", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          customerName: trimmedName,
-          shopifyStoreUrl: trimmedUrl,
-          workEmail: trimmedEmail,
-          monthlyOrganicRevenue: selectedRevenue,
-          submissionDate
-        })
-      });
-    } catch (backendErr) {
-      console.warn("Backend booking log error:", backendErr);
-    }
+    // 1. Optional non-blocking backend log (ignored if hosted statically)
+    fetch("/api/booking/seo-review", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        customerName: trimmedName,
+        shopifyStoreUrl: trimmedUrl,
+        workEmail: trimmedEmail,
+        monthlyOrganicRevenue: selectedRevenue,
+        submissionDate
+      })
+    }).catch(() => {});
 
-    // 2. Populate Web3Forms payload with explicit variable mapping and formatted template
-    const submitData = new FormData();
-    submitData.append("access_key", "c0573f7d-6191-4374-bc31-ee70ee9fa226");
-    submitData.append("subject", "NEW SEO REVIEW BOOKING");
-    submitData.append("from_name", "Sheun Hub Booking");
-    submitData.append("replyto", trimmedEmail);
-    submitData.append("Customer Name", trimmedName);
-    submitData.append("Shopify Store URL", trimmedUrl);
-    submitData.append("Work Email", trimmedEmail);
-    submitData.append("Monthly Organic Revenue", selectedRevenue);
-    submitData.append("Submission Date", submissionDate);
-    submitData.append("message", emailTemplateMessage);
-
-    try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        body: submitData
-      });
-      
-      const data = await response.json();
-      if (data.success) {
-        setFormSubmitted(true);
-      } else {
-        console.error("Form submission failed", data);
-        setFormSubmitted(true);
+    // 2. Authoritative Web3Forms submission
+    const result = await submitWeb3Form({
+      subject: `NEW SEO REVIEW BOOKING - ${trimmedName}`,
+      fromName: "Sheun Hub Booking",
+      name: trimmedName,
+      email: trimmedEmail,
+      message: emailTemplateMessage,
+      fields: {
+        "Customer Name": trimmedName,
+        "Shopify Store URL": trimmedUrl,
+        "Work Email": trimmedEmail,
+        "Monthly Organic Revenue": selectedRevenue,
+        "Submission Date": submissionDate
       }
-    } catch (err) {
-      console.error("Form submission error", err);
+    });
+
+    setIsSubmitting(false);
+
+    if (result.success) {
       setFormSubmitted(true);
-    } finally {
-      setIsSubmitting(false);
+      trackFormConversion();
+    } else {
+      setFormError(result.message);
     }
   };
 
@@ -282,7 +291,7 @@ export default function ShopifySeoSprint() {
     "provider": {
       "@type": "Organization",
       "name": "Sheun Hub",
-      "url": "https://sheun.online"
+      "url": "https://www.sheun.online"
     },
     "description": "Premium 48-hour technical SEO, speed, and conversion rate optimization sprint for Shopify eCommerce brands.",
     "offers": {
@@ -355,7 +364,7 @@ export default function ShopifySeoSprint() {
               <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
                 <a
                   href="#book-sprint"
-                  className="w-full sm:w-auto px-8 py-5 rounded-2xl bg-gradient-to-r from-[#FF6B4A] via-[#D946EF] to-[#6D28D9] text-white font-semibold text-lg hover:opacity-95 hover:scale-105 shadow-[0_10px_30px_-10px_rgba(217,70,239,0.5)] transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-3 group"
+                  className="w-full sm:w-auto px-8 py-5 rounded-2xl bg-gradient-to-r from-[#C2410C] via-[#A21CAF] to-[#6D28D9] text-white font-semibold text-lg hover:opacity-95 hover:scale-105 shadow-[0_10px_30px_-10px_rgba(162,28,175,0.5)] transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-3 group"
                 >
                   <span>Get My Free Shopify SEO Audit</span>
                   <ArrowRight size={20} className="transform group-hover:translate-x-1 transition-transform" />
@@ -482,7 +491,7 @@ export default function ShopifySeoSprint() {
                   </div>
                   <div>
                     <div className="text-xs font-semibold text-[#0F172A] dark:text-white">Revenue Unlocked</div>
-                    <div className="text-sm font-bold text-[#FF6B4A]">+$14,250/mo Organic</div>
+                    <div className="text-sm font-bold text-[#C2410C] dark:text-[#FF8A70]">+$14,250/mo Organic</div>
                   </div>
                 </motion.div>
 
@@ -545,7 +554,7 @@ export default function ShopifySeoSprint() {
       <section className="py-24 bg-[#FFFFFF] dark:bg-navy">
         <div className="container mx-auto px-6 max-w-7xl">
           <div className="max-w-3xl mx-auto text-center mb-16 space-y-4">
-            <h2 className="text-xs font-bold uppercase tracking-widest text-[#FF6B4A]">The Silent Store Killer</h2>
+            <h2 className="text-xs font-bold uppercase tracking-widest text-[#C2410C] dark:text-[#FF8A70]">The Silent Store Killer</h2>
             <h3 className="text-3xl sm:text-5xl font-bold text-[#0F172A] dark:text-white tracking-tight font-sans">
               Why Your Shopify Store Is Losing Sales Every Single Day
             </h3>
@@ -591,7 +600,7 @@ export default function ShopifySeoSprint() {
       <section className="py-24 bg-[#F8FAFC] dark:bg-navy border-y border-[#E2E8F0] dark:border-white/10">
         <div className="container mx-auto px-6 max-w-7xl">
           <div className="max-w-3xl mx-auto text-center mb-16 space-y-4">
-            <h2 className="text-xs font-bold uppercase tracking-widest text-[#D946EF]">Platform Structural Roadblocks</h2>
+            <h2 className="text-xs font-bold uppercase tracking-widest text-[#A21CAF] dark:text-[#E879F9]">Platform Structural Roadblocks</h2>
             <h3 className="text-3xl sm:text-5xl font-bold text-[#0F172A] dark:text-white tracking-tight font-sans">
               Why Most Shopify Stores Fail to Rank on Google
             </h3>
@@ -647,7 +656,7 @@ export default function ShopifySeoSprint() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
             <div className="lg:col-span-6 space-y-8">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#FF6B4A]/10 via-[#D946EF]/10 to-[#6D28D9]/10 text-[#D946EF] border border-[#D946EF]/30 font-bold text-xs uppercase tracking-widest">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gradient-to-r from-[#C2410C]/10 via-[#A21CAF]/10 to-[#6D28D9]/10 text-[#A21CAF] dark:text-[#E879F9] border border-[#A21CAF]/30 dark:border-[#E879F9]/30 font-bold text-xs uppercase tracking-widest">
                 <Sparkles size={14} /> The Antidote to Slow SEO Agencies
               </div>
 
@@ -740,7 +749,7 @@ export default function ShopifySeoSprint() {
 
         <div className="container mx-auto px-6 max-w-7xl">
           <div className="max-w-3xl mx-auto text-center mb-20 space-y-4">
-            <h2 className="text-xs font-bold uppercase tracking-widest text-[#FF6B4A]">Complete Deliverables Grid</h2>
+            <h2 className="text-xs font-bold uppercase tracking-widest text-[#C2410C] dark:text-[#FF8A70]">Complete Deliverables Grid</h2>
             <h3 className="text-3xl sm:text-5xl font-bold text-[#0F172A] dark:text-white tracking-tight font-sans">
               Everything Included in Your $250 Sprint
             </h3>
@@ -761,7 +770,7 @@ export default function ShopifySeoSprint() {
                 className="p-8 rounded-3xl bg-[#FFFFFF] dark:bg-white/5 border border-[#E2E8F0] dark:border-white/10 shadow-sm hover:shadow-xl hover:border-[#D946EF]/40 transition-all flex flex-col justify-between group"
               >
                 <div className="space-y-4">
-                  <div className="w-12 h-12 rounded-2xl bg-[#F8FAFC] dark:bg-white/10 border border-[#E2E8F0] dark:border-white/10 flex items-center justify-center text-[#D946EF] group-hover:bg-gradient-to-r group-hover:from-[#FF6B4A] group-hover:to-[#D946EF] group-hover:text-white transition-all duration-300">
+                  <div className="w-12 h-12 rounded-2xl bg-[#F8FAFC] dark:bg-white/10 border border-[#E2E8F0] dark:border-white/10 flex items-center justify-center text-[#A21CAF] dark:text-[#E879F9] group-hover:bg-gradient-to-r group-hover:from-[#C2410C] group-hover:to-[#A21CAF] group-hover:text-white transition-all duration-300">
                     <item.icon size={24} />
                   </div>
 
@@ -770,7 +779,7 @@ export default function ShopifySeoSprint() {
                   <p className="text-sm text-[#475569] dark:text-white/70 leading-relaxed">{item.desc}</p>
                 </div>
 
-                <div className="pt-6 mt-6 border-t border-[#E2E8F0] dark:border-white/10 flex items-center gap-2 text-xs font-semibold text-[#FF6B4A]">
+                <div className="pt-6 mt-6 border-t border-[#E2E8F0] dark:border-white/10 flex items-center gap-2 text-xs font-semibold text-[#C2410C] dark:text-[#FF8A70]">
                   <CheckCircle2 size={16} /> Included in 48-Hr Sprint
                 </div>
               </motion.div>
@@ -783,7 +792,7 @@ export default function ShopifySeoSprint() {
       <section className="py-24 bg-[#FFFFFF] dark:bg-navy">
         <div className="container mx-auto px-6 max-w-7xl">
           <div className="max-w-3xl mx-auto text-center mb-20 space-y-4">
-            <h2 className="text-xs font-bold uppercase tracking-widest text-[#FF6B4A]">Seamless Execution</h2>
+            <h2 className="text-xs font-bold uppercase tracking-widest text-[#C2410C] dark:text-[#FF8A70]">Seamless Execution</h2>
             <h3 className="text-3xl sm:text-5xl font-bold text-[#0F172A] dark:text-white tracking-tight font-sans">
               Our 48-Hour Implementation Timeline
             </h3>
@@ -866,8 +875,8 @@ export default function ShopifySeoSprint() {
                 </div>
 
                 <div className="pt-4 border-t border-white/10 flex justify-between items-center">
-                  <span className="text-[11px] text-white/50">Sprint Impact</span>
-                  <span className="px-2.5 py-1 rounded-full bg-gradient-to-r from-[#FF6B4A] to-[#D946EF] text-white text-xs font-bold font-mono shadow-sm">
+                  <span className="text-[11px] text-white/75">Sprint Impact</span>
+                  <span className="px-2.5 py-1 rounded-full bg-gradient-to-r from-[#C2410C] to-[#A21CAF] text-white text-xs font-bold font-mono shadow-sm">
                     {res.boost}
                   </span>
                 </div>
@@ -881,7 +890,7 @@ export default function ShopifySeoSprint() {
       <section className="py-24 bg-[#FFFFFF] dark:bg-navy border-b border-[#E2E8F0] dark:border-white/10">
         <div className="container mx-auto px-6 max-w-7xl">
           <div className="max-w-3xl mx-auto text-center mb-20 space-y-4">
-            <h2 className="text-xs font-bold uppercase tracking-widest text-[#FF6B4A]">Social Proof</h2>
+            <h2 className="text-xs font-bold uppercase tracking-widest text-[#C2410C] dark:text-[#FF8A70]">Social Proof</h2>
             <h3 className="text-3xl sm:text-5xl font-bold text-[#0F172A] dark:text-white tracking-tight font-sans">
               Trusted by Ambitious 6- & 7-Figure Shopify Founders
             </h3>
@@ -914,7 +923,7 @@ export default function ShopifySeoSprint() {
                     <h4 className="font-bold text-[#0F172A] dark:text-white text-sm font-sans">{test.author}</h4>
                     <p className="text-xs text-[#475569] dark:text-white/60">{test.role}</p>
                   </div>
-                  <span className="px-2.5 py-1 rounded-full bg-gradient-to-r from-[#FF6B4A]/10 via-[#D946EF]/10 to-[#6D28D9]/10 border border-[#D946EF]/30 text-[#6D28D9] text-[10px] font-mono font-bold hidden sm:inline-block">
+                  <span className="px-2.5 py-1 rounded-full bg-gradient-to-r from-[#C2410C]/10 via-[#A21CAF]/10 to-[#6D28D9]/10 border border-[#A21CAF]/30 text-[#6D28D9] dark:text-[#A78BFA] text-[10px] font-mono font-bold hidden sm:inline-block">
                     {test.revenue}
                   </span>
                 </div>
@@ -931,7 +940,7 @@ export default function ShopifySeoSprint() {
             {/* Pool Wall Top Rim */}
             <div className="absolute top-0 left-0 right-0 h-[4px] bg-gradient-to-r from-[#FF6B4A] via-[#D946EF] to-[#6D28D9]" />
 
-            <div className="absolute top-0 right-0 bg-gradient-to-r from-[#FF6B4A] via-[#D946EF] to-[#6D28D9] text-white px-6 py-1 rounded-bl-2xl font-mono text-xs font-bold uppercase tracking-widest shadow-sm">
+            <div className="absolute top-0 right-0 bg-gradient-to-r from-[#C2410C] via-[#A21CAF] to-[#6D28D9] text-white px-6 py-1 rounded-bl-2xl font-mono text-xs font-bold uppercase tracking-widest shadow-sm">
               POPULAR SPRINT
             </div>
 
@@ -941,7 +950,7 @@ export default function ShopifySeoSprint() {
 
               <div className="py-6 flex items-baseline justify-center gap-2">
                 <span className="text-6xl sm:text-7xl font-extrabold text-[#0F172A] dark:text-white tracking-tight font-sans">$250</span>
-                <span className="text-lg text-[#475569] dark:text-white/60 font-medium">/ flat fee</span>
+                <span className="text-lg text-[#475569] dark:text-white/75 font-medium">/ flat fee</span>
               </div>
             </div>
 
@@ -959,7 +968,7 @@ export default function ShopifySeoSprint() {
                 "100% Ironclad Money-Back Guarantee"
               ].map((feature, i) => (
                 <li key={i} className="flex items-center gap-3 text-sm text-[#0F172A] dark:text-white font-medium">
-                  <CheckCircle2 size={18} className="text-[#FF6B4A] shrink-0" />
+                  <CheckCircle2 size={18} className="text-[#C2410C] dark:text-[#FF8A70] shrink-0" />
                   <span>{feature}</span>
                 </li>
               ))}
@@ -967,13 +976,13 @@ export default function ShopifySeoSprint() {
 
             <a
               href="#book-sprint"
-              className="w-full py-5 rounded-2xl bg-gradient-to-r from-[#FF6B4A] via-[#D946EF] to-[#6D28D9] text-white font-bold text-lg hover:opacity-95 shadow-[0_10px_30px_-10px_rgba(217,70,239,0.6)] transition-all transform hover:-translate-y-0.5 inline-block"
+              className="w-full py-5 rounded-2xl bg-gradient-to-r from-[#C2410C] via-[#A21CAF] to-[#6D28D9] text-white font-bold text-lg hover:opacity-95 shadow-[0_10px_30px_-10px_rgba(162,28,175,0.6)] transition-all transform hover:-translate-y-0.5 inline-block"
             >
               Book My Sprint Now - $250
             </a>
 
-            <div className="mt-6 flex items-center justify-center gap-2 text-xs text-[#475569] dark:text-white/60">
-              <ShieldCheck size={16} className="text-[#FF6B4A]" />
+            <div className="mt-6 flex items-center justify-center gap-2 text-xs text-[#475569] dark:text-white/75">
+              <ShieldCheck size={16} className="text-[#C2410C] dark:text-[#FF8A70]" />
               <span>Protected by our 100% Refund Guarantee</span>
             </div>
           </div>
@@ -984,7 +993,7 @@ export default function ShopifySeoSprint() {
       <section className="py-24 bg-[#FFFFFF] dark:bg-navy border-t border-[#E2E8F0] dark:border-white/10">
         <div className="container mx-auto px-6 max-w-4xl">
           <div className="text-center mb-16 space-y-4">
-            <h2 className="text-xs font-bold uppercase tracking-widest text-[#D946EF]">Got Questions?</h2>
+            <h2 className="text-xs font-bold uppercase tracking-widest text-[#A21CAF] dark:text-[#E879F9]">Got Questions?</h2>
             <h3 className="text-3xl sm:text-5xl font-bold text-[#0F172A] dark:text-white tracking-tight font-sans">
               Frequently Asked Questions
             </h3>
@@ -1039,30 +1048,30 @@ export default function ShopifySeoSprint() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
             <div className="lg:col-span-6 space-y-6 text-center lg:text-left">
-              <span className="px-3.5 py-1.5 rounded-full bg-[#D946EF]/20 text-[#D946EF] border border-[#D946EF]/30 font-mono text-xs font-bold uppercase tracking-wider">
+              <span className="px-3.5 py-1.5 rounded-full bg-[#D946EF]/20 text-[#F0ABFC] border border-[#D946EF]/30 font-mono text-xs font-bold uppercase tracking-wider">
                 READY TO SCALE?
               </span>
               
               <h2 className="text-4xl sm:text-6xl font-bold tracking-tight text-white font-sans leading-tight">
                 Claim One of 5 <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF6B4A] via-[#D946EF] to-[#8B5CF6]">Weekly Sprint Slots</span>.
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF8A70] via-[#F0ABFC] to-[#A78BFA]">Weekly Sprint Slots</span>.
               </h2>
 
-              <p className="text-white/70 text-lg leading-relaxed">
+              <p className="text-white/80 text-lg leading-relaxed">
                 Fill out the secure booking intake form on the right. Our senior team will immediately review your store architecture and reach out via <strong className="text-white underline">sheunhost@gmail.com</strong> within 2 hours.
               </p>
 
-              <div className="pt-4 space-y-3 text-sm text-white/80 max-w-md mx-auto lg:mx-0">
+              <div className="pt-4 space-y-3 text-sm text-white/85 max-w-md mx-auto lg:mx-0">
                 <div className="flex items-center gap-3">
-                  <CheckCircle2 size={18} className="text-[#FF6B4A]" />
-                  <span>Flat $250 fee — No ongoing contracts</span>
+                  <CheckCircle2 size={18} className="text-[#FF8A70]" />
+                  <span>Flat $250 fee - No ongoing contracts</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <CheckCircle2 size={18} className="text-[#D946EF]" />
+                  <CheckCircle2 size={18} className="text-[#F0ABFC]" />
                   <span>100% Technical SEO Improvement Guaranteed</span>
                 </div>
                 <div className="flex items-center gap-3">
-                  <CheckCircle2 size={18} className="text-[#6D28D9]" />
+                  <CheckCircle2 size={18} className="text-[#A78BFA]" />
                   <span>Delivered directly inside your theme in 48 hours</span>
                 </div>
               </div>
@@ -1088,62 +1097,96 @@ export default function ShopifySeoSprint() {
                       Thank you for requesting your sprint for <strong className="text-[#0F172A] dark:text-white">{storeName || "your store"}</strong>. A confirmation message from <span className="font-bold">sheunhost@gmail.com</span> will arrive in your inbox shortly.
                     </p>
                     <button
-                      onClick={() => setFormSubmitted(false)}
-                      className="mt-6 px-6 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-white/10 border border-[#E2E8F0] dark:border-white/10 text-xs font-bold uppercase text-[#475569] dark:text-white/70 hover:bg-[#E2E8F0] dark:hover:bg-white/20"
+                      type="button"
+                      onClick={() => {
+                        setFormSubmitted(false);
+                        setFormError("");
+                        setFieldErrors({});
+                      }}
+                      className="mt-6 px-6 py-2.5 rounded-xl bg-[#F8FAFC] dark:bg-white/10 border border-[#E2E8F0] dark:border-white/10 text-xs font-bold uppercase text-[#475569] dark:text-white/70 hover:bg-[#E2E8F0] dark:hover:bg-white/20 cursor-pointer"
                     >
                       Submit Another Store
                     </button>
                   </motion.div>
                 ) : (
-                  <form onSubmit={handleAuditSubmit} className="space-y-5">
+                  <form onSubmit={handleAuditSubmit} noValidate className="space-y-5">
                     <h3 className="text-xl font-bold text-[#0F172A] dark:text-white mb-2">Book Your Free SEO Review</h3>
                     
+                    {formError && (
+                      <div role="alert" className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/25 text-red-600 dark:text-red-400 text-xs font-medium flex items-start gap-2">
+                        <AlertTriangle size={16} className="shrink-0 mt-0.5" />
+                        <span>{formError}</span>
+                      </div>
+                    )}
+
                     <div>
-                      <label className="block text-xs font-bold uppercase text-[#475569] dark:text-white/60 mb-1.5">Your Name</label>
+                      <label htmlFor="sprint-name" className="block text-xs font-bold uppercase text-[#334155] dark:text-white/85 mb-1.5">Your Name *</label>
                       <input
+                        id="sprint-name"
                         type="text"
                         name="Customer Name"
                         required
+                        aria-invalid={Boolean(fieldErrors.storeName)}
                         placeholder="Sheun Hub Owner"
                         value={storeName}
-                        onChange={(e) => setStoreName(e.target.value)}
-                        className="w-full px-4 py-3 rounded-xl bg-[#F8FAFC] dark:bg-white/5 border border-[#E2E8F0] dark:border-white/10 text-sm text-[#0F172A] dark:text-white placeholder:text-[#475569]/50 dark:placeholder:text-white/30 focus:outline-none focus:border-[#D946EF]"
+                        onChange={(e) => {
+                          setStoreName(e.target.value);
+                          if (fieldErrors.storeName) setFieldErrors(prev => ({ ...prev, storeName: "" }));
+                          if (formError) setFormError("");
+                        }}
+                        className={`w-full px-4 py-3 rounded-xl bg-[#F8FAFC] dark:bg-white/5 border ${fieldErrors.storeName ? "border-red-500" : "border-[#E2E8F0] dark:border-white/15"} text-sm text-[#0F172A] dark:text-white placeholder:text-[#52525B] dark:placeholder:text-white/60 focus:outline-none focus:border-[#6D28D9] dark:focus:border-[#A78BFA]`}
                       />
+                      {fieldErrors.storeName && <p className="text-red-600 dark:text-red-400 text-xs mt-1">{fieldErrors.storeName}</p>}
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold uppercase text-[#475569] dark:text-white/60 mb-1.5">Shopify Store URL</label>
+                      <label htmlFor="sprint-store-url" className="block text-xs font-bold uppercase text-[#334155] dark:text-white/85 mb-1.5">Shopify Store URL *</label>
                       <input
+                        id="sprint-store-url"
                         type="text"
                         name="Shopify Store URL"
                         required
+                        aria-invalid={Boolean(fieldErrors.storeUrl)}
                         placeholder="mystore.com"
                         value={storeUrl}
-                        onChange={(e) => setStoreUrl(e.target.value)}
-                        className="w-full px-4 py-3 rounded-xl bg-[#F8FAFC] dark:bg-white/5 border border-[#E2E8F0] dark:border-white/10 text-sm text-[#0F172A] dark:text-white placeholder:text-[#475569]/50 dark:placeholder:text-white/30 focus:outline-none focus:border-[#D946EF]"
+                        onChange={(e) => {
+                          setStoreUrl(e.target.value);
+                          if (fieldErrors.storeUrl) setFieldErrors(prev => ({ ...prev, storeUrl: "" }));
+                          if (formError) setFormError("");
+                        }}
+                        className={`w-full px-4 py-3 rounded-xl bg-[#F8FAFC] dark:bg-white/5 border ${fieldErrors.storeUrl ? "border-red-500" : "border-[#E2E8F0] dark:border-white/15"} text-sm text-[#0F172A] dark:text-white placeholder:text-[#52525B] dark:placeholder:text-white/60 focus:outline-none focus:border-[#6D28D9] dark:focus:border-[#A78BFA]`}
                       />
+                      {fieldErrors.storeUrl && <p className="text-red-600 dark:text-red-400 text-xs mt-1">{fieldErrors.storeUrl}</p>}
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold uppercase text-[#475569] dark:text-white/60 mb-1.5">Work Email</label>
+                      <label htmlFor="sprint-email" className="block text-xs font-bold uppercase text-[#334155] dark:text-white/85 mb-1.5">Work Email *</label>
                       <input
+                        id="sprint-email"
                         type="email"
                         name="Work Email"
                         required
+                        aria-invalid={Boolean(fieldErrors.email)}
                         placeholder="founder@mystore.com"
                         value={email}
-                        onChange={(e) => setEmail(e.target.value)}
-                        className="w-full px-4 py-3 rounded-xl bg-[#F8FAFC] dark:bg-white/5 border border-[#E2E8F0] dark:border-white/10 text-sm text-[#0F172A] dark:text-white placeholder:text-[#475569]/50 dark:placeholder:text-white/30 focus:outline-none focus:border-[#D946EF]"
+                        onChange={(e) => {
+                          setEmail(e.target.value);
+                          if (fieldErrors.email) setFieldErrors(prev => ({ ...prev, email: "" }));
+                          if (formError) setFormError("");
+                        }}
+                        className={`w-full px-4 py-3 rounded-xl bg-[#F8FAFC] dark:bg-white/5 border ${fieldErrors.email ? "border-red-500" : "border-[#E2E8F0] dark:border-white/15"} text-sm text-[#0F172A] dark:text-white placeholder:text-[#52525B] dark:placeholder:text-white/60 focus:outline-none focus:border-[#6D28D9] dark:focus:border-[#A78BFA]`}
                       />
+                      {fieldErrors.email && <p className="text-red-600 dark:text-red-400 text-xs mt-1">{fieldErrors.email}</p>}
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold uppercase text-[#475569] dark:text-white/60 mb-1.5">Monthly Organic Revenue</label>
+                      <label htmlFor="sprint-revenue" className="block text-xs font-bold uppercase text-[#334155] dark:text-white/85 mb-1.5">Monthly Organic Revenue</label>
                       <select 
+                        id="sprint-revenue"
                         name="Monthly Organic Revenue"
                         value={revenue}
                         onChange={(e) => setRevenue(e.target.value)}
-                        className="w-full px-4 py-3 rounded-xl bg-[#F8FAFC] dark:bg-navy border border-[#E2E8F0] dark:border-white/10 text-sm text-[#0F172A] dark:text-white focus:outline-none focus:border-[#D946EF]"
+                        className="w-full px-4 py-3 rounded-xl bg-[#F8FAFC] dark:bg-navy border border-[#E2E8F0] dark:border-white/15 text-sm text-[#0F172A] dark:text-white focus:outline-none focus:border-[#6D28D9] dark:focus:border-[#A78BFA]"
                       >
                         <option value="$10k - $50k / month" className="bg-white dark:bg-navy text-[#0F172A] dark:text-white">$10k - $50k / month</option>
                         <option value="$50k - $100k / month" className="bg-white dark:bg-navy text-[#0F172A] dark:text-white">$50k - $100k / month</option>
@@ -1155,13 +1198,13 @@ export default function ShopifySeoSprint() {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full py-4 rounded-xl bg-gradient-to-r from-[#FF6B4A] via-[#D946EF] to-[#6D28D9] text-white font-bold text-base hover:opacity-95 shadow-lg shadow-[#D946EF]/30 transition-all flex items-center justify-center gap-2 group disabled:opacity-75 disabled:cursor-not-allowed"
+                      className="w-full py-4 rounded-xl bg-gradient-to-r from-[#C2410C] via-[#A21CAF] to-[#6D28D9] text-white font-bold text-base hover:opacity-95 shadow-lg shadow-[#A21CAF]/30 transition-all flex items-center justify-center gap-2 group disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
                     >
                       <span>{isSubmitting ? "Booking Your Review..." : "Book Free SEO Review ($250 Sprint)"}</span>
                       <Send size={18} className={`transform transition-transform ${isSubmitting ? "animate-pulse" : "group-hover:translate-x-1"}`} />
                     </button>
 
-                    <p className="text-[11px] text-center text-[#475569] dark:text-white/60">
+                    <p className="text-[11px] text-center text-[#475569] dark:text-white/75">
                       🔒 100% Confidential. No credit card required to submit review.
                     </p>
                   </form>
@@ -1178,7 +1221,7 @@ export default function ShopifySeoSprint() {
         <div className="sm:max-w-xs">
           <a
             href="#book-sprint"
-            className="w-full sm:w-auto px-6 py-4 sm:rounded-2xl bg-gradient-to-r from-[#FF6B4A] via-[#D946EF] to-[#6D28D9] text-white font-bold shadow-[0_10px_30px_rgba(217,70,239,0.6)] hover:opacity-95 transition-all flex items-center justify-center gap-3 border-t sm:border border-white/20"
+            className="w-full sm:w-auto px-6 py-4 sm:rounded-2xl bg-gradient-to-r from-[#C2410C] via-[#A21CAF] to-[#6D28D9] text-white font-bold shadow-[0_10px_30px_rgba(162,28,175,0.6)] hover:opacity-95 transition-all flex items-center justify-center gap-3 border-t sm:border border-white/20"
           >
             <span className="flex h-2.5 w-2.5 rounded-full bg-white animate-ping"></span>
             <span className="text-sm">Book 48-Hr Sprint ($250)</span>

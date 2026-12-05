@@ -14,6 +14,7 @@ import {
   AUTOMATION_FAQS 
 } from "../data/automationData";
 import { openCalendlyPopup } from "../../lib/utils";
+import { submitWeb3Form, isValidEmail, trackFormConversion } from "../../lib/formSubmit";
 
 export default function AutomationHome() {
   const [activePillar, setActivePillar] = useState<number>(0);
@@ -166,43 +167,51 @@ export default function AutomationHome() {
 
   const handleFormSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (isSubmitting) return;
+
+    const fullName = formData.fullName.trim();
+    const email = formData.email.trim();
+    const companyName = formData.companyName.trim();
+
+    if (fullName.length < 2) {
+      setErrorMessage("Please enter your full name.");
+      return;
+    }
+    if (!isValidEmail(email)) {
+      setErrorMessage("Please enter a valid work email address.");
+      return;
+    }
+    if (companyName.length < 2) {
+      setErrorMessage("Please enter your company name.");
+      return;
+    }
+
     setIsSubmitting(true);
     setErrorMessage(null);
 
-    const data = new FormData();
-    data.append("access_key", "c0573f7d-6191-4374-bc31-ee70ee9fa226");
-    data.append("from_name", "Sheun Hub Automation Division");
-    data.append("subject", `New Automation Audit Request: ${formData.fullName} (${formData.companyName})`);
-    data.append("name", formData.fullName);
-    data.append("email", formData.email);
-    data.append("company", formData.companyName);
-    data.append("phone", formData.phone);
-    data.append("focus_area", formData.automationFocus);
-    data.append("current_stack", formData.currentStack);
-    data.append("message", formData.message);
+    const formattedMessage = `NEW AUTOMATION AUDIT REQUEST - SHEUN HUB\n\nFull Name: ${fullName}\nWork Email: ${email}\nCompany Name: ${companyName}\nPhone: ${formData.phone.trim() || "Not provided"}\nPrimary Focus: ${formData.automationFocus}\nCurrent Software Stack: ${formData.currentStack.trim() || "Not specified"}\n\nManual Bottleneck:\n${formData.message.trim() || "No additional notes provided"}`;
 
-    try {
-      // 1. Submit to Web3Forms
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        body: data
-      });
-      const result = await response.json();
-
-      if (result.success) {
-        // Google Ads Conversion Tracking
-        if (typeof (window as any).gtag !== 'undefined') {
-          (window as any).gtag('event', 'conversion', {'send_to': 'AW-18133653660/tyjNCN6l37IcEJyx5sZD'});
-        }
-
-        setIsSuccess(true);
-      } else {
-        setErrorMessage(result.message || "Something went wrong. Please try again or book a call directly.");
+    const result = await submitWeb3Form({
+      subject: `New Automation Audit Request: ${fullName} (${companyName})`,
+      fromName: "Sheun Hub Automation Division",
+      name: fullName,
+      email,
+      message: formattedMessage,
+      fields: {
+        company: companyName,
+        phone: formData.phone.trim() || "Not provided",
+        focus_area: formData.automationFocus,
+        current_stack: formData.currentStack.trim() || "Not specified"
       }
-    } catch (err: any) {
-      setErrorMessage("Network error. Please book directly through our calendar or email hello@sheun.online.");
-    } finally {
-      setIsSubmitting(false);
+    });
+
+    setIsSubmitting(false);
+
+    if (result.success) {
+      trackFormConversion();
+      setIsSuccess(true);
+    } else {
+      setErrorMessage(result.message);
     }
   };
 
@@ -241,7 +250,7 @@ export default function AutomationHome() {
 
               {/* Punchy Condensed Subheadline */}
               <p className="text-base sm:text-lg text-[#334155] dark:text-white/70 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-                We engineer custom API workflows, intelligent AI voice agents, and GoHighLevel CRM infrastructure that handle your repetitive tasks—accelerating response times, eliminating manual errors, and scaling operations without added payroll.
+                We engineer custom API workflows, intelligent AI voice agents, and GoHighLevel CRM infrastructure that handle your repetitive tasks, accelerating response times, eliminating manual errors, and scaling operations without added payroll.
               </p>
 
               {/* Call to Actions with Calendly Integration */}
@@ -822,8 +831,10 @@ export default function AutomationHome() {
                     Thank you, {formData.fullName}. Our lead automation architect is reviewing your software stack and will deliver your custom blueprint to <strong>{formData.email}</strong> within 24 hours.
                   </p>
                   <button
+                    type="button"
                     onClick={() => {
                       setIsSuccess(false);
+                      setErrorMessage(null);
                       setFormData({
                         fullName: "",
                         email: "",
@@ -834,87 +845,101 @@ export default function AutomationHome() {
                         message: ""
                       });
                     }}
-                    className="px-6 py-2.5 rounded-xl bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-white text-xs font-bold hover:bg-slate-200 dark:hover:bg-white/20"
+                    className="px-6 py-2.5 rounded-xl bg-slate-100 dark:bg-white/10 text-slate-700 dark:text-white text-xs font-bold hover:bg-slate-200 dark:hover:bg-white/20 cursor-pointer"
                   >
                     Submit Another Request
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleFormSubmit} className="space-y-6">
+                <form onSubmit={handleFormSubmit} noValidate className="space-y-6">
                   {errorMessage && (
-                    <div className="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/40 text-rose-700 dark:text-rose-400 text-xs font-mono">
+                    <div role="alert" className="p-4 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-900/40 text-rose-700 dark:text-rose-400 text-xs font-mono">
                       {errorMessage}
                     </div>
                   )}
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-xs font-mono font-bold text-slate-700 dark:text-white/80 uppercase mb-1.5">
+                      <label htmlFor="auto-home-name" className="block text-xs font-mono font-bold text-slate-700 dark:text-white/80 uppercase mb-1.5">
                         Full Name *
                       </label>
                       <input
+                        id="auto-home-name"
                         type="text"
                         required
                         value={formData.fullName}
-                        onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                        onChange={(e) => {
+                          setFormData({ ...formData, fullName: e.target.value });
+                          if (errorMessage) setErrorMessage(null);
+                        }}
                         placeholder="e.g. Marcus Vance"
-                        className="w-full bg-slate-50 dark:bg-white/5 border border-[#CBD5E1] dark:border-white/10 rounded-xl px-4 py-3 text-sm text-[#0F172A] dark:text-white focus:outline-none focus:border-cyan-500 focus:bg-white dark:focus:bg-white/10"
+                        className="w-full bg-slate-50 dark:bg-white/5 border border-[#CBD5E1] dark:border-white/10 rounded-xl px-4 py-3 text-sm text-[#0F172A] dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/55 focus:outline-none focus:border-cyan-500 focus:bg-white dark:focus:bg-white/10"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-mono font-bold text-slate-700 dark:text-white/80 uppercase mb-1.5">
+                      <label htmlFor="auto-home-email" className="block text-xs font-mono font-bold text-slate-700 dark:text-white/80 uppercase mb-1.5">
                         Work Email *
                       </label>
                       <input
+                        id="auto-home-email"
                         type="email"
                         required
                         value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                        onChange={(e) => {
+                          setFormData({ ...formData, email: e.target.value });
+                          if (errorMessage) setErrorMessage(null);
+                        }}
                         placeholder="marcus@company.com"
-                        className="w-full bg-slate-50 dark:bg-white/5 border border-[#CBD5E1] dark:border-white/10 rounded-xl px-4 py-3 text-sm text-[#0F172A] dark:text-white focus:outline-none focus:border-cyan-500 focus:bg-white dark:focus:bg-white/10"
+                        className="w-full bg-slate-50 dark:bg-white/5 border border-[#CBD5E1] dark:border-white/10 rounded-xl px-4 py-3 text-sm text-[#0F172A] dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/55 focus:outline-none focus:border-cyan-500 focus:bg-white dark:focus:bg-white/10"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-xs font-mono font-bold text-slate-700 dark:text-white/80 uppercase mb-1.5">
+                      <label htmlFor="auto-home-company" className="block text-xs font-mono font-bold text-slate-700 dark:text-white/80 uppercase mb-1.5">
                         Company Name *
                       </label>
                       <input
+                        id="auto-home-company"
                         type="text"
                         required
                         value={formData.companyName}
-                        onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
+                        onChange={(e) => {
+                          setFormData({ ...formData, companyName: e.target.value });
+                          if (errorMessage) setErrorMessage(null);
+                        }}
                         placeholder="e.g. Apex Logistics"
-                        className="w-full bg-slate-50 dark:bg-white/5 border border-[#CBD5E1] dark:border-white/10 rounded-xl px-4 py-3 text-sm text-[#0F172A] dark:text-white focus:outline-none focus:border-cyan-500 focus:bg-white dark:focus:bg-white/10"
+                        className="w-full bg-slate-50 dark:bg-white/5 border border-[#CBD5E1] dark:border-white/10 rounded-xl px-4 py-3 text-sm text-[#0F172A] dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/55 focus:outline-none focus:border-cyan-500 focus:bg-white dark:focus:bg-white/10"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-mono font-bold text-slate-700 dark:text-white/80 uppercase mb-1.5">
+                      <label htmlFor="auto-home-phone" className="block text-xs font-mono font-bold text-slate-700 dark:text-white/80 uppercase mb-1.5">
                         Phone Number (Optional)
                       </label>
                       <input
+                        id="auto-home-phone"
                         type="tel"
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         placeholder="+1 (555) 000-0000"
-                        className="w-full bg-slate-50 dark:bg-white/5 border border-[#CBD5E1] dark:border-white/10 rounded-xl px-4 py-3 text-sm text-[#0F172A] dark:text-white focus:outline-none focus:border-cyan-500 focus:bg-white dark:focus:bg-white/10"
+                        className="w-full bg-slate-50 dark:bg-white/5 border border-[#CBD5E1] dark:border-white/10 rounded-xl px-4 py-3 text-sm text-[#0F172A] dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/55 focus:outline-none focus:border-cyan-500 focus:bg-white dark:focus:bg-white/10"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div>
-                      <label className="block text-xs font-mono font-bold text-slate-700 dark:text-white/80 uppercase mb-1.5">
+                      <label htmlFor="auto-home-focus" className="block text-xs font-mono font-bold text-slate-700 dark:text-white/80 uppercase mb-1.5">
                         Primary Automation Focus
                       </label>
                       <select
+                        id="auto-home-focus"
                         value={formData.automationFocus}
                         onChange={(e) => setFormData({ ...formData, automationFocus: e.target.value })}
-                        className="w-full bg-slate-50 dark:bg-white/5 border border-[#CBD5E1] dark:border-white/10 rounded-xl px-4 py-3 text-sm text-[#0F172A] dark:text-white focus:outline-none focus:border-cyan-500 focus:bg-white dark:focus:bg-white/10"
+                        className="w-full bg-slate-50 dark:bg-navy border border-[#CBD5E1] dark:border-white/10 rounded-xl px-4 py-3 text-sm text-[#0F172A] dark:text-white focus:outline-none focus:border-cyan-500 focus:bg-white dark:focus:bg-navy"
                       >
                         <option value="AI Voice Agents & Calling" className="dark:bg-navy dark:text-white">AI Voice Agents &amp; Inbound Calling</option>
                         <option value="API & Workflow Middleware" className="dark:bg-navy dark:text-white">API &amp; Middleware (n8n / Make / Python)</option>
@@ -925,36 +950,38 @@ export default function AutomationHome() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-mono font-bold text-slate-700 dark:text-white/80 uppercase mb-1.5">
+                      <label htmlFor="auto-home-stack" className="block text-xs font-mono font-bold text-slate-700 dark:text-white/80 uppercase mb-1.5">
                         Current Software Stack
                       </label>
                       <input
+                        id="auto-home-stack"
                         type="text"
                         value={formData.currentStack}
                         onChange={(e) => setFormData({ ...formData, currentStack: e.target.value })}
                         placeholder="e.g. HubSpot, Shopify, Google Sheets, Slack"
-                        className="w-full bg-slate-50 dark:bg-white/5 border border-[#CBD5E1] dark:border-white/10 rounded-xl px-4 py-3 text-sm text-[#0F172A] dark:text-white focus:outline-none focus:border-cyan-500 focus:bg-white dark:focus:bg-white/10"
+                        className="w-full bg-slate-50 dark:bg-white/5 border border-[#CBD5E1] dark:border-white/10 rounded-xl px-4 py-3 text-sm text-[#0F172A] dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/55 focus:outline-none focus:border-cyan-500 focus:bg-white dark:focus:bg-white/10"
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono font-bold text-slate-700 dark:text-white/80 uppercase mb-1.5">
+                    <label htmlFor="auto-home-message" className="block text-xs font-mono font-bold text-slate-700 dark:text-white/80 uppercase mb-1.5">
                       What is your biggest manual bottleneck right now?
                     </label>
                     <textarea
+                      id="auto-home-message"
                       rows={3}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder="Briefly describe what repetitive task or disconnect takes up your team's time..."
-                      className="w-full bg-slate-50 dark:bg-white/5 border border-[#CBD5E1] dark:border-white/10 rounded-xl px-4 py-3 text-sm text-[#0F172A] dark:text-white focus:outline-none focus:border-cyan-500 focus:bg-white dark:focus:bg-white/10"
+                      className="w-full bg-slate-50 dark:bg-white/5 border border-[#CBD5E1] dark:border-white/10 rounded-xl px-4 py-3 text-sm text-[#0F172A] dark:text-white placeholder:text-slate-500 dark:placeholder:text-white/55 focus:outline-none focus:border-cyan-500 focus:bg-white dark:focus:bg-white/10"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-4 rounded-2xl bg-gradient-to-r from-cyan-500 via-cyan-600 to-[#6D28D9] text-white font-extrabold text-base hover:opacity-95 shadow-lg shadow-cyan-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                    className="w-full py-4 rounded-2xl bg-gradient-to-r from-cyan-500 via-cyan-600 to-[#6D28D9] text-white font-extrabold text-base hover:opacity-95 shadow-lg shadow-cyan-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     <Send className="w-4 h-4" />
                     <span>{isSubmitting ? "Submitting Audit Request..." : "Request Written Blueprint (Direct to Inbox)"}</span>
