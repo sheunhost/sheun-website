@@ -652,20 +652,20 @@ const mainPages = {
           <p><a href="#claim-offer">Claim Your Offer</a></p>
         </section>
         <section id="christmas-services">
-          <h2>Our Services for Growing Shopify Brands</h2>
+          <h2>Our Services for Growing Shopify Brands ($147 USD, regularly $259)</h2>
           <ul>
-            <li>Shopify Migration</li>
-            <li>Shopify Development and Redesign</li>
-            <li>Shopify Store Optimization</li>
-            <li>Shopify SEO</li>
-            <li>Store Speed Improvement</li>
-            <li>Conversion Rate Optimization</li>
+            <li>$147 - Shopify Migration (regularly $259)</li>
+            <li>$147 - Shopify Development and Redesign (regularly $259)</li>
+            <li>$147 - Shopify Store Optimization (regularly $259)</li>
+            <li>$147 - Shopify SEO (regularly $259)</li>
+            <li>$147 - Store Speed Improvement (regularly $259)</li>
+            <li>$147 - Conversion Rate Optimization (regularly $259)</li>
           </ul>
         </section>
         <section>
           <h2>Why Sheun Hub?</h2>
           <p>Sheun Hub is a dedicated Shopify development and e-commerce growth studio focused on helping international online stores migrate cleanly, improve theme architecture, and strengthen buyer conversion paths.</p>
-          <p><a href="https://www.sheun.online">Sheun Hub Website</a> | <a href="https://www.linkedin.com/in/sheun-hub-26b876321">LinkedIn Profile</a></p>
+          <p><a href="https://www.sheun.online">Visit Sheun Hub Website</a> | <a href="https://www.linkedin.com/in/sheun-hub-26b876321">View LinkedIn</a></p>
         </section>
         <section id="claim-offer">
           <h2>Claim Your Christmas Offer ($147 USD)</h2>

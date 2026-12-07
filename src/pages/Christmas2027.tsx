@@ -1,11 +1,9 @@
 import { useState, FormEvent } from "react";
-import { Link } from "react-router-dom";
 import {
   ArrowRight,
   CheckCircle2,
   ExternalLink,
   Gift,
-  Globe,
   Loader2,
   Send,
   ShieldCheck,
@@ -26,7 +24,6 @@ interface CampaignService {
   value: string;
   image: string;
   imageAlt: string;
-  href: string;
 }
 
 const campaignServices: CampaignService[] = [
@@ -39,7 +36,6 @@ const campaignServices: CampaignService[] = [
       "Preserves product catalogs, customer records, and 301 SEO redirects so you enter 2027 without broken links or platform bottlenecks.",
     image: "/christmas/service-storefront.webp",
     imageAlt: "Editorial e-commerce packaging and Shopify storefront migration workspace",
-    href: "/shopify-migration",
   },
   {
     index: "02",
@@ -50,7 +46,6 @@ const campaignServices: CampaignService[] = [
       "Replaces rigid theme workarounds with clean, maintainable sections that elevate brand presentation across mobile and desktop.",
     image: "/portfolio/lumiere-card.webp",
     imageAlt: "Bespoke Shopify storefront redesign built by Sheun Hub",
-    href: "/shopify-development",
   },
   {
     index: "03",
@@ -61,7 +56,6 @@ const campaignServices: CampaignService[] = [
       "Streamlines merchandising structure and removes hidden storefront friction before Q1 marketing campaigns scale.",
     image: "/christmas/service-optimization.webp",
     imageAlt: "Precision drafting tools and optimization analytics on dark walnut desk",
-    href: "/shopify-optimization",
   },
   {
     index: "04",
@@ -72,7 +66,6 @@ const campaignServices: CampaignService[] = [
       "Helps search engines index collections and product pages accurately for stronger organic visibility throughout the year ahead.",
     image: "/portfolio/ofino-card.webp",
     imageAlt: "Clean Shopify product hierarchy and structured collection design",
-    href: "/services/seo",
   },
   {
     index: "05",
@@ -83,7 +76,6 @@ const campaignServices: CampaignService[] = [
       "Delivers a faster mobile browsing experience so paid and organic shoppers reach product pages without waiting.",
     image: "/portfolio/momento-card.webp",
     imageAlt: "Fast responsive Shopify storefront layout across product collections",
-    href: "/services/speed",
   },
   {
     index: "06",
@@ -94,7 +86,6 @@ const campaignServices: CampaignService[] = [
       "Makes buying easier on mobile and desktop so more visitors complete checkout without hesitation.",
     image: "/portfolio/store1-card.webp",
     imageAlt: "Conversion-focused Shopify storefront product page architecture",
-    href: "/services/cro",
   },
 ];
 
@@ -106,13 +97,13 @@ const upgradeHighlights = [
 ];
 
 const helpOptions = [
-  "Your Christmas Store Upgrade ($147 Package)",
-  "Shopify Migration",
-  "Shopify Development and Redesign",
-  "Shopify Store Optimization",
-  "Shopify SEO",
-  "Store Speed Improvement",
-  "Conversion Rate Optimization",
+  "$147 - Your Christmas Store Upgrade",
+  "$147 - Shopify Migration",
+  "$147 - Shopify Development and Redesign",
+  "$147 - Shopify Store Optimization",
+  "$147 - Shopify SEO",
+  "$147 - Store Speed Improvement",
+  "$147 - Conversion Rate Optimization",
 ];
 
 function scrollToSection(id: string) {
@@ -177,7 +168,8 @@ export default function Christmas2027() {
     const formattedMessage = [
       "CHRISTMAS 2026 / NEW YEAR 2027 CAMPAIGN ENQUIRY - SHEUN HUB",
       "",
-      "Promotional Offer: $147 USD (Regularly $259)",
+      "Source Page: https://www.sheun.online/christmas-2027",
+      "Discount Price: $147 USD (Regularly $259)",
       `Full Name: ${cleanName}`,
       `Business Email: ${cleanEmail}`,
       `Store URL: ${cleanUrl}`,
@@ -188,14 +180,15 @@ export default function Christmas2027() {
     ].join("\n");
 
     const result = await submitWeb3Form({
-      subject: `Christmas 2027 Offer ($147) Enquiry from ${cleanName}`,
-      fromName: "Sheun Hub Christmas 2027 Campaign",
+      subject: `Christmas Page ($147 USD) Enquiry: ${helpTopic} - ${cleanName}`,
+      fromName: "Sheun Hub Christmas 2027 ($147 Offer)",
       name: cleanName,
       email: cleanEmail,
       message: formattedMessage,
       fields: {
+        source_page: "/christmas-2027",
         campaign: "Christmas 2026 / New Year 2027",
-        promotional_price: "$147 USD (Original $259)",
+        offer_price: "$147 USD (Main Price $259)",
         store_url: cleanUrl,
         help_topic: helpTopic,
         additional_details: cleanDetails || "Not provided",
@@ -238,7 +231,7 @@ export default function Christmas2027() {
       },
       areaServed: "Worldwide",
       description:
-        "Shopify migration, development, SEO, store optimization, speed improvement, and conversion rate optimization prepared ahead of 2027.",
+        "Shopify migration, development, SEO, store optimization, speed improvement, and conversion rate optimization for $147 USD (originally $259) ahead of 2027.",
       offers: {
         "@type": "Offer",
         price: "147",
@@ -322,7 +315,11 @@ export default function Christmas2027() {
               </div>
 
               <div className="pt-5 border-t border-[#D4AF37]/20 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-[#D6C7B4]">
-                <span>Christmas Store Upgrade: $147 USD</span>
+                <span>
+                  Christmas Store Upgrade:{" "}
+                  <span className="line-through text-[#A99782] mr-1.5">$259</span>
+                  <span className="font-semibold text-[#F2D779]">$147 USD</span>
+                </span>
                 <span aria-hidden="true" className="text-[#D4AF37]/50">
                   ·
                 </span>
@@ -491,12 +488,16 @@ export default function Christmas2027() {
                     </div>
 
                     <div className="p-7 space-y-4">
-                      <div className="text-xs font-semibold text-[#E6C767] tabular-nums">
-                        {service.index}. {service.title}
+                      <div className="flex items-center justify-between gap-3 text-xs font-semibold tabular-nums">
+                        <span className="text-[#E6C767]">Service {service.index}</span>
+                        <span className="inline-flex items-baseline gap-1.5">
+                          <span className="text-[#A99782] line-through">$259</span>
+                          <span className="text-[#F2D779]">$147 USD</span>
+                        </span>
                       </div>
 
                       <h3 className="text-xl font-serif font-bold text-[#FBF7EF] leading-snug">
-                        {service.title}
+                        $147 - {service.title}
                       </h3>
 
                       <p className="text-sm text-[#EAE0D2] leading-relaxed">
@@ -512,24 +513,22 @@ export default function Christmas2027() {
                     </div>
                   </div>
 
-                  <div className="px-7 pb-7 pt-2 flex flex-wrap items-center justify-between gap-4">
-                    <Link
-                      to={service.href}
-                      className="text-sm font-semibold text-[#E6C767] hover:text-[#FBF7EF] inline-flex items-center gap-1.5 transition-colors whitespace-nowrap"
-                    >
-                      <span>Service details</span>
-                      <ArrowRight size={15} />
-                    </Link>
+                  <div className="px-7 pb-7 pt-2 flex flex-wrap items-center justify-between gap-4 border-t border-[#D4AF37]/15 mt-2">
+                    <span className="inline-flex items-baseline gap-2 font-serif tabular-nums">
+                      <span className="text-xs text-[#A99782] line-through">$259</span>
+                      <span className="text-sm font-bold text-[#F2D779]">$147 USD</span>
+                    </span>
 
                     <button
                       type="button"
                       onClick={() => {
-                        setHelpTopic(service.title);
+                        setHelpTopic(`$147 - ${service.title}`);
                         scrollToSection("claim-offer");
                       }}
-                      className="text-xs font-semibold text-[#FBF7EF] hover:text-[#F2D779] underline underline-offset-4 cursor-pointer whitespace-nowrap"
+                      className="text-sm font-semibold text-[#E6C767] hover:text-[#FBF7EF] inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
                     >
-                      Select in form
+                      <span>Claim for $147</span>
+                      <ArrowRight size={15} />
                     </button>
                   </div>
                 </article>
@@ -592,23 +591,24 @@ export default function Christmas2027() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-4 pt-2">
+              <div className="pt-1 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-[#574338]">
                 <a
                   href="https://www.sheun.online"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#0E241C] hover:bg-[#143327] text-[#FBF7EF] border border-[#D4AF37]/40 font-semibold text-sm transition-colors whitespace-nowrap shrink-0 min-h-[44px]"
+                  className="hover:text-[#1A100B] underline underline-offset-4 transition-colors"
                 >
-                  <Globe size={16} className="text-[#E6C767]" />
-                  <span>Visit Sheun Hub Website</span>
+                  Visit Sheun Hub Website
                 </a>
-
+                <span aria-hidden="true" className="text-[#7C5A10]/60">
+                  ·
+                </span>
                 <a
                   href="https://www.linkedin.com/in/sheun-hub-26b876321"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-[#F3EBD8] text-[#1A100B] border border-[#1A100B]/20 font-semibold text-sm transition-colors whitespace-nowrap shrink-0 min-h-[44px]"
+                  className="inline-flex items-center gap-1 hover:text-[#1A100B] underline underline-offset-4 transition-colors"
                 >
-                  <span>LinkedIn Profile</span>
-                  <ExternalLink size={15} className="text-[#7C5A10]" />
+                  <span>View LinkedIn</span>
+                  <ExternalLink size={12} className="text-[#7C5A10]" />
                 </a>
               </div>
             </Reveal>
