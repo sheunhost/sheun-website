@@ -5,6 +5,7 @@ import {
 import AutomationPageWrapper from "../components/AutomationPageWrapper";
 import { openCalendlyPopup } from "../../lib/utils";
 import { submitWeb3Form, isValidEmail, trackFormConversion } from "../../lib/formSubmit";
+import Reveal from "../../components/motion/Reveal";
 
 export default function AutomationContact() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -136,7 +137,7 @@ export default function AutomationContact() {
             <div className="lg:col-span-5 space-y-8">
               
               {/* Instant Calendly Card */}
-              <div className="bg-white border-2 border-cyan-300 rounded-3xl p-8 space-y-6 shadow-xl relative overflow-hidden">
+              <Reveal className="bg-white border-2 border-cyan-300 rounded-3xl p-8 space-y-6 shadow-xl relative overflow-hidden">
                 <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-cyan-500 to-[#6D28D9]" />
                 
                 <div className="flex items-center gap-3">
@@ -155,16 +156,16 @@ export default function AutomationContact() {
 
                 <button
                   onClick={openCalendlyPopup}
-                  className="w-full py-4 rounded-2xl font-bold text-sm text-white bg-gradient-to-r from-cyan-500 via-cyan-600 to-[#6D28D9] hover:opacity-95 shadow-md shadow-cyan-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  className="btn-shine w-full py-4 rounded-2xl font-bold text-sm text-white bg-gradient-to-r from-cyan-500 via-cyan-600 to-[#6D28D9] hover:opacity-95 shadow-md shadow-cyan-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Calendar className="w-4 h-4" />
                   <span>Book Strategy Call Directly</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
-              </div>
+              </Reveal>
 
               {/* Consultation Agenda Card */}
-              <div className="bg-white border border-[#E2E8F0] rounded-3xl p-8 space-y-6 shadow-sm">
+              <Reveal delay={0.1} className="bg-white border border-[#E2E8F0] rounded-3xl p-8 space-y-6 shadow-sm">
                 <h3 className="text-xl font-bold text-[#0F172A]">What Happens on the Call?</h3>
                 
                 <ul className="space-y-4 text-sm text-slate-600">
@@ -202,13 +203,13 @@ export default function AutomationContact() {
                     <span>Direct: hello@sheun.online</span>
                   </div>
                 </div>
-              </div>
+              </Reveal>
 
             </div>
 
             {/* Right Form Column */}
             <div className="lg:col-span-7">
-              <div className="bg-white border border-[#E2E8F0] rounded-3xl p-8 sm:p-12 shadow-xl">
+              <Reveal delay={0.12} className="bg-white border border-[#E2E8F0] rounded-3xl p-8 sm:p-12 shadow-xl">
                 
                 <div className="mb-8 pb-6 border-b border-slate-100">
                   <h2 className="text-2xl font-bold text-[#0F172A]">Or Submit Project Details</h2>
@@ -440,7 +441,7 @@ export default function AutomationContact() {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full py-4 rounded-2xl bg-gradient-to-r from-cyan-500 via-cyan-600 to-[#6D28D9] text-white font-extrabold text-base hover:opacity-95 shadow-lg shadow-cyan-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                      className="btn-shine w-full py-4 rounded-2xl bg-gradient-to-r from-cyan-500 via-cyan-600 to-[#6D28D9] text-white font-extrabold text-base hover:opacity-95 shadow-lg shadow-cyan-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                     >
                       <Send className="w-4 h-4" />
                       <span>{isSubmitting ? "Submitting Scoping Form..." : "Submit Project Intake"}</span>
@@ -454,7 +455,7 @@ export default function AutomationContact() {
                   </form>
                 )}
 
-              </div>
+              </Reveal>
             </div>
 
           </div>

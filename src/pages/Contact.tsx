@@ -2,7 +2,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2, Gift, Star, ArrowRight, Zap, Palette, Layout, Info } from "lucide-react";
 import PageWrapper from "../components/PageWrapper";
 import { useState, FormEvent } from "react";
-import ScrollReveal from "../components/ScrollReveal";
+import Reveal from "../components/motion/Reveal";
 import { GmailIcon, LinkedInIcon } from "../components/icons/SocialIcons";
 import ProjectEnquiryForm from "../components/ProjectEnquiryForm";
 import { submitWeb3Form, isValidEmail, isLikelyValidUrl, trackFormConversion } from "../lib/formSubmit";
@@ -140,7 +140,7 @@ export default function Contact() {
       </section>
 
       {/* Main Content: Bento Info + Master Form */}
-      <ScrollReveal>
+      <Reveal>
         <section className="py-32 bg-white dark:bg-navy relative" id="contact-form">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
@@ -237,10 +237,10 @@ export default function Contact() {
           </div>
         </div>
       </section>
-    </ScrollReveal>
+    </Reveal>
 
       {/* Direct Audit CTA - High Impact */}
-      <ScrollReveal>
+      <Reveal>
         <section className="py-24 bg-light dark:bg-navy overflow-hidden">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-px bg-white/50 dark:bg-white/5 border border-navy/5 dark:border-white/10 rounded-[60px] overflow-hidden shadow-sm">
@@ -336,7 +336,7 @@ export default function Contact() {
                       <button 
                         type="submit" 
                         disabled={isAuditSubmitting}
-                        className="w-full bg-[#6D28D9] hover:bg-[#5B21B6] text-white py-8 rounded-full font-bold text-xl hover:scale-[1.02] active:scale-95 transition-all shadow-2xl flex items-center justify-center gap-4 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                        className="btn-shine w-full bg-[#6D28D9] hover:bg-[#5B21B6] text-white py-8 rounded-full font-bold text-xl hover:scale-[1.02] active:scale-95 transition-all shadow-2xl flex items-center justify-center gap-4 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                       >
                         {isAuditSubmitting ? (
                           <div className="w-8 h-8 border-4 border-white/30 border-t-white rounded-full animate-spin" />
@@ -395,9 +395,9 @@ export default function Contact() {
           </div>
         </div>
       </section>
-    </ScrollReveal>
+    </Reveal>
       {/* FAQ Section */}
-      <ScrollReveal>
+      <Reveal>
         <section className="py-32 bg-white dark:bg-navy">
           <div className="container mx-auto px-6">
             <div className="max-w-4xl mx-auto space-y-20">
@@ -431,16 +431,16 @@ export default function Contact() {
                     a: "Absolutely. I work with both established brands and high-potential startups. If your business plan is solid, I'm happy to help you scale."
                   }
                 ].map((faq, i) => (
-                  <div key={i} className="space-y-4">
+                  <Reveal key={i} delay={i * 0.08} className="space-y-4">
                     <h3 className="text-xl font-bold text-navy dark:text-white tracking-tight">{faq.q}</h3>
                     <p className="text-navy/60 dark:text-white/70 leading-relaxed">{faq.a}</p>
-                  </div>
+                  </Reveal>
                 ))}
               </div>
             </div>
           </div>
         </section>
-      </ScrollReveal>
+      </Reveal>
 
     </PageWrapper>
   );

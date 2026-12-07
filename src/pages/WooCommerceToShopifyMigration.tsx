@@ -8,6 +8,7 @@ import SocialShare from "../components/SocialShare";
 import { generateContentBlocks, faqsData } from "../data/blogExpandedData";
 import { PullQuote, CalloutBox, FAQSection } from "../components/BlogDeepDive";
 import { blogPostsData } from "../data/blogPostsData";
+import Reveal from "../components/motion/Reveal";
 
 const DEFAULT_COMMENTS = [
   { name: "David K.", text: "This checklist is a lifesaver. I was terrified of losing my organic traffic rankings during our store migration." }
@@ -88,23 +89,29 @@ export default function WooCommerceToShopifyMigration({ isEmbedded = false }: { 
           </p>
         </div>
 
-        <h2 className="text-2xl sm:text-3xl font-bold text-navy dark:text-white mt-12 mb-6 font-sans tracking-tight">
-          1. The URL Structural Conflict & 301 Redirect Mapping
-        </h2>
+        <Reveal>
+          <h2 className="text-2xl sm:text-3xl font-bold text-navy dark:text-white mt-12 mb-6 font-sans tracking-tight">
+            1. The URL Structural Conflict & 301 Redirect Mapping
+          </h2>
+        </Reveal>
         <p>
           WooCommerce uses dynamic category endpoints such as <code>/product-category/accessories/</code>, whereas Shopify enforces standard paths like <code>/collections/accessories</code>. You must export your full XML sitemap and build comprehensive 1-to-1 301 redirects within Shopify's URL Redirects manager before making the DNS switch.
         </p>
 
-        <h2 className="text-2xl sm:text-3xl font-bold text-navy dark:text-white mt-12 mb-6 font-sans tracking-tight">
-          2. Preserving Historical Meta Data & Structured Schema
-        </h2>
+        <Reveal>
+          <h2 className="text-2xl sm:text-3xl font-bold text-navy dark:text-white mt-12 mb-6 font-sans tracking-tight">
+            2. Preserving Historical Meta Data & Structured Schema
+          </h2>
+        </Reveal>
         <p>
           Ensure all product meta titles, descriptions, and custom schema markups are systematically exported from Yoast/RankMath and mapped to Shopify's product fields and JSON-LD templates to retain rich snippet visibility in search results.
         </p>
 
-        <h2 className="text-2xl sm:text-3xl font-bold text-navy dark:text-white mt-12 mb-6 font-sans tracking-tight">
-          3. DNS Cutover & Google Search Console Validation
-        </h2>
+        <Reveal>
+          <h2 className="text-2xl sm:text-3xl font-bold text-navy dark:text-white mt-12 mb-6 font-sans tracking-tight">
+            3. DNS Cutover & Google Search Console Validation
+          </h2>
+        </Reveal>
         <p>
           Execute your DNS migration during off-peak hours, verify SSL certificate provisioning, and immediately submit your updated Shopify <code>sitemap.xml</code> in Google Search Console to accelerate crawler re-indexing.
         </p>
@@ -121,20 +128,24 @@ export default function WooCommerceToShopifyMigration({ isEmbedded = false }: { 
       
       {/* Discussion & Comments */}
       <div className="pt-12 mt-12 border-t border-navy/10 dark:border-white/10">
-        <div className="flex items-center gap-3 mb-8">
-          <MessageSquare className="w-6 h-6 text-[#6D28D9] dark:text-[#A78BFA]" />
-          <h3 className="text-2xl font-bold text-navy dark:text-white tracking-tight">Discussion ({comments.length})</h3>
-        </div>
+        <Reveal>
+          <div className="flex items-center gap-3 mb-8">
+            <MessageSquare className="w-6 h-6 text-[#6D28D9] dark:text-[#A78BFA]" />
+            <h3 className="text-2xl font-bold text-navy dark:text-white tracking-tight">Discussion ({comments.length})</h3>
+          </div>
+        </Reveal>
 
         <div className="space-y-6 mb-12">
           {comments.map((comment, i) => (
-            <div key={i} className="bg-light dark:bg-white/5 p-6 rounded-2xl border border-navy/5 dark:border-white/5 space-y-2">
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 bg-[#6D28D9]/15 dark:bg-[#A78BFA]/20 text-[#6D28D9] dark:text-[#A78BFA] rounded-full flex items-center justify-center font-bold text-xs">{comment.name.charAt(0)}</div>
-                <span className="font-bold text-navy dark:text-white text-base">{comment.name}</span>
+            <Reveal key={i} delay={i * 0.08}>
+              <div className="bg-light dark:bg-white/5 p-6 rounded-2xl border border-navy/5 dark:border-white/5 space-y-2">
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 bg-[#6D28D9]/15 dark:bg-[#A78BFA]/20 text-[#6D28D9] dark:text-[#A78BFA] rounded-full flex items-center justify-center font-bold text-xs">{comment.name.charAt(0)}</div>
+                  <span className="font-bold text-navy dark:text-white text-base">{comment.name}</span>
+                </div>
+                <p className="text-navy/75 dark:text-white/75 leading-relaxed text-sm pl-11">{comment.text}</p>
               </div>
-              <p className="text-navy/75 dark:text-white/75 leading-relaxed text-sm pl-11">{comment.text}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
 
@@ -158,7 +169,7 @@ export default function WooCommerceToShopifyMigration({ isEmbedded = false }: { 
               Comment posted!
             </p>
           )}
-          <button type="submit" className="bg-navy dark:bg-[#6D28D9] text-white px-6 py-3 rounded-xl font-bold text-sm tracking-wider uppercase inline-flex items-center gap-2 hover:bg-[#6D28D9] dark:hover:bg-[#5B21B6] transition-all shadow-md cursor-pointer">
+          <button type="submit" className="btn-shine bg-navy dark:bg-[#6D28D9] text-white px-6 py-3 rounded-xl font-bold text-sm tracking-wider uppercase inline-flex items-center gap-2 hover:bg-[#6D28D9] dark:hover:bg-[#5B21B6] transition-all shadow-md cursor-pointer">
             Post Comment <Send size={15} />
           </button>
         </form>

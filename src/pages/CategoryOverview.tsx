@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle2, ChevronDown, ShieldCheck, Video } from "lucide-react";
 import PageWrapper from "../components/PageWrapper";
+import Reveal from "../components/motion/Reveal";
 import ServiceVisualMockup from "../components/ServiceVisualMockup";
 import ProjectEnquiryForm from "../components/ProjectEnquiryForm";
 import { serviceCategories, individualServices, type ServiceCategoryId } from "../data/serviceArchitecture";
@@ -83,7 +84,7 @@ export default function CategoryOverview({ categoryId }: CategoryOverviewProps) 
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <a
                 href="#category-enquiry-form"
-                className="px-7 py-4 rounded-full bg-[#6D28D9] hover:bg-[#5B21B6] text-white font-bold text-sm uppercase tracking-wider shadow-lg shadow-[#6D28D9]/25 inline-flex items-center gap-2.5 transition-all"
+                className="btn-shine px-7 py-4 rounded-full bg-[#6D28D9] hover:bg-[#5B21B6] text-white font-bold text-sm uppercase tracking-wider shadow-lg shadow-[#6D28D9]/25 inline-flex items-center gap-2.5 transition-all"
               >
                 <span>{category.primaryCta}</span>
                 <ArrowRight size={17} />
@@ -110,83 +111,88 @@ export default function CategoryOverview({ categoryId }: CategoryOverviewProps) 
       {/* Services Inside This Category */}
       <section id="category-services" className="py-20 bg-[#F8FAFC] dark:bg-white/[0.02] border-b border-[#E2E8F0] dark:border-white/10">
         <div className="container mx-auto px-6 max-w-7xl space-y-12">
-          <div className="max-w-3xl space-y-3">
+          <Reveal className="max-w-3xl space-y-3">
             <span className="text-xs font-bold uppercase tracking-widest text-[#6D28D9] dark:text-[#A78BFA]">
               Included Services
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-[#0F172A] dark:text-white tracking-tight">
               Specialized {category.shortName} Solutions
             </h2>
-          </div>
+          </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {childServices.map((svc) => (
-              <Link
-                key={svc.id}
-                to={svc.path}
-                className="group p-7 rounded-3xl bg-white dark:bg-navy border border-[#E2E8F0] dark:border-white/10 hover:border-[#6D28D9]/50 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between space-y-6"
-              >
-                <div className="space-y-4">
-                  <h3 className="text-xl font-bold text-[#0F172A] dark:text-white group-hover:text-[#6D28D9] dark:group-hover:text-[#A78BFA] transition-colors">
-                    {svc.title}
-                  </h3>
-                  <p className="text-sm text-[#475569] dark:text-white/70 leading-relaxed">
-                    {svc.subtitle}
-                  </p>
-                  <ul className="space-y-1.5 pt-2">
-                    {svc.includedSummary.slice(0, 3).map((point) => (
-                      <li key={point} className="flex items-start gap-2 text-xs text-[#334155] dark:text-white/75">
-                        <CheckCircle2 size={14} className="text-[#6D28D9] dark:text-[#A78BFA] shrink-0 mt-0.5" />
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="pt-4 border-t border-[#E2E8F0] dark:border-white/10 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#6D28D9] dark:text-[#A78BFA]">
-                  <span>View Service Details</span>
-                  <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
-                </div>
-              </Link>
+            {childServices.map((svc, idx) => (
+              <Reveal key={svc.id} delay={(idx % 3) * 0.08} className="flex">
+                <Link
+                  to={svc.path}
+                  className="group w-full p-7 rounded-3xl bg-white dark:bg-navy border border-[#E2E8F0] dark:border-white/10 hover:border-[#6D28D9]/50 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between space-y-6"
+                >
+                  <div className="space-y-4">
+                    <h3 className="text-xl font-bold text-[#0F172A] dark:text-white group-hover:text-[#6D28D9] dark:group-hover:text-[#A78BFA] transition-colors">
+                      {svc.title}
+                    </h3>
+                    <p className="text-sm text-[#475569] dark:text-white/70 leading-relaxed">
+                      {svc.subtitle}
+                    </p>
+                    <ul className="space-y-1.5 pt-2">
+                      {svc.includedSummary.slice(0, 3).map((point) => (
+                        <li key={point} className="flex items-start gap-2 text-xs text-[#334155] dark:text-white/75">
+                          <CheckCircle2 size={14} className="text-[#6D28D9] dark:text-[#A78BFA] shrink-0 mt-0.5" />
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="pt-4 border-t border-[#E2E8F0] dark:border-white/10 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#6D28D9] dark:text-[#A78BFA]">
+                    <span>View Service Details</span>
+                    <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
+                  </div>
+                </Link>
+              </Reveal>
             ))}
 
             {categoryId === "optimization" && (
               <>
-                <Link
-                  to="/shopify-seo-sprint"
-                  className="group p-7 rounded-3xl bg-white dark:bg-navy border border-[#A21CAF]/35 dark:border-[#D946EF]/35 hover:border-[#A21CAF] dark:hover:border-[#D946EF] shadow-sm hover:shadow-xl transition-all flex flex-col justify-between space-y-6"
-                >
-                  <div className="space-y-3">
-                    <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#A21CAF]/10 dark:bg-[#D946EF]/15 text-[#A21CAF] dark:text-[#E879F9]">
-                      Focused Action
-                    </span>
-                    <h3 className="text-xl font-bold text-[#0F172A] dark:text-white">48-Hour Shopify SEO Sprint</h3>
-                    <p className="text-sm text-[#475569] dark:text-white/70 leading-relaxed">
-                      Rapid technical SEO remediation covering metadata, schema checks, alt tags, and crawl cleanup.
-                    </p>
-                  </div>
-                  <div className="pt-4 border-t border-[#E2E8F0] dark:border-white/10 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#A21CAF] dark:text-[#E879F9]">
-                    <span>Explore SEO Sprint</span>
-                    <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
-                  </div>
-                </Link>
-                <Link
-                  to="/shopify-store-audit"
-                  className="group p-7 rounded-3xl bg-white dark:bg-navy border border-[#C2410C]/35 dark:border-[#FF8A70]/35 hover:border-[#C2410C] dark:hover:border-[#FF8A70] shadow-sm hover:shadow-xl transition-all flex flex-col justify-between space-y-6"
-                >
-                  <div className="space-y-3">
-                    <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#C2410C]/10 dark:bg-[#FF8A70]/15 text-[#C2410C] dark:text-[#FF8A70]">
-                      Diagnostic Review
-                    </span>
-                    <h3 className="text-xl font-bold text-[#0F172A] dark:text-white">Shopify Store Audit</h3>
-                    <p className="text-sm text-[#475569] dark:text-white/70 leading-relaxed">
-                      Deep evaluation of storefront UX, technical SEO bottlenecks, and checkout clarity with prioritized recommendations.
-                    </p>
-                  </div>
-                  <div className="pt-4 border-t border-[#E2E8F0] dark:border-white/10 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#C2410C] dark:text-[#FF8A70]">
-                    <span>Explore Store Audit</span>
-                    <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
-                  </div>
-                </Link>
+                <Reveal delay={0} className="flex">
+                  <Link
+                    to="/shopify-seo-sprint"
+                    className="group w-full p-7 rounded-3xl bg-white dark:bg-navy border border-[#A21CAF]/35 dark:border-[#D946EF]/35 hover:border-[#A21CAF] dark:hover:border-[#D946EF] shadow-sm hover:shadow-xl transition-all flex flex-col justify-between space-y-6"
+                  >
+                    <div className="space-y-3">
+                      <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#A21CAF]/10 dark:bg-[#D946EF]/15 text-[#A21CAF] dark:text-[#E879F9]">
+                        Focused Action
+                      </span>
+                      <h3 className="text-xl font-bold text-[#0F172A] dark:text-white">48-Hour Shopify SEO Sprint</h3>
+                      <p className="text-sm text-[#475569] dark:text-white/70 leading-relaxed">
+                        Rapid technical SEO remediation covering metadata, schema checks, alt tags, and crawl cleanup.
+                      </p>
+                    </div>
+                    <div className="pt-4 border-t border-[#E2E8F0] dark:border-white/10 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#A21CAF] dark:text-[#E879F9]">
+                      <span>Explore SEO Sprint</span>
+                      <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
+                    </div>
+                  </Link>
+                </Reveal>
+                <Reveal delay={0.08} className="flex">
+                  <Link
+                    to="/shopify-store-audit"
+                    className="group w-full p-7 rounded-3xl bg-white dark:bg-navy border border-[#C2410C]/35 dark:border-[#FF8A70]/35 hover:border-[#C2410C] dark:hover:border-[#FF8A70] shadow-sm hover:shadow-xl transition-all flex flex-col justify-between space-y-6"
+                  >
+                    <div className="space-y-3">
+                      <span className="text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#C2410C]/10 dark:bg-[#FF8A70]/15 text-[#C2410C] dark:text-[#FF8A70]">
+                        Diagnostic Review
+                      </span>
+                      <h3 className="text-xl font-bold text-[#0F172A] dark:text-white">Shopify Store Audit</h3>
+                      <p className="text-sm text-[#475569] dark:text-white/70 leading-relaxed">
+                        Deep evaluation of storefront UX, technical SEO bottlenecks, and checkout clarity with prioritized recommendations.
+                      </p>
+                    </div>
+                    <div className="pt-4 border-t border-[#E2E8F0] dark:border-white/10 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#C2410C] dark:text-[#FF8A70]">
+                      <span>Explore Store Audit</span>
+                      <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
+                    </div>
+                  </Link>
+                </Reveal>
               </>
             )}
           </div>
@@ -237,36 +243,40 @@ export default function CategoryOverview({ categoryId }: CategoryOverviewProps) 
       {/* Process */}
       <section className="py-20 bg-[#F8FAFC] dark:bg-white/[0.02] border-b border-[#E2E8F0] dark:border-white/10">
         <div className="container mx-auto px-6 max-w-7xl space-y-10">
-          <div className="max-w-3xl space-y-2">
+          <Reveal className="max-w-3xl space-y-2">
             <span className="text-xs font-bold uppercase tracking-widest text-[#6D28D9] dark:text-[#A78BFA]">
               Execution Workflow
             </span>
             <h2 className="text-3xl font-bold text-[#0F172A] dark:text-white tracking-tight">
               Five-Stage Implementation Process
             </h2>
-          </div>
+          </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5">
-            {category.processSteps.map((step) => (
-              <div key={step.step} className="p-6 rounded-3xl bg-white dark:bg-navy border border-[#E2E8F0] dark:border-white/10 space-y-3 shadow-sm">
-                <span className="inline-block text-xs font-mono font-bold px-3 py-1 rounded-full bg-[#6D28D9] text-white">
-                  Stage {step.step}
-                </span>
-                <h3 className="text-base font-bold text-[#0F172A] dark:text-white leading-snug">{step.title}</h3>
-                <p className="text-xs sm:text-sm text-[#475569] dark:text-white/70 leading-relaxed">{step.description}</p>
-              </div>
+            {category.processSteps.map((step, idx) => (
+              <Reveal key={step.step} delay={idx * 0.08} className="flex">
+                <div className="w-full p-6 rounded-3xl bg-white dark:bg-navy border border-[#E2E8F0] dark:border-white/10 space-y-3 shadow-sm">
+                  <span className="inline-block text-xs font-mono font-bold px-3 py-1 rounded-full bg-[#6D28D9] text-white">
+                    Stage {step.step}
+                  </span>
+                  <h3 className="text-base font-bold text-[#0F172A] dark:text-white leading-snug">{step.title}</h3>
+                  <p className="text-xs sm:text-sm text-[#475569] dark:text-white/70 leading-relaxed">{step.description}</p>
+                </div>
+              </Reveal>
             ))}
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-4">
-            {category.whySheunHub.map((reason) => (
-              <div key={reason.title} className="p-6 rounded-3xl bg-white dark:bg-navy border border-[#E2E8F0] dark:border-white/10 space-y-2">
-                <div className="flex items-center gap-2 text-[#6D28D9] dark:text-[#A78BFA] font-bold text-sm">
-                  <ShieldCheck size={17} />
-                  <h3>{reason.title}</h3>
+            {category.whySheunHub.map((reason, idx) => (
+              <Reveal key={reason.title} delay={idx * 0.08} className="flex">
+                <div className="w-full p-6 rounded-3xl bg-white dark:bg-navy border border-[#E2E8F0] dark:border-white/10 space-y-2">
+                  <div className="flex items-center gap-2 text-[#6D28D9] dark:text-[#A78BFA] font-bold text-sm">
+                    <ShieldCheck size={17} />
+                    <h3>{reason.title}</h3>
+                  </div>
+                  <p className="text-sm text-[#475569] dark:text-white/70 leading-relaxed">{reason.description}</p>
                 </div>
-                <p className="text-sm text-[#475569] dark:text-white/70 leading-relaxed">{reason.description}</p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -275,26 +285,30 @@ export default function CategoryOverview({ categoryId }: CategoryOverviewProps) 
       {/* FAQs */}
       <section className="py-20 bg-[#FFFFFF] dark:bg-navy border-b border-[#E2E8F0] dark:border-white/10">
         <div className="container mx-auto px-6 max-w-4xl space-y-8">
-          <h2 className="text-3xl font-bold text-[#0F172A] dark:text-white tracking-tight text-center">
-            Frequently Asked Questions
-          </h2>
+          <Reveal>
+            <h2 className="text-3xl font-bold text-[#0F172A] dark:text-white tracking-tight text-center">
+              Frequently Asked Questions
+            </h2>
+          </Reveal>
           <div className="space-y-4">
             {category.faqs.map((faq, idx) => (
-              <div key={faq.q} className="rounded-2xl bg-[#F8FAFC] dark:bg-white/[0.04] border border-[#E2E8F0] dark:border-white/10 overflow-hidden">
-                <button
-                  type="button"
-                  onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                  className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left font-bold text-[#0F172A] dark:text-white cursor-pointer"
-                >
-                  <span className="text-base">{faq.q}</span>
-                  <ChevronDown size={18} className={`shrink-0 transition-transform ${openFaq === idx ? "rotate-180 text-[#6D28D9]" : ""}`} />
-                </button>
-                {openFaq === idx && (
-                  <div className="px-6 pb-5 text-sm text-[#475569] dark:text-white/75 leading-relaxed border-t border-[#E2E8F0] dark:border-white/10 pt-4">
-                    {faq.a}
-                  </div>
-                )}
-              </div>
+              <Reveal key={faq.q} delay={idx * 0.08}>
+                <div className="rounded-2xl bg-[#F8FAFC] dark:bg-white/[0.04] border border-[#E2E8F0] dark:border-white/10 overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
+                    className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left font-bold text-[#0F172A] dark:text-white cursor-pointer"
+                  >
+                    <span className="text-base">{faq.q}</span>
+                    <ChevronDown size={18} className={`shrink-0 transition-transform ${openFaq === idx ? "rotate-180 text-[#6D28D9]" : ""}`} />
+                  </button>
+                  {openFaq === idx && (
+                    <div className="px-6 pb-5 text-sm text-[#475569] dark:text-white/75 leading-relaxed border-t border-[#E2E8F0] dark:border-white/10 pt-4">
+                      {faq.a}
+                    </div>
+                  )}
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>

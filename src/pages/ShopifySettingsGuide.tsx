@@ -23,6 +23,7 @@ import { PullQuote, CalloutBox } from "../components/BlogDeepDive";
 import { Link } from "react-router-dom";
 import { useState, useEffect, useId } from "react";
 import { blogPostsData } from "../data/blogPostsData";
+import Reveal from "../components/motion/Reveal";
 
 const DEFAULT_COMMENTS = [
   { name: "Sarah K.", text: "The tip on Web Pixels API instead of header scripts cut our mobile load time by over 1.2 seconds. Excellent breakdown!" },
@@ -174,37 +175,38 @@ export default function ShopifySettingsGuide({ isEmbedded = false }: { isEmbedde
         {shopifySettings.map((item, idx) => {
           const Icon = item.icon;
           return (
-            <div 
-              key={idx}
-              className="bg-light dark:bg-white/5 border border-navy/10 dark:border-white/10 rounded-2xl p-6 sm:p-8 relative overflow-hidden group hover:border-[#8B5CF6]/30 transition-all shadow-xs"
-            >
-              <div className="flex flex-col sm:flex-row sm:items-start gap-5">
-                <div className="w-12 h-12 rounded-xl bg-[#6D28D9]/10 dark:bg-[#A78BFA]/15 text-[#6D28D9] dark:text-[#A78BFA] flex items-center justify-center shrink-0">
-                  <Icon size={24} />
-                </div>
-                <div className="space-y-3 flex-1">
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-mono font-bold text-[#6D28D9] dark:text-[#A78BFA] uppercase tracking-wider">Setting {item.number}</span>
+            <Reveal key={idx} delay={idx * 0.05}>
+              <div 
+                className="bg-light dark:bg-white/5 border border-navy/10 dark:border-white/10 rounded-2xl p-6 sm:p-8 relative overflow-hidden group hover:border-[#8B5CF6]/30 transition-all shadow-xs"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-start gap-5">
+                  <div className="w-12 h-12 rounded-xl bg-[#6D28D9]/10 dark:bg-[#A78BFA]/15 text-[#6D28D9] dark:text-[#A78BFA] flex items-center justify-center shrink-0">
+                    <Icon size={24} />
                   </div>
-                  <h3 className="text-xl sm:text-2xl font-bold text-navy dark:text-white font-sans">{item.title}</h3>
-                  
-                  <div className="space-y-2 pt-1 text-sm">
-                    <div className="flex items-start gap-2.5 text-red-600 dark:text-red-400 font-medium">
-                      <AlertTriangle size={16} className="shrink-0 mt-0.5" />
-                      <p><strong>The Mistake:</strong> {item.killer}</p>
+                  <div className="space-y-3 flex-1">
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-mono font-bold text-[#6D28D9] dark:text-[#A78BFA] uppercase tracking-wider">Setting {item.number}</span>
                     </div>
-                    <div className="flex items-start gap-2.5 text-emerald-600 dark:text-emerald-400 font-medium">
-                      <CheckCircle2 size={16} className="shrink-0 mt-0.5" />
-                      <p><strong>The Fix:</strong> {item.fix}</p>
+                    <h3 className="text-xl sm:text-2xl font-bold text-navy dark:text-white font-sans">{item.title}</h3>
+                    
+                    <div className="space-y-2 pt-1 text-sm">
+                      <div className="flex items-start gap-2.5 text-red-600 dark:text-red-400 font-medium">
+                        <AlertTriangle size={16} className="shrink-0 mt-0.5" />
+                        <p><strong>The Mistake:</strong> {item.killer}</p>
+                      </div>
+                      <div className="flex items-start gap-2.5 text-emerald-600 dark:text-emerald-400 font-medium">
+                        <CheckCircle2 size={16} className="shrink-0 mt-0.5" />
+                        <p><strong>The Fix:</strong> {item.fix}</p>
+                      </div>
                     </div>
-                  </div>
 
-                  <div className="p-3.5 rounded-xl bg-white dark:bg-navy/50 border border-navy/5 dark:border-white/5 text-xs sm:text-sm text-navy/70 dark:text-white/70">
-                    <strong>How to configure:</strong> {item.example}
+                    <div className="p-3.5 rounded-xl bg-white dark:bg-navy/50 border border-navy/5 dark:border-white/5 text-xs sm:text-sm text-navy/70 dark:text-white/70">
+                      <strong>How to configure:</strong> {item.example}
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
+            </Reveal>
           );
         })}
       </div>
@@ -219,22 +221,26 @@ export default function ShopifySettingsGuide({ isEmbedded = false }: { isEmbedde
 
       {/* Discussion / Comments */}
       <div className="mt-16 pt-12 border-t border-navy/10 dark:border-white/10">
-        <div className="flex items-center gap-3 mb-8">
-          <MessageSquare className="w-6 h-6 text-[#6D28D9] dark:text-[#A78BFA]" />
-          <h3 className="text-2xl font-bold text-navy dark:text-white">Discussion & Comments ({comments.length})</h3>
-        </div>
+        <Reveal>
+          <div className="flex items-center gap-3 mb-8">
+            <MessageSquare className="w-6 h-6 text-[#6D28D9] dark:text-[#A78BFA]" />
+            <h3 className="text-2xl font-bold text-navy dark:text-white">Discussion & Comments ({comments.length})</h3>
+          </div>
+        </Reveal>
         
         <div className="space-y-6 mb-12">
           {comments.map((c, i) => (
-            <div key={i} className="p-6 rounded-2xl bg-light dark:bg-white/5 border border-navy/5 dark:border-white/5 space-y-2">
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-full bg-[#6D28D9]/15 dark:bg-[#A78BFA]/20 text-[#6D28D9] dark:text-[#A78BFA] font-bold flex items-center justify-center text-xs">
-                  {c.name.charAt(0)}
+            <Reveal key={i} delay={i * 0.08}>
+              <div className="p-6 rounded-2xl bg-light dark:bg-white/5 border border-navy/5 dark:border-white/5 space-y-2">
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-full bg-[#6D28D9]/15 dark:bg-[#A78BFA]/20 text-[#6D28D9] dark:text-[#A78BFA] font-bold flex items-center justify-center text-xs">
+                    {c.name.charAt(0)}
+                  </div>
+                  <span className="font-bold text-navy dark:text-white text-sm">{c.name}</span>
                 </div>
-                <span className="font-bold text-navy dark:text-white text-sm">{c.name}</span>
+                <p className="text-navy/75 dark:text-white/75 text-sm leading-relaxed pl-11">{c.text}</p>
               </div>
-              <p className="text-navy/75 dark:text-white/75 text-sm leading-relaxed pl-11">{c.text}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
 
@@ -284,7 +290,7 @@ export default function ShopifySettingsGuide({ isEmbedded = false }: { isEmbedde
           )}
           <button 
             type="submit"
-            className="px-6 py-3 bg-[#6D28D9] hover:bg-[#5B21B6] text-white font-bold rounded-xl text-sm transition-all shadow-md inline-flex items-center gap-2 cursor-pointer"
+            className="btn-shine px-6 py-3 bg-[#6D28D9] hover:bg-[#5B21B6] text-white font-bold rounded-xl text-sm transition-all shadow-md inline-flex items-center gap-2 cursor-pointer"
           >
             Post Comment <Send size={15} />
           </button>

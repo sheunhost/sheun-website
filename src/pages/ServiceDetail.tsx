@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { ArrowRight, CheckCircle2, ChevronDown, Info, Layers, ShieldCheck, Video, AlertCircle } from "lucide-react";
 import PageWrapper from "../components/PageWrapper";
+import Reveal from "../components/motion/Reveal";
 import ServiceVisualMockup from "../components/ServiceVisualMockup";
 import ProjectEnquiryForm from "../components/ProjectEnquiryForm";
 import { individualServices } from "../data/serviceArchitecture";
@@ -125,7 +126,7 @@ export default function ServiceDetail({ serviceId }: ServiceDetailProps) {
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <a
                 href="#service-quote-form"
-                className="px-7 py-4 rounded-full bg-[#6D28D9] hover:bg-[#5B21B6] text-white font-bold text-sm uppercase tracking-wider shadow-lg shadow-[#6D28D9]/25 inline-flex items-center gap-2.5 transition-all"
+                className="btn-shine px-7 py-4 rounded-full bg-[#6D28D9] hover:bg-[#5B21B6] text-white font-bold text-sm uppercase tracking-wider shadow-lg shadow-[#6D28D9]/25 inline-flex items-center gap-2.5 transition-all"
               >
                 <span>{service.primaryCta}</span>
                 <ArrowRight size={17} />
@@ -203,50 +204,48 @@ export default function ServiceDetail({ serviceId }: ServiceDetailProps) {
       <section className="py-20 bg-[#FFFFFF] dark:bg-navy border-b border-[#E2E8F0] dark:border-white/10">
         <div className="container mx-auto px-6 max-w-7xl space-y-16">
           <div className="space-y-8">
-            <div className="max-w-3xl space-y-2">
+            <Reveal className="max-w-3xl space-y-2">
               <span className="text-xs font-bold uppercase tracking-widest text-[#6D28D9] dark:text-[#A78BFA]">
                 Concrete Outputs
               </span>
               <h2 className="text-3xl font-bold text-[#0F172A] dark:text-white tracking-tight">
                 Key Deliverables
               </h2>
-            </div>
+            </Reveal>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {service.deliverables.map((item) => (
-                <div
-                  key={item.title}
-                  className="p-6 rounded-3xl bg-[#F8FAFC] dark:bg-white/[0.04] border border-[#E2E8F0] dark:border-white/10 space-y-2.5"
-                >
-                  <div className="flex items-center gap-2.5 text-[#0F172A] dark:text-white font-bold text-base">
-                    <Layers size={17} className="text-[#6D28D9] dark:text-[#A78BFA] shrink-0" />
-                    <h3>{item.title}</h3>
+              {service.deliverables.map((item, idx) => (
+                <Reveal key={item.title} delay={(idx % 3) * 0.08} className="flex">
+                  <div className="w-full p-6 rounded-3xl bg-[#F8FAFC] dark:bg-white/[0.04] border border-[#E2E8F0] dark:border-white/10 space-y-2.5">
+                    <div className="flex items-center gap-2.5 text-[#0F172A] dark:text-white font-bold text-base">
+                      <Layers size={17} className="text-[#6D28D9] dark:text-[#A78BFA] shrink-0" />
+                      <h3>{item.title}</h3>
+                    </div>
+                    <p className="text-sm text-[#475569] dark:text-white/70 leading-relaxed">{item.detail}</p>
                   </div>
-                  <p className="text-sm text-[#475569] dark:text-white/70 leading-relaxed">{item.detail}</p>
-                </div>
+                </Reveal>
               ))}
             </div>
           </div>
 
           <div className="space-y-8">
-            <div className="max-w-3xl space-y-2">
+            <Reveal className="max-w-3xl space-y-2">
               <span className="text-xs font-bold uppercase tracking-widest text-[#6D28D9] dark:text-[#A78BFA]">
                 Merchant Impact
               </span>
               <h2 className="text-3xl font-bold text-[#0F172A] dark:text-white tracking-tight">
                 Business Benefits
               </h2>
-            </div>
+            </Reveal>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {service.benefits.map((benefit) => (
-                <div
-                  key={benefit.title}
-                  className="p-6 rounded-3xl bg-white dark:bg-white/[0.03] border border-[#E2E8F0] dark:border-white/10 space-y-2 shadow-sm"
-                >
-                  <h3 className="text-lg font-bold text-[#0F172A] dark:text-white">{benefit.title}</h3>
-                  <p className="text-sm text-[#475569] dark:text-white/70 leading-relaxed">{benefit.description || benefit.detail}</p>
-                </div>
+              {service.benefits.map((benefit, idx) => (
+                <Reveal key={benefit.title} delay={idx * 0.08} className="flex">
+                  <div className="w-full p-6 rounded-3xl bg-white dark:bg-white/[0.03] border border-[#E2E8F0] dark:border-white/10 space-y-2 shadow-sm">
+                    <h3 className="text-lg font-bold text-[#0F172A] dark:text-white">{benefit.title}</h3>
+                    <p className="text-sm text-[#475569] dark:text-white/70 leading-relaxed">{benefit.description || benefit.detail}</p>
+                  </div>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -257,27 +256,26 @@ export default function ServiceDetail({ serviceId }: ServiceDetailProps) {
       <section className="py-20 bg-[#F8FAFC] dark:bg-white/[0.02] border-b border-[#E2E8F0] dark:border-white/10">
         <div className="container mx-auto px-6 max-w-7xl space-y-14">
           <div className="space-y-8">
-            <div className="max-w-3xl space-y-2">
+            <Reveal className="max-w-3xl space-y-2">
               <span className="text-xs font-bold uppercase tracking-widest text-[#6D28D9] dark:text-[#A78BFA]">
                 Workflow
               </span>
               <h2 className="text-3xl font-bold text-[#0F172A] dark:text-white tracking-tight">
                 How It Works
               </h2>
-            </div>
+            </Reveal>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5">
-              {service.process.map((step) => (
-                <div
-                  key={step.step}
-                  className="p-6 rounded-3xl bg-white dark:bg-navy border border-[#E2E8F0] dark:border-white/10 space-y-3 shadow-sm"
-                >
-                  <span className="inline-block text-xs font-mono font-bold px-3 py-1 rounded-full bg-[#6D28D9] text-white">
-                    Step {step.step}
-                  </span>
-                  <h3 className="text-base font-bold text-[#0F172A] dark:text-white leading-snug">{step.title}</h3>
-                  <p className="text-xs sm:text-sm text-[#475569] dark:text-white/70 leading-relaxed">{step.description}</p>
-                </div>
+              {service.process.map((step, idx) => (
+                <Reveal key={step.step} delay={idx * 0.08} className="flex">
+                  <div className="w-full p-6 rounded-3xl bg-white dark:bg-navy border border-[#E2E8F0] dark:border-white/10 space-y-3 shadow-sm">
+                    <span className="inline-block text-xs font-mono font-bold px-3 py-1 rounded-full bg-[#6D28D9] text-white">
+                      Step {step.step}
+                    </span>
+                    <h3 className="text-base font-bold text-[#0F172A] dark:text-white leading-snug">{step.title}</h3>
+                    <p className="text-xs sm:text-sm text-[#475569] dark:text-white/70 leading-relaxed">{step.description}</p>
+                  </div>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -337,26 +335,30 @@ export default function ServiceDetail({ serviceId }: ServiceDetailProps) {
       {service.faqs.length > 0 && (
         <section className="py-20 bg-[#FFFFFF] dark:bg-navy border-b border-[#E2E8F0] dark:border-white/10">
           <div className="container mx-auto px-6 max-w-4xl space-y-8">
-            <h2 className="text-3xl font-bold text-[#0F172A] dark:text-white tracking-tight text-center">
-              Frequently Asked Questions
-            </h2>
+            <Reveal>
+              <h2 className="text-3xl font-bold text-[#0F172A] dark:text-white tracking-tight text-center">
+                Frequently Asked Questions
+              </h2>
+            </Reveal>
             <div className="space-y-4">
               {service.faqs.map((faq, idx) => (
-                <div key={faq.q} className="rounded-2xl bg-[#F8FAFC] dark:bg-white/[0.04] border border-[#E2E8F0] dark:border-white/10 overflow-hidden">
-                  <button
-                    type="button"
-                    onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                    className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left font-bold text-[#0F172A] dark:text-white cursor-pointer"
-                  >
-                    <span className="text-base">{faq.q}</span>
-                    <ChevronDown size={18} className={`shrink-0 transition-transform ${openFaq === idx ? "rotate-180 text-[#6D28D9]" : ""}`} />
-                  </button>
-                  {openFaq === idx && (
-                    <div className="px-6 pb-5 text-sm text-[#475569] dark:text-white/75 leading-relaxed border-t border-[#E2E8F0] dark:border-white/10 pt-4">
-                      {faq.a}
-                    </div>
-                  )}
-                </div>
+                <Reveal key={faq.q} delay={idx * 0.08}>
+                  <div className="rounded-2xl bg-[#F8FAFC] dark:bg-white/[0.04] border border-[#E2E8F0] dark:border-white/10 overflow-hidden">
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
+                      className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left font-bold text-[#0F172A] dark:text-white cursor-pointer"
+                    >
+                      <span className="text-base">{faq.q}</span>
+                      <ChevronDown size={18} className={`shrink-0 transition-transform ${openFaq === idx ? "rotate-180 text-[#6D28D9]" : ""}`} />
+                    </button>
+                    {openFaq === idx && (
+                      <div className="px-6 pb-5 text-sm text-[#475569] dark:text-white/75 leading-relaxed border-t border-[#E2E8F0] dark:border-white/10 pt-4">
+                        {faq.a}
+                      </div>
+                    )}
+                  </div>
+                </Reveal>
               ))}
             </div>
           </div>
@@ -367,7 +369,7 @@ export default function ServiceDetail({ serviceId }: ServiceDetailProps) {
       {service.relatedServices.length > 0 && (
         <section className="py-16 bg-[#F8FAFC] dark:bg-white/[0.02] border-b border-[#E2E8F0] dark:border-white/10">
           <div className="container mx-auto px-6 max-w-7xl space-y-8">
-            <div className="flex flex-wrap items-center justify-between gap-4">
+            <Reveal className="flex flex-wrap items-center justify-between gap-4">
               <h2 className="text-2xl font-bold text-[#0F172A] dark:text-white">Related Services & Next Steps</h2>
               <Link
                 to={service.categoryPath}
@@ -375,33 +377,34 @@ export default function ServiceDetail({ serviceId }: ServiceDetailProps) {
               >
                 Back to {service.categoryName} <ArrowRight size={14} />
               </Link>
-            </div>
+            </Reveal>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {service.relatedServices.map((rel) => (
-                <Link
-                  key={rel.path}
-                  to={rel.path}
-                  className="group p-6 rounded-3xl bg-white dark:bg-navy border border-[#E2E8F0] dark:border-white/10 hover:border-[#6D28D9]/50 transition-all flex flex-col justify-between space-y-4 shadow-sm"
-                >
-                  <div className="space-y-2.5">
-                    {rel.badge && (
-                      <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#6D28D9]/10 text-[#6D28D9] dark:text-[#A78BFA]">
-                        {rel.badge}
-                      </span>
-                    )}
-                    <h3 className="text-lg font-bold text-[#0F172A] dark:text-white group-hover:text-[#6D28D9] dark:group-hover:text-[#A78BFA] transition-colors">
-                      {rel.title}
-                    </h3>
-                    <p className="text-xs sm:text-sm text-[#475569] dark:text-white/70 leading-relaxed">
-                      {rel.description}
-                    </p>
-                  </div>
-                  <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#6D28D9] dark:text-[#A78BFA]">
-                    <span>Explore</span>
-                    <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                  </div>
-                </Link>
+              {service.relatedServices.map((rel, idx) => (
+                <Reveal key={rel.path} delay={(idx % 3) * 0.08} className="flex">
+                  <Link
+                    to={rel.path}
+                    className="group w-full p-6 rounded-3xl bg-white dark:bg-navy border border-[#E2E8F0] dark:border-white/10 hover:border-[#6D28D9]/50 transition-all flex flex-col justify-between space-y-4 shadow-sm"
+                  >
+                    <div className="space-y-2.5">
+                      {rel.badge && (
+                        <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-[#6D28D9]/10 text-[#6D28D9] dark:text-[#A78BFA]">
+                          {rel.badge}
+                        </span>
+                      )}
+                      <h3 className="text-lg font-bold text-[#0F172A] dark:text-white group-hover:text-[#6D28D9] dark:group-hover:text-[#A78BFA] transition-colors">
+                        {rel.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[#475569] dark:text-white/70 leading-relaxed">
+                        {rel.description}
+                      </p>
+                    </div>
+                    <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#6D28D9] dark:text-[#A78BFA]">
+                      <span>Explore</span>
+                      <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                    </div>
+                  </Link>
+                </Reveal>
               ))}
             </div>
           </div>

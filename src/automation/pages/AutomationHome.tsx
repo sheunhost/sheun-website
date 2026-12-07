@@ -9,6 +9,8 @@ import {
 } from "lucide-react";
 import AutomationPageWrapper from "../components/AutomationPageWrapper";
 import AutomationWorkflowHeroVisual from "../components/AutomationWorkflowHeroVisual";
+import Reveal from "../../components/motion/Reveal";
+import Marquee from "../../components/motion/Marquee";
 import { 
   AUTOMATION_CASE_STUDIES, 
   AUTOMATION_FAQS 
@@ -257,7 +259,7 @@ export default function AutomationHome() {
               <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
                 <button
                   onClick={openCalendlyPopup}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl font-bold text-base text-white bg-gradient-to-r from-cyan-500 via-cyan-600 to-[#6D28D9] hover:opacity-95 shadow-lg shadow-cyan-500/25 transition-all transform hover:-translate-y-0.5 active:scale-95 group cursor-pointer"
+                  className="btn-shine w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-2xl font-bold text-base text-white bg-gradient-to-r from-cyan-500 via-cyan-600 to-[#6D28D9] hover:opacity-95 shadow-lg shadow-cyan-500/25 transition-all transform hover:-translate-y-0.5 active:scale-95 group cursor-pointer"
                 >
                   <Calendar className="w-5 h-5 text-cyan-100 group-hover:rotate-12 transition-transform" />
                   <span>Schedule 30-Min Strategy Call</span>
@@ -299,11 +301,15 @@ export default function AutomationHome() {
         </div>
       </section>
 
+      <div className="bg-[#FFFFFF] dark:bg-navy border-b border-[#E2E8F0] dark:border-white/10">
+        <Marquee items={["Retell AI", "Vapi Voice Agents", "n8n Middleware", "GoHighLevel CRM", "Make.com", "Shopify GraphQL", "Sub-600ms Latency", "SOC2 Workflows"]} />
+      </div>
+
       {/* ================= SECTION 2: MANUAL VS AUTONOMOUS ================= */}
       <section className="py-20 md:py-24 bg-[#F8FAFC] dark:bg-navy/90 relative border-b border-[#E2E8F0] dark:border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="max-w-3xl mx-auto text-center mb-16 space-y-3">
+          <Reveal className="max-w-3xl mx-auto text-center mb-16 space-y-3">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-white/5 border border-[#E2E8F0] dark:border-white/10 text-slate-600 dark:text-white/80 text-xs font-mono font-semibold shadow-xs">
               <AlertTriangle className="w-3.5 h-3.5 text-amber-500" />
               <span>The Operational Gap</span>
@@ -314,13 +320,13 @@ export default function AutomationHome() {
             <p className="text-slate-600 dark:text-white/70 text-base leading-relaxed">
               When software tools run in disconnected silos, your team loses up to 30% of their workday copy-pasting data, chasing leads, and fixing human entry errors.
             </p>
-          </div>
+          </Reveal>
 
           {/* Comparison Split: Legacy Manual vs. Autonomous System */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
             
             {/* Left: The Legacy Manual Workflow */}
-            <div className="p-8 sm:p-10 rounded-3xl bg-white dark:bg-white/5 border border-[#E2E8F0] dark:border-white/10 space-y-6 shadow-sm hover:shadow-md transition-shadow">
+            <Reveal className="p-8 sm:p-10 rounded-3xl bg-white dark:bg-white/5 border border-[#E2E8F0] dark:border-white/10 space-y-6 shadow-sm hover:shadow-md transition-shadow">
               <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-white/10">
                 <div className="flex items-center gap-2 text-rose-600 text-sm font-bold font-mono">
                   <Clock className="w-4 h-4" />
@@ -349,10 +355,10 @@ export default function AutomationHome() {
                   <span>Scaling requires hiring more administrative staff, rapidly inflating payroll expenses.</span>
                 </li>
               </ul>
-            </div>
+            </Reveal>
 
             {/* Right: The Autonomous Architecture */}
-            <div className="p-8 sm:p-10 rounded-3xl bg-white dark:bg-white/5 border-2 border-cyan-400/80 dark:border-cyan-500/50 space-y-6 relative shadow-xl overflow-hidden">
+            <Reveal delay={0.12} className="p-8 sm:p-10 rounded-3xl bg-white dark:bg-white/5 border-2 border-cyan-400/80 dark:border-cyan-500/50 space-y-6 relative shadow-xl overflow-hidden">
               {/* Top Gradient Rim */}
               <div className="absolute top-0 left-0 right-0 h-[4px] bg-gradient-to-r from-cyan-500 via-cyan-400 to-[#6D28D9]" />
 
@@ -384,7 +390,7 @@ export default function AutomationHome() {
                   <span>Handles 10x lead and order volume with zero added headcount or payroll inflation.</span>
                 </li>
               </ul>
-            </div>
+            </Reveal>
 
           </div>
 
@@ -395,7 +401,7 @@ export default function AutomationHome() {
       <section id="pillars" className="py-20 md:py-24 bg-[#FFFFFF] dark:bg-navy relative border-b border-[#E2E8F0] dark:border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="max-w-3xl mx-auto text-center mb-16 space-y-3">
+          <Reveal className="max-w-3xl mx-auto text-center mb-16 space-y-3">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-500/30 text-cyan-800 dark:text-cyan-300 text-xs font-mono font-bold">
               <Layers className="w-3.5 h-3.5" />
               <span>Core Technical Capabilities</span>
@@ -406,7 +412,7 @@ export default function AutomationHome() {
             <p className="text-slate-600 dark:text-white/70 text-base leading-relaxed">
               Modular, enterprise-grade automation capabilities designed for rapid deployment and bulletproof reliability.
             </p>
-          </div>
+          </Reveal>
 
           {/* Interactive Pillars Navigation Tabs */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-10">
@@ -492,7 +498,7 @@ export default function AutomationHome() {
 
                     <Link
                       to={currentPillar.link}
-                      className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-[#6D28D9] text-white text-xs font-bold hover:opacity-95 transition-all shadow-sm shrink-0"
+                      className="btn-shine inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-[#6D28D9] text-white text-xs font-bold hover:opacity-95 transition-all shadow-sm shrink-0"
                     >
                       <span>Explore Capability</span>
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -536,7 +542,7 @@ export default function AutomationHome() {
       <section className="py-20 md:py-24 bg-[#F8FAFC] dark:bg-navy/90 relative border-b border-[#E2E8F0] dark:border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="max-w-3xl mx-auto text-center mb-16 space-y-3">
+          <Reveal className="max-w-3xl mx-auto text-center mb-16 space-y-3">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-white/5 border border-[#E2E8F0] dark:border-white/10 text-emerald-700 dark:text-emerald-400 text-xs font-mono font-bold shadow-xs">
               <Building2 className="w-3.5 h-3.5" />
               <span>Industry Workflows</span>
@@ -547,7 +553,7 @@ export default function AutomationHome() {
             <p className="text-slate-600 dark:text-white/70 text-base leading-relaxed">
               See how our automation systems produce measurable ROI across high-volume industries.
             </p>
-          </div>
+          </Reveal>
 
           {/* Industry Selection Buttons */}
           <div className="flex flex-wrap items-center justify-center gap-3 mb-12">
@@ -617,7 +623,7 @@ export default function AutomationHome() {
       <section className="py-20 md:py-24 bg-[#FFFFFF] dark:bg-navy relative border-b border-[#E2E8F0] dark:border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="max-w-3xl mx-auto text-center mb-16 space-y-3">
+          <Reveal className="max-w-3xl mx-auto text-center mb-16 space-y-3">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-500/30 text-cyan-800 dark:text-cyan-300 text-xs font-mono font-bold">
               <Workflow className="w-3.5 h-3.5" />
               <span>Disciplined Execution</span>
@@ -628,13 +634,14 @@ export default function AutomationHome() {
             <p className="text-slate-600 dark:text-white/70 text-base leading-relaxed">
               Our engineering-first roadmap eliminates disruption and ensures your workflows launch flawlessly.
             </p>
-          </div>
+          </Reveal>
 
           {/* 4 Clean Step Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {implementationSteps.map((step, idx) => (
-              <div 
+              <Reveal
                 key={idx}
+                delay={idx * 0.08}
                 className="bg-white dark:bg-white/5 border border-[#E2E8F0] dark:border-white/10 p-7 rounded-2xl space-y-3 relative shadow-sm hover:shadow-md transition-shadow flex flex-col justify-between"
               >
                 <div>
@@ -647,7 +654,7 @@ export default function AutomationHome() {
                 <div className="pt-4 border-t border-slate-100 dark:border-white/10 text-[11px] font-mono text-slate-500 dark:text-white/50 font-semibold">
                   Timeline: {step.days}
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
 
@@ -658,7 +665,7 @@ export default function AutomationHome() {
       <section className="py-20 md:py-24 bg-[#F8FAFC] dark:bg-navy/90 relative border-b border-[#E2E8F0] dark:border-white/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="max-w-3xl mx-auto text-center mb-16 space-y-3">
+          <Reveal className="max-w-3xl mx-auto text-center mb-16 space-y-3">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white dark:bg-white/5 border border-[#E2E8F0] dark:border-white/10 text-emerald-700 dark:text-emerald-400 text-xs font-mono font-bold shadow-xs">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>Verified Results</span>
@@ -669,12 +676,13 @@ export default function AutomationHome() {
             <p className="text-slate-600 dark:text-white/70 text-base leading-relaxed">
               Real business metrics unlocked through custom AI automation systems.
             </p>
-          </div>
+          </Reveal>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 max-w-5xl mx-auto">
-            {AUTOMATION_CASE_STUDIES.slice(0, 2).map((cs) => (
-              <div 
+            {AUTOMATION_CASE_STUDIES.slice(0, 2).map((cs, csIdx) => (
+              <Reveal
                 key={cs.id}
+                delay={csIdx * 0.12}
                 className="bg-white dark:bg-white/5 border border-[#E2E8F0] dark:border-white/10 rounded-3xl p-8 sm:p-10 shadow-lg flex flex-col justify-between"
               >
                 <div>
@@ -713,7 +721,7 @@ export default function AutomationHome() {
                     Full Case Study <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
 
@@ -727,7 +735,7 @@ export default function AutomationHome() {
 
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="text-center mb-12 space-y-4">
+          <Reveal className="text-center mb-12 space-y-4">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-500/30 text-cyan-800 dark:text-cyan-300 text-xs font-mono font-bold">
               <Sparkles className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
               <span>Direct Engineering Audit</span>
@@ -768,7 +776,7 @@ export default function AutomationHome() {
                 <span>Request Written Audit Form</span>
               </button>
             </div>
-          </div>
+          </Reveal>
 
           {/* TAB 1: Instant Calendar Booking Card */}
           {auditTab === "book" && (
@@ -802,7 +810,7 @@ export default function AutomationHome() {
               <div>
                 <button
                   onClick={openCalendlyPopup}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-10 py-5 rounded-2xl font-extrabold text-lg text-white bg-gradient-to-r from-cyan-500 via-cyan-600 to-[#6D28D9] hover:opacity-95 shadow-xl shadow-cyan-500/25 transition-all transform hover:-translate-y-0.5 cursor-pointer"
+                  className="btn-shine w-full sm:w-auto inline-flex items-center justify-center gap-3 px-10 py-5 rounded-2xl font-extrabold text-lg text-white bg-gradient-to-r from-cyan-500 via-cyan-600 to-[#6D28D9] hover:opacity-95 shadow-xl shadow-cyan-500/25 transition-all transform hover:-translate-y-0.5 cursor-pointer"
                 >
                   <Calendar className="w-5 h-5" />
                   <span>Open Calendar &amp; Pick a Time</span>
@@ -981,7 +989,7 @@ export default function AutomationHome() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-4 rounded-2xl bg-gradient-to-r from-cyan-500 via-cyan-600 to-[#6D28D9] text-white font-extrabold text-base hover:opacity-95 shadow-lg shadow-cyan-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="btn-shine w-full py-4 rounded-2xl bg-gradient-to-r from-cyan-500 via-cyan-600 to-[#6D28D9] text-white font-extrabold text-base hover:opacity-95 shadow-lg shadow-cyan-500/20 transition-all flex items-center justify-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     <Send className="w-4 h-4" />
                     <span>{isSubmitting ? "Submitting Audit Request..." : "Request Written Blueprint (Direct to Inbox)"}</span>
@@ -1002,19 +1010,20 @@ export default function AutomationHome() {
       <section className="py-20 md:py-24 bg-[#F8FAFC] dark:bg-navy/90 relative border-b border-[#E2E8F0] dark:border-white/10">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
           
-          <div className="text-center mb-16 space-y-3">
+          <Reveal className="text-center mb-16 space-y-3">
             <h2 className="text-3xl sm:text-4xl font-extrabold text-[#0F172A] dark:text-white tracking-tight">
               Frequently Asked Questions
             </h2>
             <p className="text-slate-600 dark:text-white/70 text-base">
               Clear answers regarding security, timelines, and software tool compatibility.
             </p>
-          </div>
+          </Reveal>
 
           <div className="space-y-4">
             {AUTOMATION_FAQS.map((faq, idx) => (
-              <div 
+              <Reveal
                 key={idx}
+                delay={idx * 0.05}
                 className="bg-white dark:bg-white/5 border border-[#E2E8F0] dark:border-white/10 rounded-2xl overflow-hidden shadow-xs transition-colors"
               >
                 <button
@@ -1029,7 +1038,7 @@ export default function AutomationHome() {
                     {faq.answer}
                   </div>
                 )}
-              </div>
+              </Reveal>
             ))}
           </div>
 

@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { CheckCircle2, ArrowRight, PhoneCall, Sparkles } from "lucide-react";
 import AutomationPageWrapper from "../components/AutomationPageWrapper";
+import Reveal from "../../components/motion/Reveal";
 
 export default function AutomationThankYou() {
   return (
@@ -30,7 +31,7 @@ export default function AutomationThankYou() {
             </p>
           </div>
 
-          <div className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 text-left space-y-3 font-mono text-xs text-slate-300">
+          <Reveal className="p-6 rounded-2xl bg-slate-900/80 border border-slate-800 text-left space-y-3 font-mono text-xs text-slate-300">
             <div className="text-cyan-400 font-bold uppercase tracking-wider">What to expect next:</div>
             <div className="flex items-start gap-2">
               <span className="text-emerald-400">•</span>
@@ -44,12 +45,12 @@ export default function AutomationThankYou() {
               <span className="text-emerald-400">•</span>
               <span>Direct inquiries can be sent to <strong>hello@sheun.online</strong>.</span>
             </div>
-          </div>
+          </Reveal>
 
           <div>
             <Link
               to="/automation"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-blue-600 to-cyan-500 hover:shadow-xl hover:shadow-cyan-500/20 transition-all"
+              className="btn-shine inline-flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-blue-600 to-cyan-500 hover:shadow-xl hover:shadow-cyan-500/20 transition-all"
             >
               <span>Return to Automation Home</span>
               <ArrowRight className="w-4 h-4" />

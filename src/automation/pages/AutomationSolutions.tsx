@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Sparkles, ArrowRight, Zap, CheckCircle2, ShieldCheck, Clock, Users, Database } from "lucide-react";
 import AutomationPageWrapper from "../components/AutomationPageWrapper";
+import Reveal from "../../components/motion/Reveal";
 
 export default function AutomationSolutions() {
   const solutions = [
@@ -72,7 +73,7 @@ export default function AutomationSolutions() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {solutions.map((sol, idx) => (
-              <div key={idx} className="bg-slate-900/80 border border-slate-800 rounded-3xl p-8 hover:border-cyan-500/40 transition-all shadow-xl flex flex-col justify-between group">
+              <Reveal key={idx} delay={idx * 0.08} className="bg-slate-900/80 border border-slate-800 rounded-3xl p-8 hover:border-cyan-500/40 transition-all shadow-xl flex flex-col justify-between group">
                 <div>
                   <div className="inline-block px-3 py-1 rounded-full bg-blue-600/20 text-cyan-300 text-xs font-mono font-semibold mb-4 border border-blue-500/30">
                     {sol.tag}
@@ -95,7 +96,7 @@ export default function AutomationSolutions() {
                     Explore Implementation <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>

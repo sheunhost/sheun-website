@@ -9,10 +9,11 @@ function checkImageAssets() {
     'src/data/blogPostsData.ts',
     'src/pages/Blog.tsx',
     'src/pages/Portfolio.tsx',
+    'src/pages/Christmas2027.tsx',
     'scripts/prerender.mjs'
   ];
 
-  const localImagePathRegex = /["'](\/(?:blog|portfolio|about|assets|images)\/[^"'\s?]+(?:\.(?:webp|png|jpg|jpeg|svg|gif|ico)))["']/gi;
+  const localImagePathRegex = /["'](\/(?:blog|portfolio|about|christmas|assets|images)\/[^"'\s?]+(?:\.(?:webp|png|jpg|jpeg|svg|gif|ico)))["']/gi;
   const externalUrlRegex = /["'](https?:\/\/[^"'\s]+\.(?:webp|png|jpg|jpeg|svg|gif))["']/gi;
 
   const foundLocalImages = new Set();

@@ -12,6 +12,7 @@ import BlogArticleHeader from "../components/BlogArticleHeader";
 import SocialShare from "../components/SocialShare";
 import BlogRelatedServices from "../components/BlogRelatedServices";
 import { getBlogPost, generateBlogSchema, blogPostsData } from "../data/blogPostsData";
+import Reveal from "../components/motion/Reveal";
 
 export default function BlogPost() {
   const { id } = useParams<{ id: string }>();
@@ -69,7 +70,7 @@ export default function BlogPost() {
       </div>
 
       {/* Single Organized Social Sharing Section */}
-      <div className="container mx-auto px-6 max-w-4xl">
+      <Reveal className="container mx-auto px-6 max-w-4xl">
         <SocialShare
           url={canonicalUrl}
           title={postData.heading}
@@ -77,7 +78,7 @@ export default function BlogPost() {
           image={postData.image}
           category={postData.category}
         />
-      </div>
+      </Reveal>
 
       {/* Relevant Services */}
       {postData.relevantServices && postData.relevantServices.length > 0 && (

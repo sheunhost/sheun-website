@@ -2,8 +2,9 @@ import { motion, AnimatePresence } from "framer-motion";
 import { ExternalLink, Star, ShoppingBag, Globe, Trophy, ArrowRight, X, Mail, Monitor, Smartphone, Sparkles, CheckCircle2 } from "lucide-react";
 import PageWrapper from "../components/PageWrapper";
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import ScrollReveal from "../components/ScrollReveal";
+import { Link } from "react-router-dom";
+import Reveal from "../components/motion/Reveal";
+import Tilt3D from "../components/motion/Tilt3D";
 import { LinkedInIcon, GmailIcon } from "../components/icons/SocialIcons";
 
 const categories = ["All", "👗 Fashion", "💄 Beauty & Skincare", "🐾 Pets"];
@@ -122,7 +123,6 @@ const viewModes = [
 ];
 
 export default function Portfolio() {
-  const navigate = useNavigate();
   const [activeCategory, setActiveCategory] = useState("All");
   const [selectedProject, setSelectedProject] = useState<typeof projects[0] | null>(null);
   const [fullScreenIndex, setFullScreenIndex] = useState<number | null>(null);
@@ -210,7 +210,7 @@ export default function Portfolio() {
             
             {/* Left Column: Static Info & Feature Items */}
             <div className="lg:col-span-6 space-y-6">
-              <div className="space-y-3">
+              <Reveal className="space-y-3">
                 <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#047857]/10 dark:bg-[#34D399]/10 border border-[#047857]/30 dark:border-[#34D399]/30 text-xs font-bold uppercase tracking-wider text-[#047857] dark:text-[#34D399]">
                   <Sparkles size={14} />
                   Multi-Viewport Architecture
@@ -222,14 +222,12 @@ export default function Portfolio() {
                 <p className="text-[#475569] dark:text-white/70 text-base leading-relaxed">
                   With most shoppers browsing on mobile devices, every storefront we engineer is tested across desktop fluid grids, touch-friendly mobile drawers, and clean checkout flows.
                 </p>
-              </div>
+              </Reveal>
 
               <div className="space-y-3 pt-2">
                 {viewModes.map((mode, i) => (
-                  <div
-                    key={mode.id}
-                    className="p-4 sm:p-5 rounded-2xl border bg-white dark:bg-white/5 border-[#E2E8F0] dark:border-white/10"
-                  >
+                  <Reveal key={mode.id} delay={i * 0.08}>
+                    <div className="p-4 sm:p-5 rounded-2xl border bg-white dark:bg-white/5 border-[#E2E8F0] dark:border-white/10">
                     <div className="flex items-start justify-between gap-3">
                       <div className="space-y-1">
                         <div className="flex items-center gap-2.5">
@@ -249,7 +247,8 @@ export default function Portfolio() {
                         {mode.badge}
                       </span>
                     </div>
-                  </div>
+                    </div>
+                  </Reveal>
                 ))}
               </div>
             </div>
@@ -278,7 +277,7 @@ export default function Portfolio() {
       </section>
 
       {/* Portfolio Gallery */}
-      <ScrollReveal>
+      <Reveal>
         <section className="py-24 bg-[#F8FAFC] dark:bg-navy min-h-screen border-b border-[#E2E8F0] dark:border-white/10">
           <div className="container mx-auto px-6 max-w-7xl">
             
@@ -286,9 +285,10 @@ export default function Portfolio() {
             <div className="flex flex-wrap justify-center gap-2 mb-16">
               {categories.map((cat, i) => (
                 <button
+                  type="button"
                   key={i}
                   onClick={() => setActiveCategory(cat)}
-                  className={`px-5 py-2.5 rounded-full text-xs font-bold transition-all border shadow-sm ${
+                  className={`px-5 py-2.5 rounded-full text-xs font-bold transition-all border shadow-sm cursor-pointer ${
                     activeCategory === cat
                       ? "bg-[#047857] dark:bg-[#10b981] text-white dark:text-[#09090b] border-[#047857] dark:border-[#10b981]"
                       : "bg-white dark:bg-white/5 text-[#475569] dark:text-white/80 border-[#E2E8F0] dark:border-white/10 hover:bg-[#F4F4F5] dark:hover:bg-white/10 hover:text-[#0F172A] dark:hover:text-white"
@@ -301,64 +301,71 @@ export default function Portfolio() {
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
               {filteredProjects.filter(p => p.image && p.image.trim() !== "").map((project, i) => (
-                <div 
-                  key={`gallery-${i}`} 
-                  className="relative rounded-3xl overflow-hidden cursor-pointer group hover:shadow-2xl transition-all border border-[#E2E8F0] dark:border-white/10 bg-white dark:bg-white/5 p-4"
-                  onClick={() => {
-                    setFullScreenIndex(projects.findIndex(p => p.id === project.id));
-                  }}
-                >
-                  <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-[#F4F4F5] dark:bg-white/10 border border-[#E2E8F0] dark:border-white/10">
-                    <img 
-                      src={project.image} 
-                      alt={`${project.name} - Custom Shopify Store Design by Sheun Hub`} 
-                      referrerPolicy="no-referrer"
-                      width="400"
-                      height="500"
-                      decoding="async"
-                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
-                      loading="lazy"
-                    />
-                    <div className="absolute inset-0 bg-[#0F172A]/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-6 text-center backdrop-blur-xs">
-                      <span className="text-white font-bold text-xs bg-white/20 px-6 py-3 rounded-full backdrop-blur-md border border-white/20 shadow-lg">
-                        View Full Screen
-                      </span>
-                    </div>
-                  </div>
+                <Reveal key={project.id} delay={(i % 3) * 0.08}>
+                  <Tilt3D className="rounded-3xl">
+                    <div 
+                      className="relative rounded-3xl overflow-hidden cursor-pointer group hover:shadow-2xl transition-all border border-[#E2E8F0] dark:border-white/10 bg-white dark:bg-white/5 p-4"
+                      onClick={() => {
+                        setFullScreenIndex(projects.findIndex(p => p.id === project.id));
+                      }}
+                    >
+                      <div className="relative aspect-[4/5] rounded-2xl overflow-hidden bg-[#F4F4F5] dark:bg-white/10 border border-[#E2E8F0] dark:border-white/10">
+                        <img 
+                          src={project.image} 
+                          alt={`${project.name} - Custom Shopify Store Design by Sheun Hub`} 
+                          referrerPolicy="no-referrer"
+                          width="400"
+                          height="500"
+                          decoding="async"
+                          className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                          loading="lazy"
+                        />
+                        <div className="absolute inset-0 bg-[#0F172A]/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-6 text-center backdrop-blur-xs">
+                          <span className="text-white font-bold text-xs bg-white/20 px-6 py-3 rounded-full backdrop-blur-md border border-white/20 shadow-lg">
+                            View Full Screen
+                          </span>
+                        </div>
+                      </div>
 
-                  {/* Info block under card */}
-                  <div className="pt-5 pb-2 px-1 space-y-2">
-                    <div className="flex items-center justify-between">
-                      <span className="text-[10px] font-bold uppercase tracking-widest text-[#047857] dark:text-[#34D399]">
-                        {project.tag}
-                      </span>
-                      <span className="text-xs font-bold text-[#475569] dark:text-white/75">
-                        {project.category.replace(/[^\w\s&]/g, "").trim()}
-                      </span>
+                      {/* Info block under card */}
+                      <div className="pt-5 pb-2 px-1 space-y-2">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[10px] font-bold uppercase tracking-widest text-[#047857] dark:text-[#34D399]">
+                            {project.tag}
+                          </span>
+                          <span className="text-xs font-bold text-[#475569] dark:text-white/75">
+                            {project.category.replace(/[^\w\s&]/g, "").trim()}
+                          </span>
+                        </div>
+                        <h3 className="text-xl font-bold text-[#0F172A] dark:text-white group-hover:text-[#047857] dark:group-hover:text-[#34D399] transition-colors">{project.name}</h3>
+                      </div>
                     </div>
-                    <h3 className="text-xl font-bold text-[#0F172A] dark:text-white group-hover:text-[#047857] dark:group-hover:text-[#34D399] transition-colors">{project.name}</h3>
-                  </div>
-                </div>
+                  </Tilt3D>
+                </Reveal>
               ))}
 
               {/* 9th Grid Item: Start Your Project CTA Card to fill last row perfectly without empty gap */}
               {activeCategory === "All" && (
-                <div className="relative rounded-3xl overflow-hidden group hover:shadow-2xl transition-all border border-[#10b981]/30 dark:border-[#10b981]/30 bg-gradient-to-br from-[#09090b] to-[#1e293b] text-white p-8 flex flex-col justify-between">
-                  <div className="space-y-4">
-                    <span className="text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full bg-[#10b981]/20 text-[#34D399]">
-                      🚀 Your Brand Here
-                    </span>
-                    <h3 className="text-2xl font-bold tracking-tight">Ready for a Custom Store Build?</h3>
-                    <p className="text-white/80 text-sm leading-relaxed">
-                      Let's engineer a high-converting, lightning-fast Shopify store tailored specifically to your revenue goals.
-                    </p>
-                  </div>
-                  <div className="pt-8">
-                    <Link to="/apply" className="inline-flex items-center justify-center gap-2 w-full bg-[#10b981] text-[#09090b] px-6 py-4 rounded-2xl font-bold text-sm hover:bg-[#34D399] transition-colors shadow-lg">
-                      Start Your Project <ArrowRight size={16} />
-                    </Link>
-                  </div>
-                </div>
+                <Reveal delay={0.16} className="flex">
+                  <Tilt3D className="rounded-3xl w-full flex">
+                    <div className="w-full relative rounded-3xl overflow-hidden group hover:shadow-2xl transition-all border border-[#10b981]/30 dark:border-[#10b981]/30 bg-gradient-to-br from-[#09090b] to-[#1e293b] text-white p-8 flex flex-col justify-between">
+                      <div className="space-y-4">
+                        <span className="text-[10px] font-bold uppercase tracking-widest px-3 py-1.5 rounded-full bg-[#10b981]/20 text-[#34D399]">
+                          🚀 Your Brand Here
+                        </span>
+                        <h3 className="text-2xl font-bold tracking-tight">Ready for a Custom Store Build?</h3>
+                        <p className="text-white/80 text-sm leading-relaxed">
+                          Let's engineer a high-converting, lightning-fast Shopify store tailored specifically to your revenue goals.
+                        </p>
+                      </div>
+                      <div className="pt-8">
+                        <Link to="/apply" className="btn-shine inline-flex items-center justify-center gap-2 w-full bg-[#10b981] text-[#09090b] px-6 py-4 rounded-2xl font-bold text-sm hover:bg-[#34D399] transition-colors shadow-lg">
+                          Start Your Project <ArrowRight size={16} />
+                        </Link>
+                      </div>
+                    </div>
+                  </Tilt3D>
+                </Reveal>
               )}
             </div>
 
@@ -370,7 +377,7 @@ export default function Portfolio() {
                   <span className="text-[#34D399] underline decoration-[#34D399]/30 underline-offset-8 italic font-serif font-light">your vision?</span>
                 </h2>
                 <div className="flex flex-col sm:flex-row justify-center items-center gap-6 pt-4">
-                  <Link to="/apply#apply-form" className="w-full sm:w-auto bg-[#10b981] text-[#09090b] px-12 py-5 rounded-2xl font-bold text-lg hover:bg-[#34D399] transition-all duration-300 shadow-lg">
+                  <Link to="/apply#apply-form" className="btn-shine w-full sm:w-auto bg-[#10b981] text-[#09090b] px-12 py-5 rounded-2xl font-bold text-lg hover:bg-[#34D399] transition-all duration-300 shadow-lg">
                     Start a Project
                   </Link>
                   <div className="flex items-center gap-4">
@@ -386,10 +393,10 @@ export default function Portfolio() {
             </div>
           </div>
         </section>
-      </ScrollReveal>
+      </Reveal>
 
       {/* Portfolio SEO Content (Improved readability: dark text with AA contrast, no italic for whole intro, proper heading levels) */}
-      <ScrollReveal>
+      <Reveal>
         <section className="py-24 bg-white dark:bg-navy border-t border-slate-200 dark:border-white/5">
           <div className="container mx-auto px-6">
             <div className="max-w-4xl mx-auto space-y-8 text-[#0F172A] dark:text-white/90 leading-relaxed font-sans text-base sm:text-lg">
@@ -422,7 +429,7 @@ export default function Portfolio() {
             </div>
           </div>
         </section>
-      </ScrollReveal>
+      </Reveal>
 
       {/* Project Modal */}
       <AnimatePresence>

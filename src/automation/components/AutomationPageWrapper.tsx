@@ -1,4 +1,4 @@
-import { motion, useScroll, useSpring } from "framer-motion";
+import { motion } from "framer-motion";
 import { ReactNode } from "react";
 import { useLocation } from "react-router-dom";
 import { SEO } from "../../components/SEO";
@@ -25,8 +25,6 @@ export default function AutomationPageWrapper({
   image
 }: AutomationPageWrapperProps) {
   const location = useLocation();
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
 
   const fullTitle = title 
     ? title 
@@ -141,10 +139,6 @@ export default function AutomationPageWrapper({
       className={`min-h-screen bg-white text-[#0F172A] selection:bg-cyan-500 selection:text-white ${className || ""}`}
     >
       {children}
-      <motion.div 
-        className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#FF6B4A] via-cyan-500 to-[#6D28D9] origin-left z-[100]" 
-        style={{ scaleX }} 
-      />
     </motion.div>
     </>
   );

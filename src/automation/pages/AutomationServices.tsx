@@ -5,6 +5,7 @@ import {
   CheckCircle2, ShieldCheck, Zap
 } from "lucide-react";
 import AutomationPageWrapper from "../components/AutomationPageWrapper";
+import Reveal from "../../components/motion/Reveal";
 import { AUTOMATION_SERVICES } from "../data/automationData";
 
 const ICON_MAP: Record<string, any> = {
@@ -76,8 +77,9 @@ export default function AutomationServices() {
           {filteredServices.map((service, idx) => {
             const IconComponent = ICON_MAP[service.iconName] || Cpu;
             return (
-              <div
+              <Reveal
                 key={service.id}
+                delay={idx * 0.06}
                 className="bg-slate-900/80 border border-slate-800 rounded-3xl p-8 hover:border-slate-700 transition-all shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center"
               >
                 {/* Left Description */}
@@ -113,7 +115,7 @@ export default function AutomationServices() {
                   <div className="pt-4">
                     <Link
                       to={`/automation/services/${service.slug}`}
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-blue-600 to-cyan-500 hover:shadow-lg hover:shadow-cyan-500/25 transition-all"
+                      className="btn-shine inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-blue-600 to-cyan-500 hover:shadow-lg hover:shadow-cyan-500/25 transition-all"
                     >
                       <span>Read Complete Service Guide</span>
                       <ArrowRight className="w-4 h-4" />
@@ -140,7 +142,7 @@ export default function AutomationServices() {
                     <span className="text-cyan-400 truncate max-w-[200px]">{service.techStack.slice(0, 3).join(", ")}</span>
                   </div>
                 </div>
-              </div>
+              </Reveal>
             );
           })}
 
@@ -150,25 +152,27 @@ export default function AutomationServices() {
       {/* Comparison Section */}
       <section className="py-20 bg-slate-900/40 border-t border-slate-800">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
-          <h2 className="text-3xl font-extrabold text-white">
-            Custom Engineering vs Off-The-Shelf Alternatives
-          </h2>
+          <Reveal>
+            <h2 className="text-3xl font-extrabold text-white">
+              Custom Engineering vs Off-The-Shelf Alternatives
+            </h2>
+          </Reveal>
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
-            <div className="bg-slate-950 p-6 rounded-2xl border border-slate-800 space-y-3">
+            <Reveal className="bg-slate-950 p-6 rounded-2xl border border-slate-800 space-y-3">
               <div className="text-rose-400 font-bold text-sm">Offshore Virtual Assistants</div>
               <p className="text-xs text-slate-400">High turnover, manual error rates, human lag, and high recurring monthly overhead.</p>
-            </div>
-            <div className="bg-slate-950 p-6 rounded-2xl border border-slate-800 space-y-3">
+            </Reveal>
+            <Reveal delay={0.08} className="bg-slate-950 p-6 rounded-2xl border border-slate-800 space-y-3">
               <div className="text-amber-400 font-bold text-sm">Generic Zapier Templates</div>
               <p className="text-xs text-slate-400">Rigid 'If-This-Then-That' rules that break on unexpected inputs with expensive task fees.</p>
-            </div>
-            <div className="bg-slate-900 p-6 rounded-2xl border border-cyan-500/40 space-y-3 relative">
+            </Reveal>
+            <Reveal delay={0.16} className="bg-slate-900 p-6 rounded-2xl border border-cyan-500/40 space-y-3 relative">
               <div className="text-cyan-400 font-bold text-sm flex items-center gap-1">
                 Sheun Hub AI Custom Engineering <Zap className="w-4 h-4 text-cyan-400" />
               </div>
               <p className="text-xs text-slate-300">Self-healing LLM pipelines, sub-second execution, SOC2 security, and unlimited task scalability.</p>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>

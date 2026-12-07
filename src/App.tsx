@@ -14,6 +14,7 @@ import FloatingCalendly from "./components/FloatingCalendly";
 import FloatingChatbot from "./components/FloatingChatbot";
 import DirectCallBookingModal from "./components/DirectCallBookingModal";
 import GoogleAnalytics from "./components/GoogleAnalytics";
+import ScrollProgress from "./components/motion/ScrollProgress";
 
 import Home from "./pages/Home";
 
@@ -31,6 +32,7 @@ const TermsOfService = lazy(() => import("./pages/TermsOfService"));
 const ShopifyMigration = lazy(() => import("./pages/ShopifyMigration"));
 const CategoryOverview = lazy(() => import("./pages/CategoryOverview"));
 const Seasonal2027Guide = lazy(() => import("./pages/Seasonal2027Guide"));
+const Christmas2027 = lazy(() => import("./pages/Christmas2027"));
 const BlogPost = lazy(() => import("./pages/BlogPost"));
 const ShopifySeoSprint = lazy(() => import("./pages/ShopifySeoSprint"));
 const ShopifyAudit = lazy(() => import("./pages/ShopifyAudit"));
@@ -94,6 +96,7 @@ function AppRoutes() {
         <Route path="/visualizer" element={<Navigate to="/portfolio" replace />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/prepare-ecommerce-store-for-2027" element={<Seasonal2027Guide />} />
+        <Route path="/christmas-2027" element={<Christmas2027 />} />
         <Route path="/blog/:id" element={<BlogPost />} />
         <Route path="/contact" element={<Contact />} />
         <Route path="/shopify-seo-sprint" element={<ShopifySeoSprint />} />
@@ -148,6 +151,7 @@ function Layout() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white dark:bg-navy text-[#0F172A] dark:text-white transition-colors duration-300">
+      <ScrollProgress />
       <Suspense fallback={<div className="h-20 bg-navy/60" />}>
         {isAutomation ? <AutomationNavbar /> : <Navbar />}
       </Suspense>

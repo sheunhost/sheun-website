@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { CheckCircle2, ArrowRight, Sparkles, Building2, PhoneCall } from "lucide-react";
 import AutomationPageWrapper from "../components/AutomationPageWrapper";
 import { AUTOMATION_CASE_STUDIES } from "../data/automationData";
+import Reveal from "../../components/motion/Reveal";
 
 export default function AutomationCaseStudies() {
   return (
@@ -26,8 +27,8 @@ export default function AutomationCaseStudies() {
 
       <section className="py-20 bg-slate-950">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-          {AUTOMATION_CASE_STUDIES.map((cs) => (
-            <div key={cs.id} className="bg-slate-900/80 border border-slate-800 rounded-3xl p-8 hover:border-slate-700 transition-all shadow-2xl space-y-8">
+          {AUTOMATION_CASE_STUDIES.map((cs, csIdx) => (
+            <Reveal key={cs.id} delay={csIdx * 0.08} className="bg-slate-900/80 border border-slate-800 rounded-3xl p-8 hover:border-slate-700 transition-all shadow-2xl space-y-8">
               
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-800">
                 <div>
@@ -89,25 +90,25 @@ export default function AutomationCaseStudies() {
                 </div>
               </div>
 
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
 
       <section className="py-20 bg-slate-900/40 border-t border-slate-800 text-center">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <Reveal className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <h2 className="text-3xl font-extrabold text-white">Want Similar Operational Results?</h2>
           <p className="text-slate-300 text-sm max-w-xl mx-auto">
             Book a 30-minute consultation call with our lead automation engineer to map your custom workflow requirements.
           </p>
           <Link
             to="/automation/contact"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-blue-600 to-cyan-500 shadow-xl shadow-cyan-500/20"
+            className="btn-shine inline-flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-blue-600 to-cyan-500 shadow-xl shadow-cyan-500/20"
           >
             <PhoneCall className="w-4 h-4" />
             <span>Schedule Strategy Session</span>
           </Link>
-        </div>
+        </Reveal>
       </section>
     </AutomationPageWrapper>
   );

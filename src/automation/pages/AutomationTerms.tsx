@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ShieldCheck, ArrowLeft } from "lucide-react";
 import AutomationPageWrapper from "../components/AutomationPageWrapper";
+import Reveal from "../../components/motion/Reveal";
 
 export default function AutomationTerms() {
   return (
@@ -26,33 +27,33 @@ export default function AutomationTerms() {
       <section className="py-16 bg-slate-950">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 text-slate-300 text-sm leading-relaxed">
           
-          <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 space-y-3">
+          <Reveal className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 space-y-3">
             <h2 className="text-lg font-bold text-white">1. Scope of Automation Engineering Services</h2>
             <p>
               Sheun Automation delivers custom AI workflow pipelines, GoHighLevel CRM builds, AI chatbot integrations, AI voice agents, and custom middleware solutions. All project deliverables, timelines, and milestone payments are specified in formal client proposals.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 space-y-3">
+          <Reveal delay={0.06} className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 space-y-3">
             <h2 className="text-lg font-bold text-white">2. Intellectual Property &amp; Code Ownership</h2>
             <p>
               Upon complete payment of project milestones, clients receive full ownership rights to bespoke custom workflows, prompts, scripts, and database configurations authored specifically for their enterprise. Sheun Automation retains the right to utilize non-proprietary underlying frameworks and middleware patterns.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 space-y-3">
+          <Reveal delay={0.12} className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 space-y-3">
             <h2 className="text-lg font-bold text-white">3. Third-Party Platform Terms &amp; API Dependencies</h2>
             <p>
               Our automations interact with third-party software applications (OpenAI, Gemini, GoHighLevel, Twilio, Make.com, n8n, Stripe). Clients are responsible for maintaining active, compliant accounts and API licenses with these respective providers.
             </p>
-          </div>
+          </Reveal>
 
-          <div className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 space-y-3">
+          <Reveal delay={0.18} className="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 space-y-3">
             <h2 className="text-lg font-bold text-white">4. Service Level Agreements (SLA) &amp; Maintenance</h2>
             <p>
               Ongoing workflow monitoring, API endpoint updates, and priority bug patching are delivered in accordance with agreed SLA maintenance tiers.
             </p>
-          </div>
+          </Reveal>
 
           <div className="pt-4 flex items-center justify-between border-t border-slate-800">
             <Link to="/automation" className="text-xs font-bold text-cyan-400 hover:underline flex items-center gap-1">

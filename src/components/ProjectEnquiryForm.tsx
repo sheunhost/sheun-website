@@ -409,7 +409,7 @@ export default function ProjectEnquiryForm({
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full py-4 px-6 rounded-2xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white font-bold text-base transition-all shadow-lg shadow-[#6D28D9]/25 flex items-center justify-center gap-2.5 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+        className="btn-shine w-full py-4 px-6 rounded-2xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white font-bold text-base transition-all shadow-lg shadow-[#6D28D9]/25 flex items-center justify-center gap-2.5 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
       >
         <span>{isSubmitting ? "Sending Enquiry..." : ctaLabel}</span>
         <Send size={18} />

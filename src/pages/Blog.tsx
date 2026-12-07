@@ -4,6 +4,7 @@ import PageWrapper from "../components/PageWrapper";
 import { useState, FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { submitWeb3Form, isValidEmail } from "../lib/formSubmit";
+import Reveal from "../components/motion/Reveal";
 
 const categories = ["All", "Shopify Tips", "Dropshipping", "Store Migration", "SEO", "eCommerce Growth"];
 
@@ -184,20 +185,24 @@ export default function Blog() {
       <section className="py-24 bg-navy relative overflow-hidden border-b border-white/5">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-            <div className="bg-white/5 border border-white/10 p-12 rounded-3xl space-y-8 flex flex-col justify-between">
-              <h3 className="section-h3 font-bold text-white tracking-tight">Growth <br /><span className="text-[#A78BFA]">Strategy.</span></h3>
-              <p className="text-white/75 text-lg font-serif italic">In-depth guides on scaling brands from $0 to $10k+ using proven technical frameworks.</p>
-              <div className="flex gap-2">
-                {[...Array(3)].map((_, i) => <div key={i} className="w-2 h-2 rounded-full bg-[#A78BFA]" />)}
+            <Reveal delay={0}>
+              <div className="bg-white/5 border border-white/10 p-12 rounded-3xl space-y-8 flex flex-col justify-between h-full">
+                <h3 className="section-h3 font-bold text-white tracking-tight">Growth <br /><span className="text-[#A78BFA]">Strategy.</span></h3>
+                <p className="text-white/75 text-lg font-serif italic">In-depth guides on scaling brands from $0 to $10k+ using proven technical frameworks.</p>
+                <div className="flex gap-2">
+                  {[...Array(3)].map((_, i) => <div key={i} className="w-2 h-2 rounded-full bg-[#A78BFA]" />)}
+                </div>
               </div>
-            </div>
-            <div className="bg-[#6D28D9] text-white p-12 rounded-3xl space-y-8 flex flex-col justify-between">
-              <h3 className="section-h3 font-bold tracking-tight">Technical <br />Mastery.</h3>
-              <p className="text-white/85 text-lg font-serif italic">Advanced Shopify Liquid tutorials and app integration secrets for power users.</p>
-              <div className="flex gap-2">
-                {[...Array(3)].map((_, i) => <div key={i} className="w-2 h-2 rounded-full bg-white/40" />)}
+            </Reveal>
+            <Reveal delay={0.08}>
+              <div className="bg-[#6D28D9] text-white p-12 rounded-3xl space-y-8 flex flex-col justify-between h-full">
+                <h3 className="section-h3 font-bold tracking-tight">Technical <br />Mastery.</h3>
+                <p className="text-white/85 text-lg font-serif italic">Advanced Shopify Liquid tutorials and app integration secrets for power users.</p>
+                <div className="flex gap-2">
+                  {[...Array(3)].map((_, i) => <div key={i} className="w-2 h-2 rounded-full bg-white/40" />)}
+                </div>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -206,13 +211,15 @@ export default function Blog() {
       <section className="py-32 bg-white dark:bg-navy relative overflow-hidden">
         <div className="container mx-auto px-6">
           <div className="max-w-4xl mx-auto space-y-12 text-center">
-            <div className="space-y-6">
-              <h2 className="section-h2 font-bold text-navy dark:text-white tracking-tight">
-                Open Source <br />
-                <span className="text-[#6D28D9] dark:text-[#A78BFA] italic font-serif font-light">Insights.</span>
-              </h2>
-              <div className="w-16 h-1 bg-[#6D28D9] dark:bg-[#A78BFA] mx-auto" />
-            </div>
+            <Reveal>
+              <div className="space-y-6">
+                <h2 className="section-h2 font-bold text-navy dark:text-white tracking-tight">
+                  Open Source <br />
+                  <span className="text-[#6D28D9] dark:text-[#A78BFA] italic font-serif font-light">Insights.</span>
+                </h2>
+                <div className="w-16 h-1 bg-[#6D28D9] dark:bg-[#A78BFA] mx-auto" />
+              </div>
+            </Reveal>
             
             <div className="space-y-8 text-xl md:text-2xl text-navy/70 dark:text-white/70 font-serif italic leading-relaxed">
               <p>
@@ -229,26 +236,28 @@ export default function Blog() {
       {/* Seasonal 2027 Guide Callout */}
       <section className="py-10 bg-[#F8FAFC] dark:bg-white/[0.03] border-b border-navy/5 dark:border-white/10">
         <div className="container mx-auto px-6">
-          <div className="p-6 md:p-8 rounded-3xl bg-white dark:bg-navy border border-[#E2E8F0] dark:border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-sm">
-            <div className="space-y-2 max-w-2xl">
-              <span className="inline-block text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-[#C2410C]/10 dark:bg-[#FF8A70]/15 text-[#C2410C] dark:text-[#FF8A70]">
-                Seasonal Technical Checklist
-              </span>
-              <h2 className="text-2xl font-bold text-navy dark:text-white tracking-tight">
-                Prepare Your E-commerce Store for 2027
-              </h2>
-              <p className="text-sm text-navy/65 dark:text-white/70">
-                Review our practical readiness checklist covering platform migration timing, Online Store 2.0 architecture, script hygiene, and technical SEO checks.
-              </p>
+          <Reveal>
+            <div className="p-6 md:p-8 rounded-3xl bg-white dark:bg-navy border border-[#E2E8F0] dark:border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-sm">
+              <div className="space-y-2 max-w-2xl">
+                <span className="inline-block text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full bg-[#C2410C]/10 dark:bg-[#FF8A70]/15 text-[#C2410C] dark:text-[#FF8A70]">
+                  Seasonal Technical Checklist
+                </span>
+                <h2 className="text-2xl font-bold text-navy dark:text-white tracking-tight">
+                  Prepare Your E-commerce Store for 2027
+                </h2>
+                <p className="text-sm text-navy/65 dark:text-white/70">
+                  Review our practical readiness checklist covering platform migration timing, Online Store 2.0 architecture, script hygiene, and technical SEO checks.
+                </p>
+              </div>
+              <Link
+                to="/blog/prepare-ecommerce-store-for-2027"
+                className="btn-shine px-6 py-3.5 rounded-full bg-[#6D28D9] hover:bg-[#5B21B6] text-white font-bold text-xs uppercase tracking-wider inline-flex items-center gap-2 shrink-0 transition-colors"
+              >
+                <span>Read 2027 Guide</span>
+                <ArrowRight size={15} />
+              </Link>
             </div>
-            <Link
-              to="/blog/prepare-ecommerce-store-for-2027"
-              className="px-6 py-3.5 rounded-full bg-[#6D28D9] hover:bg-[#5B21B6] text-white font-bold text-xs uppercase tracking-wider inline-flex items-center gap-2 shrink-0 transition-colors"
-            >
-              <span>Read 2027 Guide</span>
-              <ArrowRight size={15} />
-            </Link>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -256,51 +265,53 @@ export default function Blog() {
       {featuredPost && activeCategory === "All" && !searchQuery && (
         <section className="py-24 bg-white dark:bg-navy">
           <div className="container mx-auto px-6">
-            <div className="bg-light dark:bg-white/5 rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-2 items-center group cursor-pointer shadow-2xl border border-navy/5 dark:border-white/10">
-              <div className="aspect-[16/10] lg:aspect-[4/3] overflow-hidden relative">
-                <img
-                  src={featuredPost.image}
-                  srcSet={`${featuredPost.image.replace('.webp', '-card.webp')} 400w, ${featuredPost.image} 1200w`}
-                  sizes="(max-width: 1024px) 100vw, 50vw"
-                  alt={featuredPost.title}
-                  width="800"
-                  height="600"
-                  decoding="async"
-                  onError={(e) => {
-                    e.currentTarget.onerror = null;
-                    e.currentTarget.src = "/blog/placeholder.webp";
-                  }}
-                  className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
-                  loading="eager"
-                />
-              </div>
-              <div className="p-8 md:p-16 lg:p-20 space-y-8">
-                <span className="bg-[#6D28D9] text-white text-[10px] font-bold uppercase tracking-[0.3em] px-6 py-2.5 rounded-full shadow-lg inline-block">
-                  Featured Article
-                </span>
-                <h2 className="section-h2 font-bold text-navy dark:text-white tracking-tight group-hover:text-[#6D28D9] dark:group-hover:text-[#A78BFA] transition-colors duration-300">
-                  {featuredPost.title}
-                </h2>
-                <p className="text-navy/75 dark:text-white/80 text-lg md:text-xl leading-relaxed font-serif italic">
-                  {featuredPost.excerpt}
-                </p>
-                
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-8 border-t border-navy/5 dark:border-white/10">
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-2xl overflow-hidden shadow-xl shrink-0">
-                      <img src="/logo.webp" alt="Sheun Hub" loading="lazy" className="w-full h-full object-cover" />
+            <Reveal>
+              <div className="bg-light dark:bg-white/5 rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-2 items-center group cursor-pointer shadow-2xl border border-navy/5 dark:border-white/10">
+                <div className="aspect-[16/10] lg:aspect-[4/3] overflow-hidden relative">
+                  <img
+                    src={featuredPost.image}
+                    srcSet={`${featuredPost.image.replace('.webp', '-card.webp')} 400w, ${featuredPost.image} 1200w`}
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    alt={featuredPost.title}
+                    width="800"
+                    height="600"
+                    decoding="async"
+                    onError={(e) => {
+                      e.currentTarget.onerror = null;
+                      e.currentTarget.src = "/blog/placeholder.webp";
+                    }}
+                    className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                    loading="eager"
+                  />
+                </div>
+                <div className="p-8 md:p-16 lg:p-20 space-y-8">
+                  <span className="bg-[#6D28D9] text-white text-[10px] font-bold uppercase tracking-[0.3em] px-6 py-2.5 rounded-full shadow-lg inline-block">
+                    Featured Article
+                  </span>
+                  <h2 className="section-h2 font-bold text-navy dark:text-white tracking-tight group-hover:text-[#6D28D9] dark:group-hover:text-[#A78BFA] transition-colors duration-300">
+                    {featuredPost.title}
+                  </h2>
+                  <p className="text-navy/75 dark:text-white/80 text-lg md:text-xl leading-relaxed font-serif italic">
+                    {featuredPost.excerpt}
+                  </p>
+                  
+                  <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pt-8 border-t border-navy/5 dark:border-white/10">
+                    <div className="flex items-center gap-4">
+                      <div className="w-12 h-12 rounded-2xl overflow-hidden shadow-xl shrink-0">
+                        <img src="/logo.webp" alt="Sheun Hub" loading="lazy" className="w-full h-full object-cover" />
+                      </div>
+                      <div>
+                        <p className="text-base font-bold text-navy dark:text-white">Sheun Hub</p>
+                        <p className="text-xs text-[#475569] dark:text-white/75 font-serif italic">{featuredPost.date} · {featuredPost.readTime}</p>
+                      </div>
                     </div>
-                    <div>
-                      <p className="text-base font-bold text-navy dark:text-white">Sheun Hub</p>
-                      <p className="text-xs text-[#475569] dark:text-white/75 font-serif italic">{featuredPost.date} · {featuredPost.readTime}</p>
-                    </div>
+                    <Link to="/blog/1" className="btn-shine w-full sm:w-auto bg-navy dark:bg-white/15 text-white px-8 py-4 rounded-full font-bold text-base flex items-center justify-center gap-3 group-hover:bg-[#6D28D9] group-hover:text-white transition-all duration-300 shadow-xl min-h-[48px]">
+                      Read Article <ArrowRight size={18} />
+                    </Link>
                   </div>
-                  <Link to="/blog/1" className="w-full sm:w-auto bg-navy dark:bg-white/15 text-white px-8 py-4 rounded-full font-bold text-base flex items-center justify-center gap-3 group-hover:bg-[#6D28D9] group-hover:text-white transition-all duration-300 shadow-xl min-h-[48px]">
-                    Read Article <ArrowRight size={18} />
-                  </Link>
                 </div>
               </div>
-            </div>
+            </Reveal>
           </div>
         </section>
       )}
@@ -335,54 +346,55 @@ export default function Blog() {
       <section className="py-32 bg-white dark:bg-navy min-h-screen">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-16">
-            {filteredPosts.filter(p => !p.featured || activeCategory !== "All").map((post) => (
-              <div
-                key={post.id}
-                className="group cursor-pointer space-y-8 block bg-light dark:bg-white/5 rounded-3xl overflow-hidden border border-navy/5 dark:border-white/10 p-6 shadow-sm hover:shadow-xl transition-all"
-              >
-                <Link to={`/blog/${post.id}`} className="block">
-                  <div className="aspect-[16/9] rounded-2xl overflow-hidden relative shadow-md">
-                    <img
-                      src={post.image.replace('.webp', '-card.webp')}
-                      srcSet={`${post.image.replace('.webp', '-card.webp')} 400w, ${post.image} 1200w`}
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      alt={post.title}
-                      width="400"
-                      height="250"
-                      decoding="async"
-                      onError={(e) => {
-                        e.currentTarget.onerror = null;
-                        e.currentTarget.src = "/blog/placeholder-card.webp";
-                      }}
-                      className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
-                      loading={post.id <= 3 ? "eager" : "lazy"}
-                    />
-                    <div className="absolute top-4 left-4">
-                      <span className="bg-white/90 dark:bg-navy/90 backdrop-blur-xl text-navy dark:text-white text-[10px] font-bold uppercase tracking-[0.2em] px-4 py-1.5 rounded-full shadow-md">
-                        {post.category}
-                      </span>
-                    </div>
-                  </div>
-                  
-                  <div className="space-y-4 pt-6">
-                    <h3 className="section-h3 font-bold text-navy dark:text-white group-hover:text-[#6D28D9] dark:group-hover:text-[#A78BFA] transition-colors duration-300 line-clamp-2">
-                      {post.title}
-                    </h3>
-                    <p className="text-navy/75 dark:text-white/75 text-base leading-relaxed line-clamp-2 font-serif italic">
-                      {post.excerpt}
-                    </p>
-                    
-                    <div className="flex items-center justify-between pt-4 border-t border-navy/5 dark:border-white/10">
-                      <div className="flex items-center gap-2 text-xs text-[#475569] dark:text-white/75 font-bold uppercase tracking-widest">
-                        <Clock size={14} className="text-[#6D28D9] dark:text-[#A78BFA]" /> {post.readTime}
+            {filteredPosts.filter(p => !p.featured || activeCategory !== "All").map((post, idx) => (
+              <Reveal key={post.id} delay={idx * 0.08}>
+                <div
+                  className="group cursor-pointer space-y-8 block bg-light dark:bg-white/5 rounded-3xl overflow-hidden border border-navy/5 dark:border-white/10 p-6 shadow-sm hover:shadow-xl transition-all h-full"
+                >
+                  <Link to={`/blog/${post.id}`} className="block">
+                    <div className="aspect-[16/9] rounded-2xl overflow-hidden relative shadow-md">
+                      <img
+                        src={post.image.replace('.webp', '-card.webp')}
+                        srcSet={`${post.image.replace('.webp', '-card.webp')} 400w, ${post.image} 1200w`}
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        alt={post.title}
+                        width="400"
+                        height="250"
+                        decoding="async"
+                        onError={(e) => {
+                          e.currentTarget.onerror = null;
+                          e.currentTarget.src = "/blog/placeholder-card.webp";
+                        }}
+                        className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
+                        loading={post.id <= 3 ? "eager" : "lazy"}
+                      />
+                      <div className="absolute top-4 left-4">
+                        <span className="bg-white/90 dark:bg-navy/90 backdrop-blur-xl text-navy dark:text-white text-[10px] font-bold uppercase tracking-[0.2em] px-4 py-1.5 rounded-full shadow-md">
+                          {post.category}
+                        </span>
                       </div>
-                      <span className="text-[#6D28D9] dark:text-[#A78BFA] font-bold text-xs uppercase tracking-widest flex items-center gap-1.5 group-hover:translate-x-1 transition-transform">
-                        Read Story <ArrowRight size={14} />
-                      </span>
                     </div>
-                  </div>
-                </Link>
-              </div>
+                    
+                    <div className="space-y-4 pt-6">
+                      <h3 className="section-h3 font-bold text-navy dark:text-white group-hover:text-[#6D28D9] dark:group-hover:text-[#A78BFA] transition-colors duration-300 line-clamp-2">
+                        {post.title}
+                      </h3>
+                      <p className="text-navy/75 dark:text-white/75 text-base leading-relaxed line-clamp-2 font-serif italic">
+                        {post.excerpt}
+                      </p>
+                      
+                      <div className="flex items-center justify-between pt-4 border-t border-navy/5 dark:border-white/10">
+                        <div className="flex items-center gap-2 text-xs text-[#475569] dark:text-white/75 font-bold uppercase tracking-widest">
+                          <Clock size={14} className="text-[#6D28D9] dark:text-[#A78BFA]" /> {post.readTime}
+                        </div>
+                        <span className="text-[#6D28D9] dark:text-[#A78BFA] font-bold text-xs uppercase tracking-widest flex items-center gap-1.5 group-hover:translate-x-1 transition-transform">
+                          Read Story <ArrowRight size={14} />
+                        </span>
+                      </div>
+                    </div>
+                  </Link>
+                </div>
+              </Reveal>
             ))}
           </div>
           
@@ -403,10 +415,12 @@ export default function Blog() {
           <div className="bg-navy-gradient rounded-3xl p-8 md:p-16 lg:p-24 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center relative overflow-hidden shadow-2xl min-w-0">
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_0%,_rgba(139,92,246,0.12)_0%,_transparent_70%)]" />
             <div className="lg:col-span-7 space-y-8 relative z-10 min-w-0">
-              <h2 className="section-h2 font-bold text-white tracking-tight">
-                Get Shopify Tips <br />
-                <span className="text-[#A78BFA] italic font-serif font-light lowercase">in Your Inbox.</span>
-              </h2>
+              <Reveal>
+                <h2 className="section-h2 font-bold text-white tracking-tight">
+                  Get Shopify Tips <br />
+                  <span className="text-[#A78BFA] italic font-serif font-light lowercase">in Your Inbox.</span>
+                </h2>
+              </Reveal>
               <p className="text-white/80 text-lg sm:text-xl font-serif italic max-w-xl">
                 100% Privacy Guaranteed. I respect your inbox.
               </p>
@@ -435,7 +449,7 @@ export default function Blog() {
                 <button 
                   type="submit" 
                   disabled={isSubscribing}
-                  className="w-full sm:w-auto lg:w-full bg-[#6D28D9] hover:bg-[#5B21B6] text-white px-8 py-5 rounded-full font-bold text-base sm:text-lg transition-all duration-300 shadow-xl flex items-center justify-center text-center shrink-0 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+                  className="btn-shine w-full sm:w-auto lg:w-full bg-[#6D28D9] hover:bg-[#5B21B6] text-white px-8 py-5 rounded-full font-bold text-base sm:text-lg transition-all duration-300 shadow-xl flex items-center justify-center text-center shrink-0 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
                 >
                   {isSubscribing ? "Subscribing..." : "Subscribe"}
                 </button>

@@ -26,7 +26,7 @@ export default function AutomationNotFound() {
           <div className="flex items-center justify-center gap-4 pt-4">
             <Link
               to="/automation"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-xs text-white bg-gradient-to-r from-blue-600 to-cyan-500"
+              className="btn-shine inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-xs text-white bg-gradient-to-r from-blue-600 to-cyan-500"
             >
               <ArrowLeft className="w-4 h-4" />
               <span>Back to Automation Home</span>

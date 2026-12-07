@@ -1,4 +1,4 @@
-import { useState, FormEvent, lazy } from "react";
+import { useState, useEffect, useRef, FormEvent, lazy, Suspense, type CSSProperties } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
@@ -29,15 +29,61 @@ import {
 import { Link } from "react-router-dom";
 import PageWrapper from "../components/PageWrapper";
 import { openCalendlyPopup } from "../lib/utils";
-import ScrollReveal from "../components/ScrollReveal";
-import { TiltCard } from "../components/TiltCard";
-import { IntersectionWrapper } from "../components/IntersectionBoundary";
 import { GmailIcon, LinkedInIcon, UpworkIcon } from "../components/icons/SocialIcons";
 import { WordRotator } from "../components/WordRotator";
 import { serviceCategories, platformMigrations } from "../data/serviceArchitecture";
 import { submitWeb3Form, isValidEmail, isLikelyValidUrl, trackFormConversion } from "../lib/formSubmit";
+import HeroGlow from "../components/motion/HeroGlow";
+import Marquee from "../components/motion/Marquee";
+import Reveal from "../components/motion/Reveal";
+import Tilt3D from "../components/motion/Tilt3D";
+import ArchStack, { type Pillar } from "../components/motion/ArchStack";
 
-const Shopify3DEngine = lazy(() => import("../components/Shopify3DEngine"));
+const Gallery3D = lazy(() => import("../components/motion/Gallery3D"));
+
+const heroProjects = [
+  { name: "Lumiere Skin", type: "Beauty and luxury skincare", src: "/portfolio/lumiere-card.webp" },
+  { name: "Momento", type: "Fashion and streetwear", src: "/portfolio/momento-card.webp" },
+  { name: "Pupp’s", type: "Pets and care", src: "/portfolio/pupps-card.webp" },
+  { name: "Ofino", type: "Beauty and skincare", src: "/portfolio/ofino-card.webp" },
+  { name: "Streetwear store", type: "Unisex streetwear", src: "/portfolio/store1-card.webp" }
+];
+
+const homeArchPillars: Pillar[] = [
+  {
+    key: "migration",
+    title: "Structured Migrations",
+    description:
+      "We extract supported products, variants, SKUs, collections, customer lists, and content, map historical URLs into clean Shopify 301 redirects, and validate every page in staging before DNS cutover.",
+    points: [
+      "1-to-1 legacy URL mapping and 301 redirect rule sets",
+      "Clean variant matrix and collection hierarchy import",
+      "Search Console sitemap verification post-launch"
+    ]
+  },
+  {
+    key: "liquid",
+    title: "Online Store 2.0 Liquid",
+    description:
+      "We build responsive storefronts and custom Shopify sections directly within Online Store 2.0 standards so your team retains full theme editor control with maintainable, fast-loading templates.",
+    points: [
+      "Upgrade-safe Liquid sections and custom product templates",
+      "Desktop and mobile responsive layout alignment",
+      "Payment, tax, shipping, and Shopify Plus checkout config"
+    ]
+  },
+  {
+    key: "seo-speed",
+    title: "Technical SEO and Speed",
+    description:
+      "From pruning orphan scripts left by uninstalled apps to structuring JSON-LD schemas and refining high-intent product page usability, every improvement focuses on measurable storefront quality.",
+    points: [
+      "Orphan script cleanup and asset loading refinement",
+      "Canonical hygiene, heading hierarchy, and JSON-LD schema",
+      "Clear add-to-cart, variant selector, and cart drawer usability"
+    ]
+  }
+];
 
 interface FaqItem {
   question: string;
@@ -114,6 +160,10 @@ const clientTestimonials: ClientTestimonial[] = [
 ];
 
 export default function Home() {
+  const heroRef = useRef<HTMLElement>(null);
+  const [heroInView, setHeroInView] = useState(false);
+  const [isDesktopHero, setIsDesktopHero] = useState(false);
+
   const [activeEnquiryTab, setActiveEnquiryTab] = useState<"enquiry" | "growth-plan">("enquiry");
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
 
@@ -126,6 +176,41 @@ export default function Home() {
   const [planRequested, setPlanRequested] = useState(false);
   const [planErrors, setPlanErrors] = useState<Record<string, string>>({});
   const [planFormError, setPlanFormError] = useState("");
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const updateMatch = () => setIsDesktopHero(mq.matches);
+    updateMatch();
+    if (mq.addEventListener) {
+      mq.addEventListener("change", updateMatch);
+    } else {
+      mq.addListener(updateMatch);
+    }
+
+    const el = heroRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setHeroInView(true);
+      return () => {
+        if (mq.removeEventListener) mq.removeEventListener("change", updateMatch);
+        else mq.removeListener(updateMatch);
+      };
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          setHeroInView(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "100px" }
+    );
+    io.observe(el);
+    return () => {
+      io.disconnect();
+      if (mq.removeEventListener) mq.removeEventListener("change", updateMatch);
+      else mq.removeListener(updateMatch);
+    };
+  }, []);
 
   const handlePlanRequest = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -281,8 +366,18 @@ export default function Home() {
       }}
     >
       {/* 1. Hero Section & Primary Positioning */}
-      <section className="relative flex items-center pt-24 md:pt-32 pb-14 md:pb-20 bg-[#101015] overflow-hidden">
-        <div className="absolute left-6 top-1/2 -translate-y-1/2 hidden xl:block z-20">
+      <section
+        ref={heroRef}
+        className="relative min-h-[680px] flex items-center pt-24 md:pt-28 pb-16 lg:pb-24 bg-[#101015] overflow-hidden"
+      >
+        <HeroGlow />
+        {heroInView && isDesktopHero && (
+          <Suspense fallback={null}>
+            <Gallery3D projects={heroProjects} />
+          </Suspense>
+        )}
+
+        <div className="absolute left-6 top-1/2 -translate-y-1/2 hidden xl:block z-20 pointer-events-none">
           <div className="flex flex-col items-center gap-8">
             <div className="w-px h-24 bg-[#7C3AED]/40" />
             <span className="[writing-mode:vertical-rl] rotate-180 text-[10px] font-bold uppercase tracking-[0.2em] md:tracking-[0.35em] text-[#F9FAFB]/75">
@@ -291,16 +386,13 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-[-12%] left-[-10%] w-[55%] h-[55%] bg-[#7C3AED]/20 rounded-full blur-[160px]" />
-          <div className="absolute bottom-[-12%] right-[-10%] w-[45%] h-[45%] bg-[#EC4899]/12 rounded-full blur-[150px]" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_#7C3AED_1px,_transparent_1px)] bg-[size:60px_60px] opacity-[0.04]" />
-        </div>
-
-        <div className="container mx-auto px-6 max-w-7xl grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center relative z-10">
-          <div className="lg:col-span-7 space-y-7 md:space-y-9">
-            <div className="space-y-5 md:space-y-7">
-              <h1 className="hero-h1 font-bold text-[#F9FAFB] tracking-tight text-balance">
+        <div className="relative z-[2] container mx-auto px-6 max-w-7xl pointer-events-none">
+          <div className="relative z-[2] max-w-[620px] space-y-7 md:space-y-8">
+            <div className="space-y-5 md:space-y-6">
+              <h1
+                className="hero-in pointer-events-auto hero-h1 font-bold text-[#F9FAFB] tracking-tight text-balance"
+                style={{ "--i": 1 } as CSSProperties}
+              >
                 Shopify Development &amp;{" "}
                 <WordRotator
                   words={["Growth", "SEO", "Migration", "Marketing"]}
@@ -309,11 +401,17 @@ export default function Home() {
                 />
               </h1>
 
-              <p className="text-[#F9FAFB]/85 text-lg md:text-2xl max-w-2xl leading-relaxed font-light font-serif italic">
+              <p
+                className="hero-in pointer-events-auto text-[#F9FAFB]/85 text-lg md:text-2xl max-w-2xl leading-relaxed font-light font-serif italic"
+                style={{ "--i": 2 } as CSSProperties}
+              >
                 Sheun Hub helps businesses build, migrate, optimize, and grow their Shopify stores through custom development, technical Shopify SEO, storefront optimization, and reliable support.
               </p>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+              <div
+                className="hero-in pointer-events-auto grid grid-cols-1 md:grid-cols-3 gap-4 pt-1"
+                style={{ "--i": 3 } as CSSProperties}
+              >
                 {[
                   {
                     title: "Store Development",
@@ -338,24 +436,27 @@ export default function Home() {
                   }
                 ].map((item) => (
                   <Link key={item.title} to={item.path} className="block h-full group">
-                    <TiltCard depth={16}>
-                      <div className={`bg-[#16161E] hover:bg-[#1C1C26] border border-white/15 ${item.border} p-5 rounded-2xl h-full shadow-xl transition-all`}>
+                    <Tilt3D className="h-full rounded-2xl">
+                      <div className={`bg-[#16161E]/95 hover:bg-[#1C1C26] border border-white/15 ${item.border} p-5 rounded-2xl h-full shadow-xl transition-all`}>
                         <div style={{ color: item.accent }} className="text-xs font-bold uppercase tracking-widest mb-1.5">
                           {item.title}
                         </div>
                         <p className="text-[#F9FAFB]/85 text-sm leading-relaxed">{item.desc}</p>
                       </div>
-                    </TiltCard>
+                    </Tilt3D>
                   </Link>
                 ))}
               </div>
             </div>
 
             {/* Conversion Point 1: Hero Primary & Secondary CTAs */}
-            <div className="flex flex-col sm:flex-row items-center gap-4">
+            <div
+              className="hero-in pointer-events-auto flex flex-col sm:flex-row items-center gap-4"
+              style={{ "--i": 3 } as CSSProperties}
+            >
               <a
                 href="#contact"
-                className="w-full sm:w-auto bg-[#7C3AED] hover:bg-[#6D28D9] text-white px-8 py-4 rounded-full font-bold text-base md:text-lg transition-all shadow-xl shadow-[#7C3AED]/30 flex items-center justify-center gap-3 text-center min-h-[52px]"
+                className="btn-shine w-full sm:w-auto bg-[#7C3AED] hover:bg-[#6D28D9] text-white px-8 py-4 rounded-full font-bold text-base md:text-lg transition-all shadow-xl shadow-[#7C3AED]/30 flex items-center justify-center gap-3 text-center min-h-[52px]"
               >
                 Discuss Your Project <ArrowRight size={20} />
               </a>
@@ -369,101 +470,92 @@ export default function Home() {
                 to="/portfolio"
                 className="w-full sm:w-auto text-[#F9FAFB]/90 hover:text-[#C4B5FD] px-3 py-3 rounded-full font-semibold text-sm transition-all flex items-center justify-center gap-2 text-center min-h-[48px]"
               >
-                Selected Work <ArrowRight size={15} />
+                View Our Portfolio <ArrowRight size={15} />
               </Link>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-5 pt-7 border-t border-white/10">
-              {[
-                { label: "Core Focus", value: "Shopify Dev" },
-                { label: "Growth Engine", value: "SEO & Speed" },
-                { label: "Platform Moves", value: "Migrations" },
-                { label: "Reply Window", value: "Within 24h" }
-              ].map((pillar) => (
-                <div key={pillar.label} className="space-y-1">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#F9FAFB]/70">{pillar.label}</p>
-                  <p className="text-base md:text-lg font-bold text-[#F9FAFB] tracking-tight">{pillar.value}</p>
-                </div>
-              ))}
+            <div
+              className="hero-in pointer-events-auto space-y-5 pt-6 border-t border-white/10"
+              style={{ "--i": 4 } as CSSProperties}
+            >
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-5">
+                {[
+                  { label: "Core Focus", value: "Shopify Dev" },
+                  { label: "Growth Engine", value: "SEO & Speed" },
+                  { label: "Platform Moves", value: "Migrations" },
+                  { label: "Reply Window", value: "Within 24h" }
+                ].map((pillar) => (
+                  <div key={pillar.label} className="space-y-1">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#F9FAFB]/70">{pillar.label}</p>
+                    <p className="text-base md:text-lg font-bold text-[#F9FAFB] tracking-tight">{pillar.value}</p>
+                  </div>
+                ))}
+              </div>
+
+              <div className="flex flex-wrap items-center gap-3 pt-1">
+                <a
+                  href="https://www.linkedin.com/in/sheun-hub-26b876321"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2.5 bg-white/10 hover:bg-[#7C3AED] rounded-full text-[#7DD3FC] hover:text-white transition-all flex items-center justify-center"
+                  aria-label="Sheun Hub LinkedIn profile"
+                >
+                  <LinkedInIcon className="w-4 h-4" />
+                </a>
+                <a
+                  href="https://www.upwork.com/freelancers/~017eb19011cd354946"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="p-2.5 bg-white/10 hover:bg-[#7C3AED] rounded-full text-[#4ADE80] hover:text-white transition-all flex items-center justify-center"
+                  aria-label="Sheun Hub Upwork profile"
+                >
+                  <UpworkIcon className="w-4 h-4" />
+                </a>
+                <a
+                  href="mailto:sheunhost@gmail.com"
+                  className="p-2.5 bg-white/10 hover:bg-[#7C3AED] rounded-full text-[#FCA5A5] hover:text-white transition-all flex items-center justify-center"
+                  aria-label="Email Sheun Hub"
+                >
+                  <GmailIcon className="w-4 h-4" />
+                </a>
+                <span className="text-xs text-[#F9FAFB]/75 font-medium pl-1 hidden lg:inline">
+                  Drag or use arrow keys to explore the 3D storefront ring
+                </span>
+              </div>
             </div>
           </div>
 
-          {/* Right Hero Visual Card - Clearly Labeled as Illustrative Demo */}
-          <div className="lg:col-span-5 relative flex items-center justify-center">
-            <div className="relative w-full max-w-md aspect-[4/5] rounded-3xl bg-[#16161E] border border-white/15 shadow-2xl overflow-hidden group">
+          <div className="lg:hidden mt-10 max-w-[620px] pointer-events-auto">
+            <div className="aspect-[4/3] w-full rounded-2xl overflow-hidden border border-[#243845] bg-[#14232E] shadow-2xl">
               <img
-                src="/hero-mockup.webp"
-                srcSet="/hero-mockup-mobile.webp 380w, /hero-mockup.webp 448w"
-                sizes="(max-width: 768px) 380px, 448px"
-                alt="Illustrative Shopify storefront analytics interface preview used for demonstration"
-                width="448"
-                height="560"
-                fetchPriority="high"
+                src="/portfolio/lumiere-card.webp"
+                alt="Lumiere Skin Shopify store project built by Sheun Hub"
+                width={800}
+                height={600}
                 loading="eager"
                 decoding="async"
-                className="w-full h-full object-cover opacity-55 transition-transform duration-700 group-hover:scale-105"
+                className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#101015] via-[#101015]/80 to-[#101015]/45 pointer-events-none" />
-
-              <div className="absolute top-4 right-4 z-20 flex items-center justify-end">
-                <span className="inline-flex items-center px-2.5 py-1 rounded-full bg-[#7C3AED]/85 text-[10px] font-bold uppercase tracking-wider text-white">
-                  Shopify OS 2.0
-                </span>
-              </div>
-
-              <div className="absolute bottom-6 left-6 right-6 space-y-4 z-20 pointer-events-auto">
-                <div>
-                  <span className="text-[11px] font-bold uppercase tracking-widest text-[#FB923C]">
-                    Storefront &amp; Technical Studio
-                  </span>
-                  <h2 className="text-[#F9FAFB] font-bold text-2xl sm:text-3xl tracking-tight leading-tight mt-1">
-                    Engineered for Clear <br />Shopify Growth.
-                  </h2>
-                  <p className="text-[#F9FAFB]/80 text-xs sm:text-sm font-serif italic mt-1.5">
-                    Sample dashboard visual shown for layout demonstration. Real project scopes live in our portfolio.
-                  </p>
-                </div>
-
-                <div className="flex items-center justify-between pt-3 border-t border-white/15">
-                  <div className="flex gap-2.5">
-                    <a
-                      href="https://www.linkedin.com/in/sheun-hub-26b876321"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-2.5 bg-white/10 hover:bg-[#7C3AED] rounded-full text-[#7DD3FC] hover:text-white transition-all flex items-center justify-center"
-                      aria-label="Sheun Hub LinkedIn profile"
-                    >
-                      <LinkedInIcon className="w-4 h-4" />
-                    </a>
-                    <a
-                      href="https://www.upwork.com/freelancers/~017eb19011cd354946"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="p-2.5 bg-white/10 hover:bg-[#7C3AED] rounded-full text-[#4ADE80] hover:text-white transition-all flex items-center justify-center"
-                      aria-label="Sheun Hub Upwork profile"
-                    >
-                      <UpworkIcon className="w-4 h-4" />
-                    </a>
-                    <a
-                      href="mailto:sheunhost@gmail.com"
-                      className="p-2.5 bg-white/10 hover:bg-[#7C3AED] rounded-full text-[#FCA5A5] hover:text-white transition-all flex items-center justify-center"
-                      aria-label="Email Sheun Hub"
-                    >
-                      <GmailIcon className="w-4 h-4" />
-                    </a>
-                  </div>
-                  <Link
-                    to="/portfolio"
-                    className="text-xs font-semibold text-[#F9FAFB] bg-[#7C3AED] hover:bg-[#6D28D9] px-3.5 py-2 rounded-lg transition-colors"
-                  >
-                    View Our Portfolio
-                  </Link>
-                </div>
-              </div>
             </div>
           </div>
         </div>
       </section>
+
+      {/* Credentials Marquee Under Hero */}
+      <div className="bg-[#F5F5F7] dark:bg-[#16161E] border-b border-slate-200 dark:border-white/10">
+        <Marquee
+          items={[
+            "Shopify Partner",
+            "Online Store 2.0",
+            "Custom Liquid",
+            "Shopify Plus",
+            "Checkout Extensibility",
+            "301 redirect mapping",
+            "Core Web Vitals",
+            "Structured data"
+          ]}
+        />
+      </div>
 
       {/* 2. Trust Indicators & Relevant Credentials */}
       <section
@@ -497,75 +589,87 @@ export default function Home() {
                 icon: RefreshCw,
                 iconClass: "bg-[#F97316]/12 dark:bg-[#F97316]/25 text-[#C2410C] dark:text-[#FB923C]"
               }
-            ].map((badge) => (
-              <div
-                key={badge.label}
-                className="flex items-center gap-4 p-5 rounded-2xl bg-white dark:bg-[#101015] border border-slate-200/90 dark:border-white/10 shadow-sm transition-all"
-              >
-                <div className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${badge.iconClass}`}>
-                  <badge.icon size={22} />
-                </div>
-                <div>
-                  <div className="font-bold text-[#101015] dark:text-[#F9FAFB] text-sm leading-tight font-sans">
-                    {badge.label}
+            ].map((badge, idx) => (
+              <Reveal key={badge.label} delay={idx * 0.08}>
+                <div className="flex items-center gap-4 p-5 rounded-2xl bg-white dark:bg-[#101015] border border-slate-200/90 dark:border-white/10 shadow-sm transition-all h-full">
+                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 ${badge.iconClass}`}>
+                    <badge.icon size={22} />
                   </div>
-                  <p className="text-xs text-[#52525B] dark:text-[#F9FAFB]/75 font-medium mt-0.5">{badge.sub}</p>
+                  <div>
+                    <div className="font-bold text-[#101015] dark:text-[#F9FAFB] text-sm leading-tight font-sans">
+                      {badge.label}
+                    </div>
+                    <p className="text-xs text-[#52525B] dark:text-[#F9FAFB]/75 font-medium mt-0.5">{badge.sub}</p>
+                  </div>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      {/* 3. Technical Capabilities & Shopify Performance (Consolidated 3D Engine) */}
-      <IntersectionWrapper fallback={<div className="h-64 bg-[#101015]" />}>
-        <Shopify3DEngine />
-      </IntersectionWrapper>
+      {/* 3. Technical Capabilities & Shopify Architecture Stack */}
+      <section className="py-24 bg-[#101015] text-[#F9FAFB] border-b border-white/10 relative overflow-hidden">
+        <div className="container mx-auto px-6 max-w-7xl space-y-12">
+          <Reveal className="max-w-3xl space-y-4">
+            <p className="text-[#FB923C] text-xs font-bold uppercase tracking-[0.25em]">
+              Engineering Standards
+            </p>
+            <h2 className="section-h2 font-bold text-[#F9FAFB] tracking-tight">
+              Built Around Three Technical Pillars.
+            </h2>
+            <p className="text-[#F9FAFB]/80 text-base sm:text-lg leading-relaxed">
+              Instead of shortcuts or unverified claims, Sheun Hub focuses on disciplined data mapping, clean Liquid development, and storefront technical health.
+            </p>
+          </Reveal>
+
+          <Reveal delay={0.08}>
+            <ArchStack pillars={homeArchPillars} darkSurface />
+          </Reveal>
+        </div>
+      </section>
 
       {/* 4. Why Choose Sheun Hub? */}
-      <ScrollReveal>
-        <section className="py-24 md:py-28 bg-white dark:bg-[#101015] border-b border-slate-200 dark:border-white/10">
-          <div className="container mx-auto px-6 max-w-7xl">
-            <div className="max-w-3xl mb-14 space-y-4">
-              <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#6D28D9] dark:text-[#C4B5FD]">
-                Partner Philosophy
-              </p>
-              <h2 className="section-h2 font-bold text-[#101015] dark:text-[#F9FAFB] tracking-tight">
-                Why Choose Sheun Hub?
-              </h2>
-              <p className="text-[#52525B] dark:text-[#F9FAFB]/80 text-base sm:text-lg leading-relaxed">
-                Every storefront build, migration, and technical fix is handled directly with clear engineering standards focused on long-term maintainability and search visibility.
-              </p>
-            </div>
+      <section className="py-24 md:py-28 bg-white dark:bg-[#101015] border-b border-slate-200 dark:border-white/10">
+        <div className="container mx-auto px-6 max-w-7xl">
+          <Reveal className="max-w-3xl mb-14 space-y-4">
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#6D28D9] dark:text-[#C4B5FD]">
+              Partner Philosophy
+            </p>
+            <h2 className="section-h2 font-bold text-[#101015] dark:text-[#F9FAFB] tracking-tight">
+              Why Choose Sheun Hub?
+            </h2>
+            <p className="text-[#52525B] dark:text-[#F9FAFB]/80 text-base sm:text-lg leading-relaxed">
+              Every storefront build, migration, and technical fix is handled directly with clear engineering standards focused on long-term maintainability and search visibility.
+            </p>
+          </Reveal>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
-              {[
-                {
-                  number: "01",
-                  title: "Shopify-Focused Technical Implementation",
-                  desc: "Purpose-built Online Store 2.0 themes, custom Liquid sections, Metaobjects, and third-party app integrations engineered directly by a dedicated Shopify developer.",
-                  accent: "text-[#6D28D9] dark:text-[#C4B5FD]",
-                  badgeBg: "bg-[#7C3AED]/10 dark:bg-[#7C3AED]/20 border-[#7C3AED]/25"
-                },
-                {
-                  number: "02",
-                  title: "SEO-Conscious Development and Migration",
-                  desc: "Clean semantic HTML, structured JSON-LD schema, lightweight script loading, and mapped 301 redirects are built into every launch and migration from day one.",
-                  accent: "text-[#BE185D] dark:text-[#F472B6]",
-                  badgeBg: "bg-[#EC4899]/10 dark:bg-[#EC4899]/20 border-[#EC4899]/25"
-                },
-                {
-                  number: "03",
-                  title: "Solutions Tailored to Each Store's Requirements",
-                  desc: "Instead of forcing generic templates or unnecessary apps, technical architecture is scoped around your catalog complexity, buyer workflow, and business objectives.",
-                  accent: "text-[#C2410C] dark:text-[#FB923C]",
-                  badgeBg: "bg-[#F97316]/10 dark:bg-[#F97316]/20 border-[#F97316]/25"
-                }
-              ].map((pillar) => (
-                <div
-                  key={pillar.number}
-                  className="p-8 rounded-3xl bg-[#F5F5F7] dark:bg-[#16161E] border border-slate-200 dark:border-white/10 flex flex-col justify-between space-y-6 hover:border-[#7C3AED]/50 transition-colors"
-                >
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+            {[
+              {
+                number: "01",
+                title: "Shopify-Focused Technical Implementation",
+                desc: "Purpose-built Online Store 2.0 themes, custom Liquid sections, Metaobjects, and third-party app integrations engineered directly by a dedicated Shopify developer.",
+                accent: "text-[#6D28D9] dark:text-[#C4B5FD]",
+                badgeBg: "bg-[#7C3AED]/10 dark:bg-[#7C3AED]/20 border-[#7C3AED]/25"
+              },
+              {
+                number: "02",
+                title: "SEO-Conscious Development and Migration",
+                desc: "Clean semantic HTML, structured JSON-LD schema, lightweight script loading, and mapped 301 redirects are built into every launch and migration from day one.",
+                accent: "text-[#BE185D] dark:text-[#F472B6]",
+                badgeBg: "bg-[#EC4899]/10 dark:bg-[#EC4899]/20 border-[#EC4899]/25"
+              },
+              {
+                number: "03",
+                title: "Solutions Tailored to Each Store's Requirements",
+                desc: "Instead of forcing generic templates or unnecessary apps, technical architecture is scoped around your catalog complexity, buyer workflow, and business objectives.",
+                accent: "text-[#C2410C] dark:text-[#FB923C]",
+                badgeBg: "bg-[#F97316]/10 dark:bg-[#F97316]/20 border-[#F97316]/25"
+              }
+            ].map((pillar, idx) => (
+              <Reveal key={pillar.number} delay={idx * 0.08}>
+                <div className="p-8 rounded-3xl bg-[#F5F5F7] dark:bg-[#16161E] border border-slate-200 dark:border-white/10 flex flex-col justify-between space-y-6 hover:border-[#7C3AED]/50 transition-colors h-full">
                   <div className="space-y-4">
                     <span className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-bold font-mono border ${pillar.badgeBg} ${pillar.accent}`}>
                       {pillar.number}
@@ -578,36 +682,35 @@ export default function Home() {
                     </p>
                   </div>
                 </div>
-              ))}
-            </div>
+              </Reveal>
+            ))}
           </div>
-        </section>
-      </ScrollReveal>
+        </div>
+      </section>
 
       {/* 5. Shopify Services & Five Service Categories */}
-      <ScrollReveal>
-        <section className="py-24 md:py-28 bg-[#101015] text-[#F9FAFB] relative" id="services">
-          <div className="container mx-auto px-6 max-w-7xl space-y-14">
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
-              <div className="space-y-4 max-w-2xl">
-                <p className="text-[#FB923C] text-xs font-bold uppercase tracking-[0.25em]">Shopify Solutions</p>
-                <h2 className="section-h2 font-bold text-[#F9FAFB] tracking-tight">
-                  Development, Migration &amp;{" "}
-                  <span className="italic font-serif font-light text-[#C4B5FD]">Store Solutions.</span>
-                </h2>
-                <p className="text-[#F9FAFB]/80 text-base sm:text-lg leading-relaxed">
-                  Five focused service categories spanning custom development, platform migrations, technical maintenance, SEO and conversion optimization, and retention marketing.
-                </p>
-              </div>
-
-              {/* Conversion Point 2: Services Section CTA */}
-              <Link
-                to="/services"
-                className="inline-flex items-center gap-3 px-7 py-4 rounded-full bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-bold text-sm sm:text-base transition-all shadow-lg shadow-[#7C3AED]/25 shrink-0"
-              >
-                Explore Our Services <ArrowRight size={18} />
-              </Link>
+      <section className="py-24 md:py-28 bg-[#101015] text-[#F9FAFB] relative" id="services">
+        <div className="container mx-auto px-6 max-w-7xl space-y-14">
+          <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-8">
+            <div className="space-y-4 max-w-2xl">
+              <p className="text-[#FB923C] text-xs font-bold uppercase tracking-[0.25em]">Shopify Solutions</p>
+              <h2 className="section-h2 font-bold text-[#F9FAFB] tracking-tight">
+                Development, Migration &amp;{" "}
+                <span className="italic font-serif font-light text-[#C4B5FD]">Store Solutions.</span>
+              </h2>
+              <p className="text-[#F9FAFB]/80 text-base sm:text-lg leading-relaxed">
+                Five focused service categories spanning custom development, platform migrations, technical maintenance, SEO and conversion optimization, and retention marketing.
+              </p>
             </div>
+
+            {/* Conversion Point 2: Services Section CTA */}
+            <Link
+              to="/services"
+              className="btn-shine inline-flex items-center gap-3 px-7 py-4 rounded-full bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-bold text-sm sm:text-base transition-all shadow-lg shadow-[#7C3AED]/25 shrink-0"
+            >
+              Explore Our Services <ArrowRight size={18} />
+            </Link>
+          </Reveal>
 
             {/* Category 1: Shopify Migration Featured Card */}
             <div className="p-8 md:p-11 rounded-3xl bg-[#16161E] border border-white/15 relative overflow-hidden">
@@ -626,7 +729,7 @@ export default function Home() {
                   <div className="flex flex-wrap gap-3 pt-2">
                     <Link
                       to="/shopify-migration"
-                      className="bg-[#F97316] hover:bg-[#EA580C] text-[#101015] px-6 py-3.5 rounded-full font-bold text-sm inline-flex items-center gap-2 transition-colors shadow-md"
+                      className="btn-shine bg-[#F97316] hover:bg-[#EA580C] text-[#101015] px-6 py-3.5 rounded-full font-bold text-sm inline-flex items-center gap-2 transition-colors shadow-md"
                     >
                       Explore Migration Hub <ArrowRight size={16} />
                     </Link>
@@ -706,49 +809,47 @@ export default function Home() {
                     { label: "Creator Systems", to: "/services/influencer-affiliate" }
                   ]
                 }
-              ].map((cat) => (
-                <div
-                  key={cat.data.id}
-                  className="p-7 rounded-3xl bg-[#16161E] border border-white/15 flex flex-col justify-between space-y-6 hover:border-[#7C3AED]/60 transition-all shadow-lg"
-                >
-                  <div className="space-y-4">
-                    <div
-                      className="w-12 h-12 rounded-2xl flex items-center justify-center"
-                      style={{ backgroundColor: cat.badgeBg, color: cat.accent }}
+              ].map((cat, idx) => (
+                <Reveal key={cat.data.id} delay={idx * 0.08}>
+                  <div className="p-7 rounded-3xl bg-[#16161E] border border-white/15 flex flex-col justify-between space-y-6 hover:border-[#7C3AED]/60 transition-all shadow-lg h-full">
+                    <div className="space-y-4">
+                      <div
+                        className="w-12 h-12 rounded-2xl flex items-center justify-center"
+                        style={{ backgroundColor: cat.badgeBg, color: cat.accent }}
+                      >
+                        <cat.icon size={23} />
+                      </div>
+                      <h3 className="text-xl font-bold text-[#F9FAFB] tracking-tight">{cat.data.name}</h3>
+                      <p className="text-sm text-[#F9FAFB]/80 leading-relaxed">{cat.data.subtitle}</p>
+                      <div className="flex flex-wrap gap-2 pt-1">
+                        {cat.links.map((l) => (
+                          <Link
+                            key={l.to}
+                            to={l.to}
+                            className="text-xs font-semibold px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-[#F9FAFB] hover:bg-[#7C3AED] hover:border-[#7C3AED] transition-colors"
+                          >
+                            {l.label}
+                          </Link>
+                        ))}
+                      </div>
+                    </div>
+                    <Link
+                      to={cat.data.path}
+                      className="inline-flex items-center gap-2 text-sm font-bold text-[#C4B5FD] hover:text-white transition-colors pt-3 border-t border-white/10"
                     >
-                      <cat.icon size={23} />
-                    </div>
-                    <h3 className="text-xl font-bold text-[#F9FAFB] tracking-tight">{cat.data.name}</h3>
-                    <p className="text-sm text-[#F9FAFB]/80 leading-relaxed">{cat.data.subtitle}</p>
-                    <div className="flex flex-wrap gap-2 pt-1">
-                      {cat.links.map((l) => (
-                        <Link
-                          key={l.to}
-                          to={l.to}
-                          className="text-xs font-semibold px-3 py-1.5 rounded-full bg-white/10 border border-white/15 text-[#F9FAFB] hover:bg-[#7C3AED] hover:border-[#7C3AED] transition-colors"
-                        >
-                          {l.label}
-                        </Link>
-                      ))}
-                    </div>
+                      Category Overview <ArrowRight size={15} />
+                    </Link>
                   </div>
-                  <Link
-                    to={cat.data.path}
-                    className="inline-flex items-center gap-2 text-sm font-bold text-[#C4B5FD] hover:text-white transition-colors pt-3 border-t border-white/10"
-                  >
-                    Category Overview <ArrowRight size={15} />
-                  </Link>
-                </div>
+                </Reveal>
               ))}
             </div>
           </div>
         </section>
-      </ScrollReveal>
 
       {/* 6. Compact Selected Work Section */}
-      <ScrollReveal>
-        <section className="py-16 md:py-20 bg-[#F5F5F7] dark:bg-[#16161E] border-b border-slate-200 dark:border-white/10">
-          <div className="container mx-auto px-6 max-w-6xl">
+      <section className="py-16 md:py-20 bg-[#F5F5F7] dark:bg-[#16161E] border-b border-slate-200 dark:border-white/10">
+        <div className="container mx-auto px-6 max-w-6xl">
+          <Reveal>
             <div className="bg-white dark:bg-[#101015] rounded-3xl border border-slate-200 dark:border-white/10 p-8 md:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8 shadow-sm">
               <div className="space-y-3 max-w-2xl">
                 <p className="text-[#6D28D9] dark:text-[#C4B5FD] text-xs font-bold uppercase tracking-[0.25em]">
@@ -763,59 +864,56 @@ export default function Home() {
               </div>
               <Link
                 to="/portfolio"
-                className="shrink-0 inline-flex items-center gap-3 bg-[#7C3AED] hover:bg-[#6D28D9] text-white px-7 py-4 rounded-full font-bold text-sm shadow-md transition-colors"
+                className="btn-shine shrink-0 inline-flex items-center gap-3 bg-[#7C3AED] hover:bg-[#6D28D9] text-white px-7 py-4 rounded-full font-bold text-sm shadow-md transition-colors"
               >
                 View Our Portfolio <ArrowRight size={16} />
               </Link>
             </div>
-          </div>
-        </section>
-      </ScrollReveal>
+          </Reveal>
+        </div>
+      </section>
 
       {/* 7. Three-Step Working Process */}
-      <ScrollReveal>
-        <section className="py-24 bg-white dark:bg-[#101015] border-b border-slate-200 dark:border-white/10">
-          <div className="container mx-auto px-6 max-w-7xl">
-            <div className="max-w-3xl mb-14 space-y-3">
-              <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#BE185D] dark:text-[#F472B6]">
-                Workflow
-              </p>
-              <h2 className="section-h2 font-bold text-[#101015] dark:text-[#F9FAFB] tracking-tight">
-                How Every Project Moves to Launch
-              </h2>
-              <p className="text-[#52525B] dark:text-[#F9FAFB]/80 text-base sm:text-lg leading-relaxed">
-                A structured three-step approach keeps technical changes predictable, testable, and aligned with your store goals.
-              </p>
-            </div>
+      <section className="py-24 bg-white dark:bg-[#101015] border-b border-slate-200 dark:border-white/10">
+        <div className="container mx-auto px-6 max-w-7xl">
+          <Reveal className="max-w-3xl mb-14 space-y-3">
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#BE185D] dark:text-[#F472B6]">
+              Workflow
+            </p>
+            <h2 className="section-h2 font-bold text-[#101015] dark:text-[#F9FAFB] tracking-tight">
+              How Every Project Moves to Launch
+            </h2>
+            <p className="text-[#52525B] dark:text-[#F9FAFB]/80 text-base sm:text-lg leading-relaxed">
+              A structured three-step approach keeps technical changes predictable, testable, and aligned with your store goals.
+            </p>
+          </Reveal>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
-              {[
-                {
-                  step: "Step 1",
-                  title: "Discovery",
-                  desc: "We review your business model, existing store setup, catalog data, and technical or migration requirements to define a clear scope and timeline.",
-                  icon: Compass,
-                  iconStyle: "bg-[#7C3AED]/12 dark:bg-[#7C3AED]/25 text-[#6D28D9] dark:text-[#C4B5FD]"
-                },
-                {
-                  step: "Step 2",
-                  title: "Implementation",
-                  desc: "Agreed theme development, custom Liquid work, catalog migration, SEO cleanup, or speed optimization is built in a staging environment without disrupting live orders.",
-                  icon: Settings,
-                  iconStyle: "bg-[#EC4899]/12 dark:bg-[#EC4899]/25 text-[#BE185D] dark:text-[#F472B6]"
-                },
-                {
-                  step: "Step 3",
-                  title: "Testing and Launch",
-                  desc: "Every layout, mobile flow, form, 301 redirect, and checkout path is verified before go-live, followed by coordinated launch checks and handoff support.",
-                  icon: Rocket,
-                  iconStyle: "bg-[#F97316]/12 dark:bg-[#F97316]/25 text-[#C2410C] dark:text-[#FB923C]"
-                }
-              ].map((item) => (
-                <div
-                  key={item.step}
-                  className="p-8 rounded-3xl bg-[#F5F5F7] dark:bg-[#16161E] border border-slate-200 dark:border-white/10 space-y-5"
-                >
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+            {[
+              {
+                step: "Step 1",
+                title: "Discovery",
+                desc: "We review your business model, existing store setup, catalog data, and technical or migration requirements to define a clear scope and timeline.",
+                icon: Compass,
+                iconStyle: "bg-[#7C3AED]/12 dark:bg-[#7C3AED]/25 text-[#6D28D9] dark:text-[#C4B5FD]"
+              },
+              {
+                step: "Step 2",
+                title: "Implementation",
+                desc: "Agreed theme development, custom Liquid work, catalog migration, SEO cleanup, or speed optimization is built in a staging environment without disrupting live orders.",
+                icon: Settings,
+                iconStyle: "bg-[#EC4899]/12 dark:bg-[#EC4899]/25 text-[#BE185D] dark:text-[#F472B6]"
+              },
+              {
+                step: "Step 3",
+                title: "Testing and Launch",
+                desc: "Every layout, mobile flow, form, 301 redirect, and checkout path is verified before go-live, followed by coordinated launch checks and handoff support.",
+                icon: Rocket,
+                iconStyle: "bg-[#F97316]/12 dark:bg-[#F97316]/25 text-[#C2410C] dark:text-[#FB923C]"
+              }
+            ].map((item, idx) => (
+              <Reveal key={item.step} delay={idx * 0.08}>
+                <div className="p-8 rounded-3xl bg-[#F5F5F7] dark:bg-[#16161E] border border-slate-200 dark:border-white/10 space-y-5 h-full">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold uppercase tracking-widest text-[#6D28D9] dark:text-[#C4B5FD] font-mono">
                       {item.step}
@@ -831,41 +929,38 @@ export default function Home() {
                     {item.desc}
                   </p>
                 </div>
-              ))}
-            </div>
+              </Reveal>
+            ))}
           </div>
-        </section>
-      </ScrollReveal>
+        </div>
+      </section>
 
       {/* 8. Client Testimonials & Verified Profiles */}
-      <ScrollReveal>
-        <section className="py-22 bg-[#F5F5F7] dark:bg-[#16161E] border-b border-slate-200 dark:border-white/10" id="testimonials">
-          <div className="container mx-auto px-6 max-w-7xl space-y-12">
-            <div className="max-w-3xl space-y-3">
-              <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-[#6D28D9] dark:text-[#C4B5FD]">
-                <Award size={15} />
-                Client Testimonials
-              </div>
-              <h2 className="section-h2 font-bold text-[#101015] dark:text-[#F9FAFB] tracking-tight">
-                Trusted by Growing E-Commerce Brands
-              </h2>
-              <p className="text-[#52525B] dark:text-[#F9FAFB]/80 text-base sm:text-lg leading-relaxed">
-                Read what merchants say about working with Sheun Hub, or inspect our verified Upwork contract history and LinkedIn profile directly.
-              </p>
+      <section className="py-22 bg-[#F5F5F7] dark:bg-[#16161E] border-b border-slate-200 dark:border-white/10" id="testimonials">
+        <div className="container mx-auto px-6 max-w-7xl space-y-12">
+          <Reveal className="max-w-3xl space-y-3">
+            <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em] text-[#6D28D9] dark:text-[#C4B5FD]">
+              <Award size={15} />
+              Client Testimonials
             </div>
+            <h2 className="section-h2 font-bold text-[#101015] dark:text-[#F9FAFB] tracking-tight">
+              Trusted by Growing E-Commerce Brands
+            </h2>
+            <p className="text-[#52525B] dark:text-[#F9FAFB]/80 text-base sm:text-lg leading-relaxed">
+              Read what merchants say about working with Sheun Hub, or inspect our verified Upwork contract history and LinkedIn profile directly.
+            </p>
+          </Reveal>
 
-            {/* Restored Client Testimonials Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {clientTestimonials.map((item) => (
-                <article
-                  key={item.name}
-                  className="p-7 sm:p-8 rounded-3xl bg-white dark:bg-[#101015] border border-slate-200 dark:border-white/10 shadow-sm flex flex-col justify-between space-y-6"
-                >
+          {/* Restored Client Testimonials Grid */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {clientTestimonials.map((item, idx) => (
+              <Reveal key={item.name} delay={idx * 0.08}>
+                <article className="p-7 sm:p-8 rounded-3xl bg-white dark:bg-[#101015] border border-slate-200 dark:border-white/10 shadow-sm flex flex-col justify-between space-y-6 h-full">
                   <div className="space-y-4">
                     <div className="flex items-center justify-between gap-4">
                       <div className="flex items-center gap-1 text-[#F97316]" aria-label={`${item.rating} out of 5 stars`}>
-                        {Array.from({ length: item.rating }).map((_, idx) => (
-                          <Star key={idx} size={16} fill="currentColor" />
+                        {Array.from({ length: item.rating }).map((_, idxStar) => (
+                          <Star key={idxStar} size={16} fill="currentColor" />
                         ))}
                       </div>
                       <div className="w-10 h-10 rounded-xl bg-[#7C3AED]/10 dark:bg-[#7C3AED]/20 text-[#6D28D9] dark:text-[#C4B5FD] flex items-center justify-center shrink-0">
@@ -885,104 +980,101 @@ export default function Home() {
                     </p>
                   </div>
                 </article>
-              ))}
-            </div>
-
-            {/* Verified External Profile Links */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
-              <a
-                href="https://www.upwork.com/freelancers/~017eb19011cd354946"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-6 rounded-2xl bg-white dark:bg-[#101015] border border-slate-200 dark:border-white/10 hover:border-[#7C3AED] transition-all flex items-center justify-between gap-4 group"
-              >
-                <div className="flex items-center gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-emerald-500/12 flex items-center justify-center text-emerald-700 dark:text-emerald-400 shrink-0">
-                    <UpworkIcon className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-base font-bold text-[#101015] dark:text-[#F9FAFB] group-hover:text-[#6D28D9] dark:group-hover:text-[#C4B5FD] transition-colors">
-                      Upwork Client Feedback
-                    </h3>
-                    <p className="text-sm text-[#52525B] dark:text-[#F9FAFB]/75">
-                      Public marketplace reviews
-                    </p>
-                  </div>
-                </div>
-                <ExternalLink size={16} className="text-[#6D28D9] dark:text-[#C4B5FD] shrink-0" />
-              </a>
-
-              <a
-                href="https://www.linkedin.com/in/sheun-hub-26b876321"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-6 rounded-2xl bg-white dark:bg-[#101015] border border-slate-200 dark:border-white/10 hover:border-[#7C3AED] transition-all flex items-center justify-between gap-4 group"
-              >
-                <div className="flex items-center gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-sky-500/12 flex items-center justify-center text-sky-700 dark:text-sky-400 shrink-0">
-                    <LinkedInIcon className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <h3 className="text-base font-bold text-[#101015] dark:text-[#F9FAFB] group-hover:text-[#6D28D9] dark:group-hover:text-[#C4B5FD] transition-colors">
-                      LinkedIn Profile
-                    </h3>
-                    <p className="text-sm text-[#52525B] dark:text-[#F9FAFB]/75">
-                      Professional credentials
-                    </p>
-                  </div>
-                </div>
-                <ExternalLink size={16} className="text-[#6D28D9] dark:text-[#C4B5FD] shrink-0" />
-              </a>
-
-              <Link
-                to="/portfolio"
-                className="p-6 rounded-2xl bg-white dark:bg-[#101015] border border-slate-200 dark:border-white/10 hover:border-[#7C3AED] transition-all flex items-center justify-between gap-4 group"
-              >
-                <div className="flex items-center gap-4">
-                  <div className="w-11 h-11 rounded-xl bg-[#7C3AED]/12 dark:bg-[#7C3AED]/25 flex items-center justify-center text-[#6D28D9] dark:text-[#C4B5FD] shrink-0">
-                    <Layout size={20} />
-                  </div>
-                  <div>
-                    <h3 className="text-base font-bold text-[#101015] dark:text-[#F9FAFB] group-hover:text-[#6D28D9] dark:group-hover:text-[#C4B5FD] transition-colors">
-                      Selected Store Builds
-                    </h3>
-                    <p className="text-sm text-[#52525B] dark:text-[#F9FAFB]/75">
-                      Explore case studies
-                    </p>
-                  </div>
-                </div>
-                <ArrowRight size={16} className="text-[#6D28D9] dark:text-[#C4B5FD] shrink-0" />
-              </Link>
-            </div>
+              </Reveal>
+            ))}
           </div>
-        </section>
-      </ScrollReveal>
+
+          {/* Verified External Profile Links */}
+          <Reveal className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+            <a
+              href="https://www.upwork.com/freelancers/~017eb19011cd354946"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-6 rounded-2xl bg-white dark:bg-[#101015] border border-slate-200 dark:border-white/10 hover:border-[#7C3AED] transition-all flex items-center justify-between gap-4 group"
+            >
+              <div className="flex items-center gap-4">
+                <div className="w-11 h-11 rounded-xl bg-emerald-500/12 flex items-center justify-center text-emerald-700 dark:text-emerald-400 shrink-0">
+                  <UpworkIcon className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-base font-bold text-[#101015] dark:text-[#F9FAFB] group-hover:text-[#6D28D9] dark:group-hover:text-[#C4B5FD] transition-colors">
+                    Upwork Client Feedback
+                  </h3>
+                  <p className="text-sm text-[#52525B] dark:text-[#F9FAFB]/75">
+                    Public marketplace reviews
+                  </p>
+                </div>
+              </div>
+              <ExternalLink size={16} className="text-[#6D28D9] dark:text-[#C4B5FD] shrink-0" />
+            </a>
+
+            <a
+              href="https://www.linkedin.com/in/sheun-hub-26b876321"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="p-6 rounded-2xl bg-white dark:bg-[#101015] border border-slate-200 dark:border-white/10 hover:border-[#7C3AED] transition-all flex items-center justify-between gap-4 group"
+            >
+              <div className="flex items-center gap-4">
+                <div className="w-11 h-11 rounded-xl bg-sky-500/12 flex items-center justify-center text-sky-700 dark:text-sky-400 shrink-0">
+                  <LinkedInIcon className="w-5 h-5" />
+                </div>
+                <div>
+                  <h3 className="text-base font-bold text-[#101015] dark:text-[#F9FAFB] group-hover:text-[#6D28D9] dark:group-hover:text-[#C4B5FD] transition-colors">
+                    LinkedIn Profile
+                  </h3>
+                  <p className="text-sm text-[#52525B] dark:text-[#F9FAFB]/75">
+                    Professional credentials
+                  </p>
+                </div>
+              </div>
+              <ExternalLink size={16} className="text-[#6D28D9] dark:text-[#C4B5FD] shrink-0" />
+            </a>
+
+            <Link
+              to="/portfolio"
+              className="p-6 rounded-2xl bg-white dark:bg-[#101015] border border-slate-200 dark:border-white/10 hover:border-[#7C3AED] transition-all flex items-center justify-between gap-4 group"
+            >
+              <div className="flex items-center gap-4">
+                <div className="w-11 h-11 rounded-xl bg-[#7C3AED]/12 dark:bg-[#7C3AED]/25 flex items-center justify-center text-[#6D28D9] dark:text-[#C4B5FD] shrink-0">
+                  <Layout size={20} />
+                </div>
+                <div>
+                  <h3 className="text-base font-bold text-[#101015] dark:text-[#F9FAFB] group-hover:text-[#6D28D9] dark:group-hover:text-[#C4B5FD] transition-colors">
+                    Selected Store Builds
+                  </h3>
+                  <p className="text-sm text-[#52525B] dark:text-[#F9FAFB]/75">
+                    Explore case studies
+                  </p>
+                </div>
+              </div>
+              <ArrowRight size={16} className="text-[#6D28D9] dark:text-[#C4B5FD] shrink-0" />
+            </Link>
+          </Reveal>
+        </div>
+      </section>
 
       {/* 9. Compact FAQ Section Before Final Enquiry */}
-      <ScrollReveal>
-        <section className="py-24 bg-white dark:bg-[#101015] border-b border-slate-200 dark:border-white/10" id="faq">
-          <div className="container mx-auto px-6 max-w-4xl">
-            <div className="text-center mb-12 space-y-3">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F5F5F7] dark:bg-white/10 border border-slate-200 dark:border-white/15 text-xs font-bold uppercase tracking-wider text-[#6D28D9] dark:text-[#C4B5FD]">
-                <HelpCircle size={14} />
-                Frequently Asked Questions
-              </div>
-              <h2 className="section-h2 font-bold text-[#101015] dark:text-[#F9FAFB] tracking-tight">
-                Common Questions About Working Together
-              </h2>
-              <p className="text-[#52525B] dark:text-[#F9FAFB]/80 text-base max-w-2xl mx-auto">
-                Clear answers covering Shopify migrations, SEO preservation, project timelines, custom development, and support.
-              </p>
+      <section className="py-24 bg-white dark:bg-[#101015] border-b border-slate-200 dark:border-white/10" id="faq">
+        <div className="container mx-auto px-6 max-w-4xl">
+          <Reveal className="text-center mb-12 space-y-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F5F5F7] dark:bg-white/10 border border-slate-200 dark:border-white/15 text-xs font-bold uppercase tracking-wider text-[#6D28D9] dark:text-[#C4B5FD]">
+              <HelpCircle size={14} />
+              Frequently Asked Questions
             </div>
+            <h2 className="section-h2 font-bold text-[#101015] dark:text-[#F9FAFB] tracking-tight">
+              Common Questions About Working Together
+            </h2>
+            <p className="text-[#52525B] dark:text-[#F9FAFB]/80 text-base max-w-2xl mx-auto">
+              Clear answers covering Shopify migrations, SEO preservation, project timelines, custom development, and support.
+            </p>
+          </Reveal>
 
-            <div className="space-y-3">
-              {homepageFaqs.map((faq, idx) => {
-                const isOpen = openFaqIndex === idx;
-                return (
-                  <div
-                    key={faq.question}
-                    className="rounded-2xl bg-[#F5F5F7] dark:bg-[#16161E] border border-slate-200 dark:border-white/10 overflow-hidden"
-                  >
+          <div className="space-y-3">
+            {homepageFaqs.map((faq, idx) => {
+              const isOpen = openFaqIndex === idx;
+              return (
+                <Reveal key={faq.question} delay={idx * 0.08}>
+                  <div className="rounded-2xl bg-[#F5F5F7] dark:bg-[#16161E] border border-slate-200 dark:border-white/10 overflow-hidden">
                     <button
                       type="button"
                       onClick={() => setOpenFaqIndex(isOpen ? null : idx)}
@@ -1005,15 +1097,15 @@ export default function Home() {
                       </div>
                     )}
                   </div>
-                );
-              })}
-            </div>
+                </Reveal>
+              );
+            })}
           </div>
-        </section>
-      </ScrollReveal>
+        </div>
+      </section>
 
       {/* 10. Final Project Enquiry Section (Conversion Point 3) */}
-      <ScrollReveal>
+      <Reveal>
         <section className="py-24 md:py-28 bg-[#F5F5F7] dark:bg-[#16161E] relative overflow-hidden" id="contact">
           <div className="container mx-auto px-6 max-w-7xl">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
@@ -1064,7 +1156,7 @@ export default function Home() {
                   <button
                     type="button"
                     onClick={openCalendlyPopup}
-                    className="w-full py-3.5 px-6 rounded-full bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                    className="btn-shine w-full py-3.5 px-6 rounded-full bg-[#7C3AED] hover:bg-[#6D28D9] text-white font-bold text-sm inline-flex items-center justify-center gap-2 transition-colors cursor-pointer"
                   >
                     Book Free 30-Min Call <ArrowRight size={16} />
                   </button>
@@ -1242,7 +1334,7 @@ export default function Home() {
                           <button
                             type="submit"
                             disabled={isSubmitting}
-                            className="w-full bg-[#7C3AED] hover:bg-[#6D28D9] text-white py-5 rounded-full font-bold text-base sm:text-lg transition-all flex items-center justify-center gap-3 shadow-lg shadow-[#7C3AED]/25 cursor-pointer disabled:opacity-60"
+                            className="btn-shine w-full bg-[#7C3AED] hover:bg-[#6D28D9] text-white py-5 rounded-full font-bold text-base sm:text-lg transition-all flex items-center justify-center gap-3 shadow-lg shadow-[#7C3AED]/25 cursor-pointer disabled:opacity-60"
                           >
                             {isSubmitting ? (
                               <div className="w-6 h-6 border-4 border-white/30 border-t-white rounded-full animate-spin" />
@@ -1375,7 +1467,7 @@ export default function Home() {
                           <button
                             type="submit"
                             disabled={isRequestingPlan}
-                            className="w-full bg-[#7C3AED] hover:bg-[#6D28D9] text-white py-5 rounded-full font-bold text-base sm:text-lg transition-all flex items-center justify-center gap-3 shadow-lg shadow-[#7C3AED]/25 cursor-pointer disabled:opacity-60"
+                            className="btn-shine w-full bg-[#7C3AED] hover:bg-[#6D28D9] text-white py-5 rounded-full font-bold text-base sm:text-lg transition-all flex items-center justify-center gap-3 shadow-lg shadow-[#7C3AED]/25 cursor-pointer disabled:opacity-60"
                           >
                             {isRequestingPlan ? (
                               <>
@@ -1423,7 +1515,7 @@ export default function Home() {
             </div>
           </div>
         </section>
-      </ScrollReveal>
+      </Reveal>
     </PageWrapper>
   );
 }

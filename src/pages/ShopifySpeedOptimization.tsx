@@ -8,6 +8,7 @@ import SocialShare from "../components/SocialShare";
 import { generateContentBlocks, faqsData } from "../data/blogExpandedData";
 import { PullQuote, CalloutBox, FAQSection } from "../components/BlogDeepDive";
 import { blogPostsData } from "../data/blogPostsData";
+import Reveal from "../components/motion/Reveal";
 
 const DEFAULT_COMMENTS = [
   { name: "Alex R.", text: "This guide helped us cut our mobile load time from 4.8s down to 1.3s. Massive boost in conversion rate!" }
@@ -81,7 +82,9 @@ export default function ShopifySpeedOptimization({ isEmbedded = false }: { isEmb
           </ul>
         </div>
 
-        <h2 className="text-2xl sm:text-3xl font-bold text-navy dark:text-white mt-12 mb-6 font-sans tracking-tight">1. Mastering Image Architecture</h2>
+        <Reveal>
+          <h2 className="text-2xl sm:text-3xl font-bold text-navy dark:text-white mt-12 mb-6 font-sans tracking-tight">1. Mastering Image Architecture</h2>
+        </Reveal>
         <p>
           The most common bandwidth-killer in Shopify is unoptimized imagery. While Shopify does provide some automatic optimization, you must take control of your image architecture using <code>srcset</code> and next-gen formats.
         </p>
@@ -101,7 +104,9 @@ export default function ShopifySpeedOptimization({ isEmbedded = false }: { isEmb
           </div>
         </div>
 
-        <h2 className="text-2xl sm:text-3xl font-bold text-navy dark:text-white mt-12 mb-6 font-sans tracking-tight">2. The Font-Display Swap Strategy</h2>
+        <Reveal>
+          <h2 className="text-2xl sm:text-3xl font-bold text-navy dark:text-white mt-12 mb-6 font-sans tracking-tight">2. The Font-Display Swap Strategy</h2>
+        </Reveal>
         <p>
           Custom brand fonts are beautiful, but they cause FOUT (Flash of Unstyled Text) or FOIT (Flash of Invisible Text). In 2026, you should prioritize <strong>System Fonts</strong> for body copy or enforce non-blocking font swapping.
         </p>
@@ -113,7 +118,9 @@ export default function ShopifySpeedOptimization({ isEmbedded = false }: { isEmb
           <p className="text-sm m-0 italic text-navy/75 dark:text-white/75">Adding this single line to your <code>@font-face</code> declarations ensures the browser shows a fallback font instantly while your custom font downloads in the background.</p>
         </div>
 
-        <h2 className="text-2xl sm:text-3xl font-bold text-navy dark:text-white mt-12 mb-6 font-sans tracking-tight">3. Reducing the "App Tax"</h2>
+        <Reveal>
+          <h2 className="text-2xl sm:text-3xl font-bold text-navy dark:text-white mt-12 mb-6 font-sans tracking-tight">3. Reducing the "App Tax"</h2>
+        </Reveal>
         <p>
           Every app you install adds potentially blocking JavaScript. Perform a monthly code audit. Search your <code>theme.liquid</code> for external domains like <code>cdn.appname.com</code> and remove residues from uninstalled apps.
         </p>
@@ -128,23 +135,25 @@ export default function ShopifySpeedOptimization({ isEmbedded = false }: { isEmb
           </li>
         </ul>
 
-        <div className="bg-navy p-8 sm:p-12 rounded-3xl text-white my-12 shadow-xl font-sans border border-white/10">
-          <div className="flex items-center gap-5 mb-6">
-            <div className="w-14 h-14 bg-[#6D28D9]/25 rounded-2xl flex items-center justify-center shrink-0">
-              <Zap className="text-[#A78BFA]" size={28} />
+        <Reveal>
+          <div className="bg-navy p-8 sm:p-12 rounded-3xl text-white my-12 shadow-xl font-sans border border-white/10">
+            <div className="flex items-center gap-5 mb-6">
+              <div className="w-14 h-14 bg-[#6D28D9]/25 rounded-2xl flex items-center justify-center shrink-0">
+                <Zap className="text-[#A78BFA]" size={28} />
+              </div>
+              <div>
+                <h3 className="text-2xl sm:text-3xl font-bold m-0 text-white">Need a Speed Specialist?</h3>
+                <p className="text-white/75 uppercase tracking-widest text-xs font-bold mt-1">Deep-Dive Technical Performance Audits</p>
+              </div>
             </div>
-            <div>
-              <h3 className="text-2xl sm:text-3xl font-bold m-0 text-white">Need a Speed Specialist?</h3>
-              <p className="text-white/75 uppercase tracking-widest text-xs font-bold mt-1">Deep-Dive Technical Performance Audits</p>
-            </div>
+            <p className="text-white/80 text-base sm:text-lg leading-relaxed mb-8">
+              Speed isn't just about apps. It's about how your Liquid code communicates with your HTML. I rebuild theme architectures to achieve 90+ Mobile Core Web Vital scores.
+            </p>
+            <Link to="/apply#apply-form" className="btn-shine bg-[#6D28D9] hover:bg-[#5B21B6] text-white font-bold px-8 py-4 rounded-xl inline-flex items-center gap-3 transition-colors shadow-lg">
+              Audit My Store Speed <ArrowRight size={18} />
+            </Link>
           </div>
-          <p className="text-white/80 text-base sm:text-lg leading-relaxed mb-8">
-            Speed isn't just about apps. It's about how your Liquid code communicates with your HTML. I rebuild theme architectures to achieve 90+ Mobile Core Web Vital scores.
-          </p>
-          <Link to="/apply#apply-form" className="bg-[#6D28D9] hover:bg-[#5B21B6] text-white font-bold px-8 py-4 rounded-xl inline-flex items-center gap-3 transition-colors shadow-lg">
-            Audit My Store Speed <ArrowRight size={18} />
-          </Link>
-        </div>
+        </Reveal>
       </div>
 
       <div className="mt-12">
@@ -158,20 +167,24 @@ export default function ShopifySpeedOptimization({ isEmbedded = false }: { isEmb
       
       {/* Discussion & Comments */}
       <div className="pt-12 mt-12 border-t border-navy/10 dark:border-white/10">
-        <div className="flex items-center gap-3 mb-8">
-          <MessageSquare className="w-6 h-6 text-[#6D28D9] dark:text-[#A78BFA]" />
-          <h3 className="text-2xl font-bold text-navy dark:text-white tracking-tight">Discussion ({comments.length})</h3>
-        </div>
+        <Reveal>
+          <div className="flex items-center gap-3 mb-8">
+            <MessageSquare className="w-6 h-6 text-[#6D28D9] dark:text-[#A78BFA]" />
+            <h3 className="text-2xl font-bold text-navy dark:text-white tracking-tight">Discussion ({comments.length})</h3>
+          </div>
+        </Reveal>
 
         <div className="space-y-6 mb-12">
           {comments.map((comment, i) => (
-            <div key={i} className="bg-light dark:bg-white/5 p-6 rounded-2xl border border-navy/5 dark:border-white/5 space-y-2">
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 bg-[#6D28D9]/15 dark:bg-[#A78BFA]/20 text-[#6D28D9] dark:text-[#A78BFA] rounded-full flex items-center justify-center font-bold text-xs">{comment.name.charAt(0)}</div>
-                <span className="font-bold text-navy dark:text-white text-base">{comment.name}</span>
+            <Reveal key={i} delay={i * 0.08}>
+              <div className="bg-light dark:bg-white/5 p-6 rounded-2xl border border-navy/5 dark:border-white/5 space-y-2">
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 bg-[#6D28D9]/15 dark:bg-[#A78BFA]/20 text-[#6D28D9] dark:text-[#A78BFA] rounded-full flex items-center justify-center font-bold text-xs">{comment.name.charAt(0)}</div>
+                  <span className="font-bold text-navy dark:text-white text-base">{comment.name}</span>
+                </div>
+                <p className="text-navy/75 dark:text-white/75 leading-relaxed text-sm pl-11">{comment.text}</p>
               </div>
-              <p className="text-navy/75 dark:text-white/75 leading-relaxed text-sm pl-11">{comment.text}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
 
@@ -195,7 +208,7 @@ export default function ShopifySpeedOptimization({ isEmbedded = false }: { isEmb
               Comment posted!
             </p>
           )}
-          <button type="submit" className="bg-navy dark:bg-[#6D28D9] text-white px-6 py-3 rounded-xl font-bold text-sm tracking-wider uppercase inline-flex items-center gap-2 hover:bg-[#6D28D9] dark:hover:bg-[#5B21B6] transition-all shadow-md cursor-pointer">
+          <button type="submit" className="btn-shine bg-navy dark:bg-[#6D28D9] text-white px-6 py-3 rounded-xl font-bold text-sm tracking-wider uppercase inline-flex items-center gap-2 hover:bg-[#6D28D9] dark:hover:bg-[#5B21B6] transition-all shadow-md cursor-pointer">
             Post Comment <Send size={15} />
           </button>
         </form>

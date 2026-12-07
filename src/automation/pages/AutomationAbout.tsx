@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { Cpu, ShieldCheck, Sparkles, ArrowRight, CheckCircle2, PhoneCall, Zap, Building2, Code, Target, Activity, Users, Lightbulb, Eye, Handshake, TrendingUp, Linkedin, Twitter } from "lucide-react";
 import AutomationPageWrapper from "../components/AutomationPageWrapper";
+import Reveal from "../../components/motion/Reveal";
 
 export default function AutomationAbout() {
   return (
@@ -35,7 +36,7 @@ export default function AutomationAbout() {
       <section className="py-24 bg-slate-950">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-3 gap-6">
-            <div className="md:col-span-2 p-10 rounded-3xl bg-white/5 border border-white/10 relative overflow-hidden group hover:border-white/20 transition-colors">
+            <Reveal className="md:col-span-2 p-10 rounded-3xl bg-white/5 border border-white/10 relative overflow-hidden group hover:border-white/20 transition-colors">
               <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
                 <Users className="w-32 h-32 text-cyan-400" />
               </div>
@@ -43,8 +44,8 @@ export default function AutomationAbout() {
               <p className="text-slate-400 leading-relaxed relative z-10 text-lg max-w-2xl">
                 We are not a massive, disconnected agency. We are a boutique, tight-knit team of specialists dedicated to understanding your business inside and out. We believe in replacing fragile manual processes with resilient, deterministic software architecture.
               </p>
-            </div>
-            <div className="p-10 rounded-3xl bg-gradient-to-br from-indigo-900/40 to-cyan-900/40 border border-white/10 relative overflow-hidden group hover:border-white/20 transition-colors">
+            </Reveal>
+            <Reveal delay={0.12} className="p-10 rounded-3xl bg-gradient-to-br from-indigo-900/40 to-cyan-900/40 border border-white/10 relative overflow-hidden group hover:border-white/20 transition-colors">
               <div className="absolute top-0 right-0 p-8 opacity-10 group-hover:opacity-20 transition-opacity">
                 <Activity className="w-24 h-24 text-indigo-400" />
               </div>
@@ -52,7 +53,7 @@ export default function AutomationAbout() {
               <p className="text-slate-300 leading-relaxed relative z-10">
                 A business landscape where human talent is decoupled from repetitive data entry, focusing exclusively on creative strategy.
               </p>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -60,14 +61,14 @@ export default function AutomationAbout() {
       {/* 3. MEET THE TEAM */}
       <section className="py-24 bg-slate-900 border-y border-white/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16 max-w-2xl mx-auto">
+          <Reveal className="text-center mb-16 max-w-2xl mx-auto">
             <h2 className="text-3xl font-bold text-white mb-4">Meet the Team</h2>
             <p className="text-slate-400">The specialists behind our enterprise-grade automation systems.</p>
-          </div>
+          </Reveal>
 
           <div className="grid md:grid-cols-3 gap-8">
             {/* Team Member 1 */}
-            <div className="p-8 rounded-3xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors group relative overflow-hidden">
+            <Reveal className="p-8 rounded-3xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors group relative overflow-hidden">
               <div className="absolute inset-0 bg-gradient-to-b from-transparent to-cyan-950/20 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
               <div className="relative z-10 flex flex-col items-center text-center">
                 <div className="w-28 h-28 rounded-full bg-slate-800 mb-6 overflow-hidden border-2 border-slate-700 group-hover:border-cyan-500/50 transition-colors">
@@ -89,10 +90,10 @@ export default function AutomationAbout() {
                   </a>
                 </div>
               </div>
-            </div>
+            </Reveal>
 
             {/* Team Member 2 */}
-            <div className="p-8 rounded-3xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors group relative overflow-hidden">
+            <Reveal delay={0.1} className="p-8 rounded-3xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors group relative overflow-hidden">
               <div className="absolute inset-0 bg-gradient-to-b from-transparent to-indigo-950/20 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
               <div className="relative z-10 flex flex-col items-center text-center">
                 <div className="w-28 h-28 rounded-full bg-slate-800 mb-6 overflow-hidden border-2 border-slate-700 group-hover:border-indigo-500/50 transition-colors">
@@ -114,10 +115,10 @@ export default function AutomationAbout() {
                   </a>
                 </div>
               </div>
-            </div>
+            </Reveal>
 
             {/* Team Member 3 */}
-            <div className="p-8 rounded-3xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors group relative overflow-hidden">
+            <Reveal delay={0.2} className="p-8 rounded-3xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors group relative overflow-hidden">
               <div className="absolute inset-0 bg-gradient-to-b from-transparent to-emerald-950/20 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
               <div className="relative z-10 flex flex-col items-center text-center">
                 <div className="w-28 h-28 rounded-full bg-slate-800 mb-6 overflow-hidden border-2 border-slate-700 group-hover:border-emerald-500/50 transition-colors">
@@ -139,7 +140,7 @@ export default function AutomationAbout() {
                   </a>
                 </div>
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
@@ -147,10 +148,10 @@ export default function AutomationAbout() {
       {/* 4. TEAM VALUES */}
       <section className="py-24 bg-slate-950 border-b border-white/5">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16 max-w-2xl mx-auto">
+          <Reveal className="text-center mb-16 max-w-2xl mx-auto">
             <h2 className="text-3xl font-bold text-white mb-4">Our Values</h2>
             <p className="text-slate-400">The core principles that drive our engineering and partnerships.</p>
-          </div>
+          </Reveal>
           
           <div className="grid md:grid-cols-3 gap-6">
             {[
@@ -161,13 +162,13 @@ export default function AutomationAbout() {
               { icon: Handshake, title: "Long-Term Partnerships", desc: "We don't just hand off code; we align with your growth trajectory over years." },
               { icon: TrendingUp, title: "Continuous Improvement", desc: "We actively monitor, refactor, and enhance systems as new technology emerges." }
             ].map((value, i) => (
-              <div key={i} className="p-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors group">
+              <Reveal key={i} delay={i * 0.06} className="p-8 rounded-2xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors group">
                 <div className="w-12 h-12 rounded-xl bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                   <value.icon className="w-6 h-6" />
                 </div>
                 <h3 className="text-lg font-bold text-white mb-2">{value.title}</h3>
                 <p className="text-sm text-slate-400 leading-relaxed">{value.desc}</p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -176,12 +177,12 @@ export default function AutomationAbout() {
       {/* 5. CTA */}
       <section className="py-32 bg-slate-950 text-center relative overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-t from-indigo-900/20 to-transparent pointer-events-none" />
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-8">
+        <Reveal className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-8">
           <h2 className="text-4xl font-bold text-white">Partner with our specialists.</h2>
           <div className="flex flex-col sm:flex-row justify-center gap-4 pt-4">
             <Link
               to="/automation/contact"
-              className="px-8 py-4 rounded-full font-bold text-slate-950 bg-white hover:scale-105 transition-all duration-300"
+              className="btn-shine px-8 py-4 rounded-full font-bold text-slate-950 bg-white hover:scale-105 transition-all duration-300"
             >
               Book an Automation Audit
             </Link>
@@ -192,7 +193,7 @@ export default function AutomationAbout() {
               Explore Our Architecture
             </Link>
           </div>
-        </div>
+        </Reveal>
       </section>
     </AutomationPageWrapper>
   );

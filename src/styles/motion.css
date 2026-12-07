@@ -1,0 +1,98 @@
+/* Scroll progress bar */
+.bar {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px;
+  background: #F97316; transform-origin: left;
+  transform: scaleX(var(--p, 0)); z-index: 110; pointer-events: none;
+}
+
+/* Cursor glow inside hero */
+.glow {
+  position: absolute; width: 560px; height: 560px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(249,115,22,.17), transparent 65%);
+  pointer-events: none; translate: -50% -50%;
+  left: var(--gx, 70%); top: var(--gy, 40%); z-index: 1;
+  transition: left .35s ease-out, top .35s ease-out;
+}
+
+/* Credentials marquee */
+.mq-wrap { overflow: hidden; white-space: nowrap; padding: 16px 0; }
+.mq-track { display: inline-flex; }
+.mq-item {
+  display: inline-flex; align-items: center; gap: 44px; padding-right: 44px;
+  font-weight: 600; font-size: 15px;
+}
+.mq-item::after {
+  content: ""; width: 8px; height: 8px; background: #F97316; transform: rotate(45deg);
+}
+
+/* 3D gallery */
+.g3d-wrap {
+  position: absolute; top: 0; bottom: 0; right: 0;
+  width: min(52%, 720px);
+  z-index: 1; overflow: hidden; pointer-events: none;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 16%);
+  mask-image: linear-gradient(to right, transparent 0, #000 16%);
+}
+.g3d-stage { position: absolute; inset: 0; pointer-events: auto; cursor: grab; touch-action: pan-y; }
+.g3d-stage:active { cursor: grabbing; }
+.g3d-stage canvas { display: block; width: 100%; height: 100%; }
+@media (max-width: 1023px) { .g3d-wrap { display: none; } }
+
+/* Architecture stack */
+.arch-scene { height: 400px; perspective: 1000px; display: grid; place-items: center; }
+.arch-stack {
+  position: relative; width: 270px; height: 270px; transform-style: preserve-3d;
+  transform: rotateX(58deg) rotateZ(calc(-32deg + var(--ry, 0deg)));
+  transition: transform .25s;
+}
+.arch-slab {
+  position: absolute; inset: 0; border: 1.5px solid #2D4452; border-radius: 18px;
+  background: rgba(20,35,46,.85); display: flex; align-items: flex-end; padding: 16px;
+  font-weight: 800; font-size: 18px; color: #E8EFEC;
+  transition: transform .55s cubic-bezier(.2,.8,.2,1), border-color .3s, box-shadow .3s;
+}
+.arch-slab[data-on="true"] { border-color: #F97316; box-shadow: 0 0 60px rgba(249,115,22,.4); }
+
+/* 3D tilt cards */
+.tilt-parent { perspective: 1100px; }
+.tilt {
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .18s ease-out, box-shadow .18s; transform-style: preserve-3d;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero entrance, sequence set with style={{ "--i": 1 }} */
+  .hero-in { animation: hero-up .9s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * .14s); }
+  @keyframes hero-up { from { opacity: 0; translate: 0 30px; } }
+
+  /* Scroll reveal, class "rv" is added by Reveal.tsx after mount */
+  .rv {
+    opacity: 0; translate: 0 28px;
+    transition: opacity .8s var(--dl, 0s), translate .8s cubic-bezier(.2,.8,.2,1) var(--dl, 0s),
+                transform .18s ease-out, box-shadow .18s;
+  }
+  .rv.in { opacity: 1; translate: 0 0; }
+
+  .mq-track { animation: mq 40s linear infinite; }
+  @keyframes mq { to { transform: translateX(-50%); } }
+
+  .arch-slab { animation: fl 5s ease-in-out infinite; animation-delay: calc(var(--j, 0) * .5s); }
+  @keyframes fl { 50% { translate: 0 0 12px; } }
+
+  .btn-shine {
+    position: relative;
+    overflow: hidden;
+    transition: transform .15s, opacity .15s, background-color .15s, box-shadow .15s;
+  }
+  .btn-shine::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.4) 50%, transparent 70%);
+    background-size: 250% 100%;
+    background-position: 150% 0;
+    transition: background-position .8s;
+  }
+  .btn-shine:hover::after { background-position: -50% 0; }
+}

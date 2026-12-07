@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, CheckCircle2, ChevronDown, Code2, RefreshCw, Search, ShieldCheck, TrendingUp, Wrench, Video } from "lucide-react";
+import { ArrowRight, CheckCircle2, ChevronDown, Code2, RefreshCw, Search, Sparkles, TrendingUp, Wrench, Video } from "lucide-react";
 import PageWrapper from "../components/PageWrapper";
 import ProjectEnquiryForm from "../components/ProjectEnquiryForm";
-import Services3DArchitecture from "../components/Services3DArchitecture";
+import ArchStack, { type Pillar } from "../components/motion/ArchStack";
+import Reveal from "../components/motion/Reveal";
 import { serviceCategories, individualServices, categoryOrder, type ServiceCategoryId } from "../data/serviceArchitecture";
 
 const categoryIcons: Record<ServiceCategoryId, any> = {
@@ -32,6 +33,16 @@ const overviewFaqs = [
     a: "Because store complexity, product counts, third-party integrations, and source platform structures vary significantly, we provide tailored scope estimates after reviewing your store requirements."
   }
 ];
+
+const serviceArchPillars: Pillar[] = categoryOrder.map((catId) => {
+  const cat = serviceCategories[catId];
+  return {
+    key: cat.id,
+    title: cat.name,
+    description: cat.subtitle,
+    points: cat.keyFocusAreas.map((area) => `${area.title}: ${area.description}`)
+  };
+});
 
 export default function Services() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
@@ -87,7 +98,7 @@ export default function Services() {
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <a
                 href="#services-quote-form"
-                className="px-7 py-4 rounded-full bg-[#6D28D9] hover:bg-[#5B21B6] text-white font-bold text-sm uppercase tracking-wider shadow-lg shadow-[#6D28D9]/25 inline-flex items-center gap-2.5 transition-all"
+                className="btn-shine px-7 py-4 rounded-full bg-[#6D28D9] hover:bg-[#5B21B6] text-white font-bold text-sm uppercase tracking-wider shadow-lg shadow-[#6D28D9]/25 inline-flex items-center gap-2.5 transition-all"
               >
                 <span>Request a Project Quote</span>
                 <ArrowRight size={17} />
@@ -143,7 +154,7 @@ export default function Services() {
                 id={`cat-${cat.id}`}
                 className="scroll-mt-28 space-y-8"
               >
-                <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-[#E2E8F0] dark:border-white/10">
+                <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-[#E2E8F0] dark:border-white/10">
                   <div className="space-y-3 max-w-3xl">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-xl bg-[#6D28D9]/10 text-[#6D28D9] dark:text-[#A78BFA] flex items-center justify-center">
@@ -168,36 +179,37 @@ export default function Services() {
                     <span>View {cat.shortName} Overview</span>
                     <ArrowRight size={14} />
                   </Link>
-                </div>
+                </Reveal>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                  {items.map((svc) => (
-                    <Link
-                      key={svc.id}
-                      to={svc.path}
-                      className="group p-7 rounded-3xl bg-white dark:bg-navy border border-[#E2E8F0] dark:border-white/10 hover:border-[#6D28D9]/50 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between space-y-5"
-                    >
-                      <div className="space-y-3">
-                        <h3 className="text-lg font-bold text-[#0F172A] dark:text-white group-hover:text-[#6D28D9] dark:group-hover:text-[#A78BFA] transition-colors">
-                          {svc.title}
-                        </h3>
-                        <p className="text-sm text-[#475569] dark:text-white/70 leading-relaxed">
-                          {svc.subtitle}
-                        </p>
-                        <ul className="space-y-1.5 pt-2">
-                          {svc.includedSummary.slice(0, 2).map((pt) => (
-                            <li key={pt} className="flex items-start gap-2 text-xs text-[#334155] dark:text-white/75">
-                              <CheckCircle2 size={14} className="text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-                              <span>{pt}</span>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                      <div className="pt-4 border-t border-[#E2E8F0] dark:border-white/10 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#6D28D9] dark:text-[#A78BFA]">
-                        <span>Learn More</span>
-                        <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
-                      </div>
-                    </Link>
+                  {items.map((svc, idx) => (
+                    <Reveal key={svc.id} delay={idx * 0.08} className="flex">
+                      <Link
+                        to={svc.path}
+                        className="group w-full p-7 rounded-3xl bg-white dark:bg-navy border border-[#E2E8F0] dark:border-white/10 hover:border-[#6D28D9]/50 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between space-y-5"
+                      >
+                        <div className="space-y-3">
+                          <h3 className="text-lg font-bold text-[#0F172A] dark:text-white group-hover:text-[#6D28D9] dark:group-hover:text-[#A78BFA] transition-colors">
+                            {svc.title}
+                          </h3>
+                          <p className="text-sm text-[#475569] dark:text-white/70 leading-relaxed">
+                            {svc.subtitle}
+                          </p>
+                          <ul className="space-y-1.5 pt-2">
+                            {svc.includedSummary.slice(0, 2).map((pt) => (
+                              <li key={pt} className="flex items-start gap-2 text-xs text-[#334155] dark:text-white/75">
+                                <CheckCircle2 size={14} className="text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                                <span>{pt}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                        <div className="pt-4 border-t border-[#E2E8F0] dark:border-white/10 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#6D28D9] dark:text-[#A78BFA]">
+                          <span>Learn More</span>
+                          <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                        </div>
+                      </Link>
+                    </Reveal>
                   ))}
                 </div>
               </div>
@@ -206,38 +218,72 @@ export default function Services() {
         </div>
       </section>
 
-      {/* Interactive 3D Shopify Architecture */}
-      <Services3DArchitecture />
+      {/* Interactive Shopify Architecture Stack */}
+      <section
+        id="services-list"
+        className="py-20 md:py-28 bg-[#0B151D] text-[#F9FAFB] border-b border-white/10 relative overflow-hidden"
+        aria-label="Shopify Service Architecture Matrix"
+      >
+        <div className="container mx-auto px-6 max-w-7xl space-y-12">
+          <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="space-y-3 max-w-2xl">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#8B5CF6]/15 border border-[#8B5CF6]/30 text-xs font-bold uppercase tracking-wider text-[#C4B5FD]">
+                <Sparkles size={14} />
+                Modular Technical Systems
+              </div>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white tracking-tight leading-[1.15]">
+                Built for Speed.{" "}
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF6B4A] via-[#D946EF] to-[#8B5CF6]">
+                  Engineered to Convert.
+                </span>
+              </h2>
+              <p className="text-[#CBD5E1] text-base leading-relaxed">
+                Every service we offer is constructed as a decoupled, high-performance module designed to increase revenue without bogging down your store with bloated code.
+              </p>
+            </div>
+            <a
+              href="#cat-migration"
+              className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#F0ABFC] hover:text-white transition-colors shrink-0"
+            >
+              View Packages <ArrowRight size={14} />
+            </a>
+          </Reveal>
+
+          <ArchStack darkSurface pillars={serviceArchPillars} />
+        </div>
+      </section>
 
       {/* FAQs */}
       <section className="py-20 bg-[#FFFFFF] dark:bg-navy border-b border-[#E2E8F0] dark:border-white/10">
         <div className="container mx-auto px-6 max-w-4xl space-y-8">
-          <div className="text-center space-y-2">
+          <Reveal className="text-center space-y-2">
             <span className="text-xs font-bold uppercase tracking-widest text-[#6D28D9] dark:text-[#A78BFA]">
               Common Questions
             </span>
             <h2 className="text-3xl font-bold text-[#0F172A] dark:text-white tracking-tight">
               Working With Sheun Hub
             </h2>
-          </div>
+          </Reveal>
 
           <div className="space-y-4">
             {overviewFaqs.map((faq, idx) => (
-              <div key={faq.q} className="rounded-2xl bg-[#F8FAFC] dark:bg-white/[0.04] border border-[#E2E8F0] dark:border-white/10 overflow-hidden">
-                <button
-                  type="button"
-                  onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                  className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left font-bold text-[#0F172A] dark:text-white cursor-pointer"
-                >
-                  <span className="text-base">{faq.q}</span>
-                  <ChevronDown size={18} className={`shrink-0 transition-transform ${openFaq === idx ? "rotate-180 text-[#6D28D9]" : ""}`} />
-                </button>
-                {openFaq === idx && (
-                  <div className="px-6 pb-5 text-sm text-[#475569] dark:text-white/75 leading-relaxed border-t border-[#E2E8F0] dark:border-white/10 pt-4">
-                    {faq.a}
-                  </div>
-                )}
-              </div>
+              <Reveal key={faq.q} delay={idx * 0.08}>
+                <div className="rounded-2xl bg-[#F8FAFC] dark:bg-white/[0.04] border border-[#E2E8F0] dark:border-white/10 overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
+                    className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left font-bold text-[#0F172A] dark:text-white cursor-pointer"
+                  >
+                    <span className="text-base">{faq.q}</span>
+                    <ChevronDown size={18} className={`shrink-0 transition-transform ${openFaq === idx ? "rotate-180 text-[#6D28D9]" : ""}`} />
+                  </button>
+                  {openFaq === idx && (
+                    <div className="px-6 pb-5 text-sm text-[#475569] dark:text-white/75 leading-relaxed border-t border-[#E2E8F0] dark:border-white/10 pt-4">
+                      {faq.a}
+                    </div>
+                  )}
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>

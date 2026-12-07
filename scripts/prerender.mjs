@@ -632,6 +632,48 @@ const mainPages = {
       </article>
     `
   },
+  "/christmas-2027": {
+    title: "Christmas Shopify Offer ($147 Store Upgrade) | Sheun Hub",
+    heading: "Give Your Shopify Store a Stronger Start in 2027.",
+    description: "Upgrade your Shopify store this Christmas for $147 USD (originally $259). Shopify migration, redesign, SEO, speed optimization, and CRO by Sheun Hub.",
+    keywords: "Christmas Shopify offer, Shopify store upgrade 2027, Shopify migration, Shopify development, Shopify SEO, Shopify speed optimization, Sheun Hub",
+    image: "https://www.sheun.online/christmas/hero-banner.webp",
+    type: "website",
+    contentHtml: `
+      <main>
+        <section>
+          <h1>Give Your Shopify Store a Stronger Start in 2027.</h1>
+          <p>Make this Christmas an opportunity to improve your store, strengthen customer experience and prepare for the year ahead.</p>
+          <p><a href="#christmas-services">Explore Our Services</a> | <a href="#claim-offer">Claim Your Christmas Offer</a></p>
+        </section>
+        <section id="christmas-offer">
+          <h2>Your Christmas Store Upgrade</h2>
+          <p>Original price: $259 | Christmas promotional price: $147 USD</p>
+          <p><a href="#claim-offer">Claim Your Offer</a></p>
+        </section>
+        <section id="christmas-services">
+          <h2>Our Services for Growing Shopify Brands</h2>
+          <ul>
+            <li>Shopify Migration</li>
+            <li>Shopify Development and Redesign</li>
+            <li>Shopify Store Optimization</li>
+            <li>Shopify SEO</li>
+            <li>Store Speed Improvement</li>
+            <li>Conversion Rate Optimization</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Why Sheun Hub?</h2>
+          <p>Sheun Hub is a dedicated Shopify development and e-commerce growth studio focused on helping international online stores migrate cleanly, improve theme architecture, and strengthen buyer conversion paths.</p>
+          <p><a href="https://www.sheun.online">Sheun Hub Website</a> | <a href="https://www.linkedin.com/in/sheun-hub-26b876321">LinkedIn Profile</a></p>
+        </section>
+        <section id="claim-offer">
+          <h2>Claim Your Christmas Offer ($147 USD)</h2>
+          <p>Submit your store details via the Christmas offer form or email sheunhost@gmail.com to get started.</p>
+        </section>
+      </main>
+    `
+  },
   "/contact": {
     title: "Contact Sheun Hub | Shopify Migration & Development Studio",
     heading: "Contact Sheun Hub",
@@ -1341,6 +1383,60 @@ function generateSchemaForRoute(route, pageInfo, blogPost) {
     };
   }
 
+  if (route === '/christmas-2027') {
+    return [
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "@id": `${canonicalUrl}#webpage`,
+        "url": canonicalUrl,
+        "name": pageInfo.title,
+        "description": pageInfo.description,
+        "isPartOf": {
+          "@type": "WebSite",
+          "name": "Sheun Hub",
+          "url": "https://www.sheun.online"
+        },
+        "breadcrumb": {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://www.sheun.online"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Christmas 2027 Offer",
+              "item": canonicalUrl
+            }
+          ]
+        }
+      },
+      {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": "Christmas Shopify Store Upgrade",
+        "provider": {
+          "@type": "ProfessionalService",
+          "@id": "https://www.sheun.online/#organization",
+          "name": "Sheun Hub",
+          "url": "https://www.sheun.online"
+        },
+        "areaServed": "Worldwide",
+        "description": pageInfo.description,
+        "offers": {
+          "@type": "Offer",
+          "price": "147",
+          "priceCurrency": "USD",
+          "url": "https://www.sheun.online/christmas-2027#claim-offer"
+        }
+      }
+    ];
+  }
+
   return {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -1379,15 +1475,15 @@ function buildPrerenderedHtml(baseHtmlTemplate, route, pageInfo, blogPost) {
   const description = pageInfo.description;
   const keywords = pageInfo.keywords || "Shopify Developer, Shopify Migration, Sheun Hub";
   const type = blogPost ? "article" : (pageInfo.type || "website");
-  const ogImage = blogPost ? blogPost.image : "https://www.sheun.online/og-image.png";
+  const ogImage = blogPost ? blogPost.image : (pageInfo.image || "https://www.sheun.online/og-image.png");
   const schema = generateSchemaForRoute(route, pageInfo, blogPost);
   const jsonLdString = JSON.stringify(schema, null, 2);
 
   // Replace title & existing head tags
   let html = baseHtmlTemplate;
 
-  // Replace Title
-  html = html.replace(/<title>.*?<\/title>/gi, `<title>${title}</title>`);
+  // Replace Title (function replacer prevents '$' in titles like '$147' from acting as regex backreference)
+  html = html.replace(/<title>.*?<\/title>/gi, () => `<title>${title}</title>`);
 
   // Build complete meta block to inject into <head>
   const metaTags = `

@@ -1,6 +1,7 @@
 import PageWrapper from "../components/PageWrapper";
 import { Link } from "react-router-dom";
 import { FileText, Briefcase, CreditCard, Scale, Mail  } from "lucide-react";
+import Reveal from "../components/motion/Reveal";
 
 export default function TermsOfService() {
   return (
@@ -39,76 +40,88 @@ export default function TermsOfService() {
             </div>
 
             <div className="md:col-span-8 space-y-16 text-navy/80 dark:text-white/80">
-              <div className="space-y-6" id="acceptance">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-light dark:bg-white/10 rounded-2xl flex items-center justify-center text-navy dark:text-white">
-                    <FileText size={24} />
+              <Reveal>
+                <div className="space-y-6" id="acceptance">
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 bg-light dark:bg-white/10 rounded-2xl flex items-center justify-center text-navy dark:text-white">
+                      <FileText size={24} />
+                    </div>
+                    <h2 className="text-3xl font-bold text-navy dark:text-white">1. Acceptance of Terms</h2>
                   </div>
-                  <h2 className="text-3xl font-bold text-navy dark:text-white">1. Acceptance of Terms</h2>
+                  <p className="leading-relaxed text-lg">
+                    By accessing the website at sheunhub.com or using our development and design services, you accept and agree to be bound by the terms and provision of this agreement. If you do not agree to abide by these terms, please do not use this service.
+                  </p>
                 </div>
-                <p className="leading-relaxed text-lg">
-                  By accessing the website at sheunhub.com or using our development and design services, you accept and agree to be bound by the terms and provision of this agreement. If you do not agree to abide by these terms, please do not use this service.
-                </p>
-              </div>
+              </Reveal>
               
-              <div className="space-y-6" id="services">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-light dark:bg-white/10 rounded-2xl flex items-center justify-center text-navy dark:text-white">
-                    <Briefcase size={24} />
+              <Reveal delay={0.08}>
+                <div className="space-y-6" id="services">
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 bg-light dark:bg-white/10 rounded-2xl flex items-center justify-center text-navy dark:text-white">
+                      <Briefcase size={24} />
+                    </div>
+                    <h2 className="text-3xl font-bold text-navy dark:text-white">2. Description of Service</h2>
                   </div>
-                  <h2 className="text-3xl font-bold text-navy dark:text-white">2. Description of Service</h2>
+                  <p className="leading-relaxed text-lg">
+                    Sheun Hub provides professional Shopify store development, bespoke theme design, conversion rate optimization, and technical maintenance. All projects begin with a strategy audit, followed by a formal project roadmap. The exact specifications, timelines, and deliverables will be codified in a dedicated Project Agreement prior to commencement.
+                  </p>
                 </div>
-                <p className="leading-relaxed text-lg">
-                  Sheun Hub provides professional Shopify store development, bespoke theme design, conversion rate optimization, and technical maintenance. All projects begin with a strategy audit, followed by a formal project roadmap. The exact specifications, timelines, and deliverables will be codified in a dedicated Project Agreement prior to commencement.
-                </p>
-              </div>
+              </Reveal>
 
-              <div className="space-y-6" id="responsibilities">
-                <div className="flex items-center gap-4">
-                  <h2 className="text-3xl font-bold text-navy dark:text-white">3. Client Responsibilities</h2>
-                </div>
-                <p className="leading-relaxed text-lg">
-                  To ensure a successful project outcome and adherence to timelines, the client agrees to:
-                </p>
-                <ul className="list-disc pl-6 space-y-2 text-lg text-navy/70 dark:text-white/70">
-                  <li>Provide timely feedback (usually within 24-48 hours of a request).</li>
-                  <li>Supply high-resolution brand assets, product imagery, and copy on schedule.</li>
-                  <li>Grant temporary access to their Shopify Admin panel, domain registrar, or relevant third-party apps as required.</li>
-                </ul>
-              </div>
-
-              <div className="space-y-6" id="payments">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-light dark:bg-white/10 rounded-2xl flex items-center justify-center text-navy dark:text-white">
-                    <CreditCard size={24} />
+              <Reveal delay={0.08}>
+                <div className="space-y-6" id="responsibilities">
+                  <div className="flex items-center gap-4">
+                    <h2 className="text-3xl font-bold text-navy dark:text-white">3. Client Responsibilities</h2>
                   </div>
-                  <h2 className="text-3xl font-bold text-navy dark:text-white">4. Payment Terms</h2>
+                  <p className="leading-relaxed text-lg">
+                    To ensure a successful project outcome and adherence to timelines, the client agrees to:
+                  </p>
+                  <ul className="list-disc pl-6 space-y-2 text-lg text-navy/70 dark:text-white/70">
+                    <li>Provide timely feedback (usually within 24-48 hours of a request).</li>
+                    <li>Supply high-resolution brand assets, product imagery, and copy on schedule.</li>
+                    <li>Grant temporary access to their Shopify Admin panel, domain registrar, or relevant third-party apps as required.</li>
+                  </ul>
                 </div>
-                <p className="leading-relaxed text-lg">
-                  Standard engagement requires an initial deposit (typically 50%) to secure a spot in the schedule, with the remaining balance due upon project completion or at agreed-upon milestones. Development will not commence until the initial deposit clears. All payments are non-refundable once work has commenced due to the customized nature of the service.
-                </p>
-              </div>
+              </Reveal>
 
-              <div className="space-y-6" id="ip">
-                <div className="flex items-center gap-4">
-                  <h2 className="text-3xl font-bold text-navy dark:text-white">5. Intellectual Property</h2>
-                </div>
-                <p className="leading-relaxed text-lg">
-                  Upon final payment, the client assumes full ownership and intellectual rights to the customized theme and assets deployed onto their Shopify store. Sheun Hub retains the right to display screenshots, links, and case studies of the completed work in our promotional portfolio and marketing materials.
-                </p>
-              </div>
-
-              <div className="space-y-6" id="liability">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-light dark:bg-white/10 rounded-2xl flex items-center justify-center text-navy dark:text-white">
-                    <Scale size={24} />
+              <Reveal delay={0.08}>
+                <div className="space-y-6" id="payments">
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 bg-light dark:bg-white/10 rounded-2xl flex items-center justify-center text-navy dark:text-white">
+                      <CreditCard size={24} />
+                    </div>
+                    <h2 className="text-3xl font-bold text-navy dark:text-white">4. Payment Terms</h2>
                   </div>
-                  <h2 className="text-3xl font-bold text-navy dark:text-white">6. Limitation of Liability</h2>
+                  <p className="leading-relaxed text-lg">
+                    Standard engagement requires an initial deposit (typically 50%) to secure a spot in the schedule, with the remaining balance due upon project completion or at agreed-upon milestones. Development will not commence until the initial deposit clears. All payments are non-refundable once work has commenced due to the customized nature of the service.
+                  </p>
                 </div>
-                <p className="leading-relaxed text-lg">
-                  In no event shall Sheun Hub nor its directors, employees, or partners, be liable for any indirect, incidental, special, consequential or punitive damages, including without limitation, loss of profits, data, use, goodwill, or other intangible losses, resulting from (i) your access to or use of or inability to access or use the service; (ii) any conduct or content of any third party on the service.
-                </p>
-              </div>
+              </Reveal>
+
+              <Reveal delay={0.08}>
+                <div className="space-y-6" id="ip">
+                  <div className="flex items-center gap-4">
+                    <h2 className="text-3xl font-bold text-navy dark:text-white">5. Intellectual Property</h2>
+                  </div>
+                  <p className="leading-relaxed text-lg">
+                    Upon final payment, the client assumes full ownership and intellectual rights to the customized theme and assets deployed onto their Shopify store. Sheun Hub retains the right to display screenshots, links, and case studies of the completed work in our promotional portfolio and marketing materials.
+                  </p>
+                </div>
+              </Reveal>
+
+              <Reveal delay={0.08}>
+                <div className="space-y-6" id="liability">
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 bg-light dark:bg-white/10 rounded-2xl flex items-center justify-center text-navy dark:text-white">
+                      <Scale size={24} />
+                    </div>
+                    <h2 className="text-3xl font-bold text-navy dark:text-white">6. Limitation of Liability</h2>
+                  </div>
+                  <p className="leading-relaxed text-lg">
+                    In no event shall Sheun Hub nor its directors, employees, or partners, be liable for any indirect, incidental, special, consequential or punitive damages, including without limitation, loss of profits, data, use, goodwill, or other intangible losses, resulting from (i) your access to or use of or inability to access or use the service; (ii) any conduct or content of any third party on the service.
+                  </p>
+                </div>
+              </Reveal>
 
               <div className="mt-16 pt-8 border-t border-navy/10 dark:border-white/10 text-center">
                 <p className="text-[#475569] dark:text-white/75 italic font-serif">

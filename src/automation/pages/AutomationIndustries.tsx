@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { Building2, ArrowRight, CheckCircle2, ShieldCheck, Sparkles, Activity, Briefcase, Target, ShoppingCart, GraduationCap, DollarSign, HardHat, Utensils } from "lucide-react";
 import AutomationPageWrapper from "../components/AutomationPageWrapper";
 import { AUTOMATION_INDUSTRIES } from "../data/automationData";
+import Reveal from "../../components/motion/Reveal";
 
 const ICON_MAP: Record<string, any> = {
   Activity, Building2, Briefcase, Target, ShoppingCart, GraduationCap, DollarSign, HardHat, Utensils
@@ -30,10 +31,10 @@ export default function AutomationIndustries() {
 
       <section className="py-20 bg-slate-950">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
-          {AUTOMATION_INDUSTRIES.map((ind) => {
+          {AUTOMATION_INDUSTRIES.map((ind, idx) => {
             const IconComp = ICON_MAP[ind.icon] || Building2;
             return (
-              <div key={ind.id} className="bg-slate-900/80 border border-slate-800 rounded-3xl p-8 hover:border-slate-700 transition-all shadow-2xl space-y-6">
+              <Reveal key={ind.id} delay={idx * 0.06} className="bg-slate-900/80 border border-slate-800 rounded-3xl p-8 hover:border-slate-700 transition-all shadow-2xl space-y-6">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-800">
                   <div className="flex items-center gap-4">
                     <div className="w-12 h-12 rounded-2xl bg-blue-600/20 text-cyan-400 flex items-center justify-center border border-blue-500/30 shrink-0">
@@ -91,13 +92,13 @@ export default function AutomationIndustries() {
                 <div className="pt-4 flex justify-end">
                   <Link
                     to="/automation/contact"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-xs text-white bg-gradient-to-r from-blue-600 to-cyan-500 hover:shadow-lg hover:shadow-cyan-500/20 transition-all"
+                    className="btn-shine inline-flex items-center gap-2 px-6 py-3 rounded-xl font-bold text-xs text-white bg-gradient-to-r from-blue-600 to-cyan-500 hover:shadow-lg hover:shadow-cyan-500/20 transition-all"
                   >
                     <span>Request Industry Consultation</span>
                     <ArrowRight className="w-3.5 h-3.5" />
                   </Link>
                 </div>
-              </div>
+              </Reveal>
             );
           })}
         </div>

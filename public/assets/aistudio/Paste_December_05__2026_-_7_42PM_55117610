@@ -1,0 +1,727 @@
+# Motion system for sheun.online (prompt + code for AI Studio)
+
+How to use: paste PART 1 into AI Studio as your instruction. Then paste the code files from PART 2 into the chat (or attach this whole file) so it creates them exactly as written.
+
+---
+
+## PART 1. The prompt to paste
+
+```
+You are working inside my existing Vite + React 19 + TypeScript + Tailwind v4 project (Sheun Hub, a Shopify developer site). Add a motion and 3D animation system to the existing pages WITHOUT changing any copy, routes, SEO tags, or prerender setup.
+
+HARD RULES
+1. Do not upgrade or add dependencies. Use the already installed "three" and React only. No framer-motion needed for this.
+2. All motion code must be SSR and prerender safe: touch window, document, matchMedia, IntersectionObserver and WebGL only inside useEffect. Prerendered HTML must show all content visible.
+3. No layout shift. Reserve fixed heights for every canvas or animated block so CLS does not get worse.
+4. Lazy-load the 3D gallery with React.lazy and mount it only when the hero is in view. Keep it out of the main bundle.
+5. Respect prefers-reduced-motion everywhere: no animation, no auto-rotation, content fully visible.
+6. Pause the three.js render loop when the canvas is offscreen or the tab is hidden. Cap pixel ratio at 2. Dispose renderer, geometries, materials and textures on unmount.
+7. Keep keyboard focus visible and keep all buttons real <button> or <a> elements with aria-labels.
+
+WHAT TO BUILD (files are provided below, create them exactly, then wire them in)
+A. src/styles/motion.css (import once in main.tsx)
+B. src/components/motion/ScrollProgress.tsx: thin orange bar at the top that fills as the page scrolls.
+C. src/components/motion/Reveal.tsx: wrapper that fades and slides content up when it enters the viewport, with a stagger delay prop.
+D. src/components/motion/HeroGlow.tsx: soft orange glow that follows the pointer inside the hero.
+E. src/components/motion/Gallery3D.tsx: a 3D ring of browser-window cards showing my portfolio screenshots. Drag to rotate, click a card to bring it to the front, arrow buttons and arrow keys, slow auto-rotate that pauses on interaction, intro spin-in on load, cards float up and down, particles drift, the ring tilts slightly with scroll and follows the mouse.
+F. src/components/motion/ArchStack.tsx: a CSS 3D stack of layers. Choosing a tab lifts and glows that layer, layers bob gently, the stack tilts with the mouse.
+G. src/components/motion/Marquee.tsx: infinite scrolling credentials strip.
+H. src/components/motion/Tilt3D.tsx: pointer-based 3D tilt for cards (reuse my existing TiltCard if it already does this, otherwise use this one).
+
+WIRING
+- Home hero: put <Gallery3D> as an absolutely positioned background layer on the right side (desktop) and lower half (mobile). Add className "hero-in" with style --i (1,2,3,4) to the h1, paragraph, CTA row and small text so they enter in sequence. Add <HeroGlow/> inside the hero.
+- Under the hero: <Marquee items={["Shopify Partner","Online Store 2.0","Custom Liquid","Shopify Plus","Checkout Extensibility","301 redirect mapping","Core Web Vitals","Structured data"]} />
+- Services section: replace the current 3D block with <ArchStack> using my existing pillar data (Structured Migrations, Online Store 2.0 Liquid, Technical SEO and Speed).
+- Portfolio cards and blog cards: wrap in <Tilt3D> (portfolio) and <Reveal delay={index*0.08}> (all cards, process steps, FAQ rows, headings).
+- Add <ScrollProgress/> once in the app layout.
+- Primary buttons get the class "btn-shine".
+
+ACCEPTANCE CHECKS
+- npm run lint (tsc --noEmit) passes.
+- npm run build succeeds and the prerendered HTML still contains all text content.
+- With "reduce motion" turned on in the OS, the page is static and fully visible.
+- Lighthouse mobile performance does not drop by more than 3 points.
+- Show me a short list of every file you created or changed.
+```
+
+---
+
+## PART 2. The code
+
+### 2.1 `src/styles/motion.css`
+
+```css
+/* Scroll progress bar */
+.bar {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px;
+  background: #F97316; transform-origin: left;
+  transform: scaleX(var(--p, 0)); z-index: 60; pointer-events: none;
+}
+
+/* Cursor glow inside hero */
+.glow {
+  position: absolute; width: 560px; height: 560px; border-radius: 50%;
+  background: radial-gradient(circle, rgba(249,115,22,.17), transparent 65%);
+  pointer-events: none; translate: -50% -50%;
+  left: var(--gx, 70%); top: var(--gy, 40%); z-index: 1;
+  transition: left .35s ease-out, top .35s ease-out;
+}
+
+/* Credentials marquee */
+.mq-wrap { overflow: hidden; white-space: nowrap; padding: 16px 0; }
+.mq-track { display: inline-flex; }
+.mq-item {
+  display: inline-flex; align-items: center; gap: 44px; padding-right: 44px;
+  font-weight: 600; font-size: 15px;
+}
+.mq-item::after {
+  content: ""; width: 8px; height: 8px; background: #F97316; transform: rotate(45deg);
+}
+
+/* 3D gallery */
+.g3d-stage { position: absolute; inset: 0; cursor: grab; touch-action: pan-y; }
+.g3d-stage:active { cursor: grabbing; }
+.g3d-stage canvas { display: block; width: 100%; height: 100%; }
+
+/* Architecture stack */
+.arch-scene { height: 400px; perspective: 1000px; display: grid; place-items: center; }
+.arch-stack {
+  position: relative; width: 270px; height: 270px; transform-style: preserve-3d;
+  transform: rotateX(58deg) rotateZ(calc(-32deg + var(--ry, 0deg)));
+  transition: transform .25s;
+}
+.arch-slab {
+  position: absolute; inset: 0; border: 1.5px solid #2D4452; border-radius: 18px;
+  background: rgba(20,35,46,.85); display: flex; align-items: flex-end; padding: 16px;
+  font-weight: 800; font-size: 18px; color: #E8EFEC;
+  transition: transform .55s cubic-bezier(.2,.8,.2,1), border-color .3s, box-shadow .3s;
+}
+.arch-slab[data-on="true"] { border-color: #F97316; box-shadow: 0 0 60px rgba(249,115,22,.4); }
+
+/* 3D tilt cards */
+.tilt-parent { perspective: 1100px; }
+.tilt {
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform .18s ease-out, box-shadow .18s; transform-style: preserve-3d;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Hero entrance, sequence set with style={{ "--i": 1 }} */
+  .hero-in { animation: hero-up .9s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i, 0) * .14s); }
+  @keyframes hero-up { from { opacity: 0; translate: 0 30px; } }
+
+  /* Scroll reveal, class "rv" is added by Reveal.tsx after mount */
+  .rv {
+    opacity: 0; translate: 0 28px;
+    transition: opacity .8s var(--dl, 0s), translate .8s cubic-bezier(.2,.8,.2,1) var(--dl, 0s),
+                transform .18s ease-out, box-shadow .18s;
+  }
+  .rv.in { opacity: 1; translate: 0 0; }
+
+  .mq-track { animation: mq 40s linear infinite; }
+  @keyframes mq { to { transform: translateX(-50%); } }
+
+  .arch-slab { animation: fl 5s ease-in-out infinite; animation-delay: calc(var(--j, 0) * .5s); }
+  @keyframes fl { 50% { translate: 0 0 12px; } }
+
+  .btn-shine {
+    background-image: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.5) 50%, transparent 70%);
+    background-size: 250% 100%; background-position: 150% 0;
+    transition: transform .15s, background-position .8s;
+  }
+  .btn-shine:hover { background-position: -50% 0; }
+}
+```
+
+### 2.2 `src/components/motion/useReducedMotion.ts`
+
+```ts
+import { useEffect, useState } from "react";
+
+export function useReducedMotion() {
+  const [rm, setRm] = useState(false);
+  useEffect(() => {
+    const q = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setRm(q.matches);
+    const on = () => setRm(q.matches);
+    q.addEventListener("change", on);
+    return () => q.removeEventListener("change", on);
+  }, []);
+  return rm;
+}
+```
+
+### 2.3 `src/components/motion/ScrollProgress.tsx`
+
+```tsx
+import { useEffect, useRef } from "react";
+
+export default function ScrollProgress() {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = ref.current!;
+    const update = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      el.style.setProperty("--p", String(max > 0 ? Math.min(window.scrollY / max, 1) : 0));
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+  return <div ref={ref} className="bar" aria-hidden="true" />;
+}
+```
+
+### 2.4 `src/components/motion/Reveal.tsx`
+
+Content stays visible in prerendered HTML. The hidden state is only armed after mount, and only for elements that are below the fold.
+
+```tsx
+import { useEffect, useRef, useState, type ElementType, type ReactNode } from "react";
+
+type Props = {
+  children: ReactNode;
+  delay?: number;
+  as?: ElementType;
+  className?: string;
+};
+
+export default function Reveal({ children, delay = 0, as: Tag = "div", className = "" }: Props) {
+  const ref = useRef<HTMLElement>(null);
+  const [armed, setArmed] = useState(false);
+  const [shown, setShown] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const r = el.getBoundingClientRect();
+    if (r.top < window.innerHeight * 0.9) return; // already in view, leave visible
+    setArmed(true);
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          setShown(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.12 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const cls = `${className} ${armed ? "rv" : ""} ${shown ? "in" : ""}`.trim();
+  return (
+    <Tag ref={ref} className={cls} style={{ "--dl": `${Math.min(delay, 0.6)}s` } as React.CSSProperties}>
+      {children}
+    </Tag>
+  );
+}
+```
+
+### 2.5 `src/components/motion/HeroGlow.tsx`
+
+Place inside a hero element that has `position: relative`.
+
+```tsx
+import { useEffect, useRef } from "react";
+
+export default function HeroGlow() {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const el = ref.current!;
+    const hero = el.parentElement!;
+    const move = (e: PointerEvent) => {
+      const r = hero.getBoundingClientRect();
+      el.style.setProperty("--gx", `${e.clientX - r.left}px`);
+      el.style.setProperty("--gy", `${e.clientY - r.top}px`);
+    };
+    hero.addEventListener("pointermove", move);
+    return () => hero.removeEventListener("pointermove", move);
+  }, []);
+  return <div ref={ref} className="glow" aria-hidden="true" />;
+}
+```
+
+### 2.6 `src/components/motion/Marquee.tsx`
+
+```tsx
+export default function Marquee({ items }: { items: string[] }) {
+  const row = items.map((t) => (
+    <span className="mq-item" key={t}>{t}</span>
+  ));
+  return (
+    <div className="mq-wrap" aria-hidden="true">
+      <div className="mq-track">
+        {row}
+        {items.map((t) => (
+          <span className="mq-item" key={t + "-2"}>{t}</span>
+        ))}
+      </div>
+    </div>
+  );
+}
+```
+
+### 2.7 `src/components/motion/Tilt3D.tsx`
+
+```tsx
+import { useRef, type ReactNode } from "react";
+
+export default function Tilt3D({ children, className = "", max = 10 }: { children: ReactNode; className?: string; max?: number }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const ok = () =>
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+    window.matchMedia("(hover: hover)").matches;
+
+  const onMove = (e: React.PointerEvent) => {
+    if (!ok()) return;
+    const el = ref.current!;
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    el.style.setProperty("--ry", `${x * max}deg`);
+    el.style.setProperty("--rx", `${-y * max}deg`);
+    el.style.boxShadow = "0 30px 50px -24px rgba(0,0,0,.55)";
+  };
+  const onLeave = () => {
+    const el = ref.current!;
+    el.style.setProperty("--rx", "0deg");
+    el.style.setProperty("--ry", "0deg");
+    el.style.boxShadow = "";
+  };
+
+  return (
+    <div className="tilt-parent">
+      <div ref={ref} className={`tilt ${className}`} onPointerMove={onMove} onPointerLeave={onLeave}>
+        {children}
+      </div>
+    </div>
+  );
+}
+```
+
+### 2.8 `src/components/motion/ArchStack.tsx`
+
+```tsx
+import { useEffect, useRef, useState } from "react";
+
+export type Pillar = { key: string; title: string; description: string; points: string[] };
+
+export default function ArchStack({ pillars }: { pillars: Pillar[] }) {
+  const [on, setOn] = useState(0);
+  const stackRef = useRef<HTMLDivElement>(null);
+  const sceneRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const scene = sceneRef.current!;
+    const stack = stackRef.current!;
+    const move = (e: PointerEvent) => {
+      const r = scene.getBoundingClientRect();
+      stack.style.setProperty("--ry", `${((e.clientX - r.left) / r.width - 0.5) * 50}deg`);
+    };
+    scene.addEventListener("pointermove", move);
+    return () => scene.removeEventListener("pointermove", move);
+  }, []);
+
+  const p = pillars[on];
+  return (
+    <div className="grid gap-14 md:grid-cols-2 items-center">
+      <div>
+        <div role="tablist" className="flex flex-col gap-2.5">
+          {pillars.map((x, i) => (
+            <button
+              key={x.key}
+              role="tab"
+              aria-selected={on === i}
+              onClick={() => setOn(i)}
+              className={`text-left rounded-xl border px-4 py-4 font-bold transition-colors ${
+                on === i ? "border-orange-500 bg-[#12212c]" : "border-[#243845]"
+              }`}
+            >
+              {x.title}
+            </button>
+          ))}
+        </div>
+        <div aria-live="polite" className="mt-6">
+          <h3 className="text-2xl font-extrabold leading-tight mb-2">{p.title}</h3>
+          <p className="opacity-80 mb-3">{p.description}</p>
+          <ul className="list-disc pl-5 space-y-1.5">
+            {p.points.map((t) => <li key={t}>{t}</li>)}
+          </ul>
+        </div>
+      </div>
+
+      <div ref={sceneRef} className="arch-scene" aria-hidden="true">
+        <div ref={stackRef} className="arch-stack">
+          {pillars.map((x, i) => (
+            <div
+              key={x.key}
+              className="arch-slab"
+              data-on={on === i}
+              style={{ transform: `translateZ(${i * 72 + (on === i ? 44 : 0)}px)`, ["--j" as string]: i }}
+            >
+              {x.title}
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+```
+
+### 2.9 `src/components/motion/Gallery3D.tsx`
+
+Parent must be `position: relative` with a fixed height. Images should be small (about 760px wide) and served from `/public`.
+
+```tsx
+import { useEffect, useRef, useState } from "react";
+import * as THREE from "three";
+
+export type Project = { name: string; type: string; src: string };
+
+export default function Gallery3D({ projects }: { projects: Project[] }) {
+  const stageRef = useRef<HTMLDivElement>(null);
+  const goRef = useRef<(d: number) => void>(() => {});
+  const [idx, setIdx] = useState(0);
+  const [noGL, setNoGL] = useState(false);
+
+  useEffect(() => {
+    const stage = stageRef.current!;
+    const N = projects.length;
+    const STEP = (Math.PI * 2) / N;
+    const R = 4.3;
+    const RM = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    let renderer: THREE.WebGLRenderer;
+    try {
+      renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    } catch {
+      setNoGL(true);
+      return;
+    }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    stage.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 100);
+    const ring = new THREE.Group();
+    scene.add(ring);
+
+    const disposables: { dispose: () => void }[] = [];
+    const meshes: THREE.Mesh[] = [];
+
+    // Browser-window texture drawn on a canvas
+    const makeTexture = (img: HTMLImageElement) => {
+      const c = document.createElement("canvas");
+      c.width = 800; c.height = 600;
+      const x = c.getContext("2d")!;
+      x.beginPath();
+      if (x.roundRect) x.roundRect(0, 0, 800, 600, 26); else x.rect(0, 0, 800, 600);
+      x.clip();
+      x.fillStyle = "#0E1A24"; x.fillRect(0, 0, 800, 600);
+      x.fillStyle = "#1A2D3A"; x.fillRect(0, 0, 800, 46);
+      ["#F97316", "#E3B341", "#59C39A"].forEach((k, i) => {
+        x.fillStyle = k; x.beginPath(); x.arc(28 + i * 24, 23, 7, 0, 7); x.fill();
+      });
+      x.fillStyle = "#0B151D"; x.fillRect(150, 11, 500, 24);
+      const s = Math.max(800 / img.width, 554 / img.height);
+      const w = img.width * s, h = img.height * s;
+      x.drawImage(img, (800 - w) / 2, 46, w, h);
+      const t = new THREE.CanvasTexture(c);
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.anisotropy = 8;
+      return t;
+    };
+
+    const geo = new THREE.PlaneGeometry(3.4, 2.55);
+    disposables.push(geo);
+    projects.forEach((p, i) => {
+      const mat = new THREE.MeshBasicMaterial({ color: 0x14232e, transparent: true, side: THREE.DoubleSide });
+      disposables.push(mat);
+      const m = new THREE.Mesh(geo, mat);
+      const a = i * STEP;
+      m.position.set(Math.sin(a) * R, 0, Math.cos(a) * R);
+      m.rotation.y = a;
+      m.userData = { i, a };
+      ring.add(m);
+      meshes.push(m);
+      const im = new Image();
+      im.onload = () => {
+        const t = makeTexture(im);
+        disposables.push(t);
+        mat.map = t; mat.color.set(0xffffff); mat.needsUpdate = true;
+      };
+      im.src = p.src;
+    });
+
+    // Glowing floor rings
+    ([[R + 1.1, 0.5], [R - 1.2, 0.22]] as const).forEach(([r, o]) => {
+      const g = new THREE.TorusGeometry(r, 0.014, 8, 180);
+      const m = new THREE.MeshBasicMaterial({ color: 0xf97316, transparent: true, opacity: o });
+      disposables.push(g, m);
+      const f = new THREE.Mesh(g, m);
+      f.rotation.x = Math.PI / 2; f.position.y = -1.75;
+      ring.add(f);
+    });
+
+    // Particles
+    const pg = new THREE.BufferGeometry();
+    const pa: number[] = [];
+    for (let i = 0; i < 180; i++) pa.push((Math.random() - 0.5) * 22, (Math.random() - 0.5) * 10, (Math.random() - 0.5) * 16);
+    pg.setAttribute("position", new THREE.Float32BufferAttribute(pa, 3));
+    const pm = new THREE.PointsMaterial({ color: 0xf97316, size: 0.05, transparent: true, opacity: 0.6 });
+    disposables.push(pg, pm);
+    const pts = new THREE.Points(pg, pm);
+    scene.add(pts);
+
+    let px = 0, py = 0, cur = 0, tgt = 0, current = 0;
+    let drag = false, lx = 0, moved = 0, paused = false, visible = true;
+    const t0 = performance.now();
+
+    const setLabel = () => {
+      current = ((Math.round(-tgt / STEP) % N) + N) % N;
+      setIdx(current);
+    };
+    goRef.current = (d: number) => { paused = true; tgt -= d * STEP; setLabel(); };
+
+    const layout = () => {
+      const w = stage.clientWidth, h = stage.clientHeight;
+      if (!w || !h) return;
+      const wide = w > 900;
+      renderer.setSize(w, h);
+      camera.aspect = w / h;
+      camera.position.set(0, 0.4, wide ? 12 : 15.5);
+      camera.lookAt(0, 0, 0);
+      ring.position.set(wide ? 2.6 : 0, wide ? -0.3 : -2.1, 0);
+      camera.updateProjectionMatrix();
+    };
+    layout();
+    const ro = new ResizeObserver(layout);
+    ro.observe(stage);
+
+    const onDown = (e: PointerEvent) => { drag = true; lx = e.clientX; moved = 0; paused = true; };
+    const onMove = (e: PointerEvent) => {
+      const r = stage.getBoundingClientRect();
+      px = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      py = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      if (drag) { const d = e.clientX - lx; lx = e.clientX; moved += Math.abs(d); tgt += d * 0.006; }
+    };
+    const onUp = (e: PointerEvent) => {
+      if (!drag) return;
+      drag = false;
+      if (moved < 6) {
+        const r = stage.getBoundingClientRect();
+        const v = new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+        const rc = new THREE.Raycaster();
+        rc.setFromCamera(v, camera);
+        const hit = rc.intersectObjects(meshes)[0];
+        if (hit) {
+          let d = (hit.object.userData.i as number) - current;
+          if (d > N / 2) d -= N;
+          if (d < -N / 2) d += N;
+          tgt -= d * STEP;
+        }
+      }
+      tgt = Math.round(tgt / STEP) * STEP;
+      setLabel();
+    };
+    stage.addEventListener("pointerdown", onDown);
+    window.addEventListener("pointermove", onMove);
+    window.addEventListener("pointerup", onUp);
+
+    const io = new IntersectionObserver((e) => { visible = e[0].isIntersecting; });
+    io.observe(stage);
+
+    const timer = RM ? 0 : window.setInterval(() => {
+      if (!paused && visible && !document.hidden) { tgt -= STEP; setLabel(); }
+    }, 4800);
+
+    let raf = 0;
+    const loop = () => {
+      raf = requestAnimationFrame(loop);
+      if (!visible) return;
+      const now = performance.now();
+      const k = RM ? 1 : Math.min((now - t0) / 1700, 1);
+      const e = 1 - Math.pow(1 - k, 3);
+      cur += (tgt - cur) * 0.09;
+      ring.rotation.y = cur + (1 - e) * Math.PI * 1.2;
+      const rxTarget = RM ? 0 : py * 0.07 + Math.min(window.scrollY / 700, 1) * 0.28;
+      ring.rotation.x += (rxTarget - ring.rotation.x) * 0.06;
+      ring.scale.setScalar(0.45 + 0.55 * e);
+      camera.position.x += ((RM ? 0 : px * 0.7) - camera.position.x) * 0.05;
+      camera.lookAt(0, 0, 0);
+      if (!RM) {
+        pts.rotation.y += 0.0013;
+        pts.position.y = Math.sin(now / 2600) * 0.35;
+      }
+      meshes.forEach((m) => {
+        const f = Math.cos(m.userData.a + ring.rotation.y);
+        m.scale.setScalar(0.8 + 0.2 * Math.max(0, f));
+        (m.material as THREE.MeshBasicMaterial).opacity = 0.3 + 0.7 * ((f + 1) / 2);
+        m.position.y = RM ? 0 : Math.sin(now / 950 + m.userData.i * 1.4) * 0.13;
+      });
+      renderer.render(scene, camera);
+    };
+    loop();
+
+    return () => {
+      cancelAnimationFrame(raf);
+      if (timer) clearInterval(timer);
+      ro.disconnect();
+      io.disconnect();
+      stage.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("pointerup", onUp);
+      disposables.forEach((d) => d.dispose());
+      renderer.dispose();
+      renderer.domElement.remove();
+    };
+  }, [projects]);
+
+  if (noGL) {
+    return (
+      <div className="absolute inset-0 flex gap-4 overflow-x-auto p-6 items-center">
+        {projects.map((p) => (
+          <img key={p.name} src={p.src} alt={p.name} className="h-64 rounded-xl" loading="lazy" />
+        ))}
+      </div>
+    );
+  }
+
+  return (
+    <>
+      <div
+        ref={stageRef}
+        className="g3d-stage"
+        tabIndex={0}
+        role="group"
+        aria-label="3D gallery of Shopify store projects. Drag or use the arrow keys to rotate."
+        onKeyDown={(e) => {
+          if (e.key === "ArrowRight") goRef.current(1);
+          if (e.key === "ArrowLeft") goRef.current(-1);
+        }}
+      />
+      <div className="absolute inset-x-0 bottom-6 z-[3] pointer-events-none">
+        <div className="mx-auto max-w-[1180px] px-6 flex justify-center md:justify-end">
+          <div
+            className="pointer-events-auto flex items-center gap-4 rounded-2xl border border-[#243845] bg-[#0B151D]/80 backdrop-blur py-3 pl-5 pr-3.5 text-[#E8EFEC]"
+            aria-live="polite"
+          >
+            <button aria-label="Previous project" onClick={() => goRef.current(-1)}
+              className="size-11 rounded-lg border border-[#2D4452] bg-[#14232E] text-xl hover:border-orange-500">&#8249;</button>
+            <div>
+              <b className="block text-lg font-extrabold">{projects[idx].name}</b>
+              <span className="text-sm text-[#9FB0B5]">{projects[idx].type}</span>
+            </div>
+            <button aria-label="Next project" onClick={() => goRef.current(1)}
+              className="size-11 rounded-lg border border-[#2D4452] bg-[#14232E] text-xl hover:border-orange-500">&#8250;</button>
+          </div>
+        </div>
+      </div>
+    </>
+  );
+}
+```
+
+### 2.10 Wiring example for the Home hero
+
+```tsx
+import { lazy, Suspense } from "react";
+import HeroGlow from "../components/motion/HeroGlow";
+import Marquee from "../components/motion/Marquee";
+import Reveal from "../components/motion/Reveal";
+const Gallery3D = lazy(() => import("../components/motion/Gallery3D"));
+
+const projects = [
+  { name: "Lumiere Skin", type: "Beauty and luxury skincare", src: "/portfolio/lumiere-card.webp" },
+  { name: "Momento", type: "Fashion and streetwear", src: "/portfolio/momento-card.webp" },
+  { name: "Pupp’s", type: "Pets and care", src: "/portfolio/pupps-card.webp" },
+  { name: "Ofino", type: "Beauty and skincare", src: "/portfolio/ofino-card.webp" },
+  { name: "Streetwear store", type: "Unisex streetwear", src: "/portfolio/store1-card.webp" },
+];
+
+// inside the hero section (className="relative min-h-[640px] overflow-hidden bg-[#0B151D]")
+<HeroGlow />
+<Suspense fallback={null}><Gallery3D projects={projects} /></Suspense>
+<div className="relative z-[2] max-w-[1180px] mx-auto px-6 pt-24 pointer-events-none">
+  <h1 className="hero-in pointer-events-auto" style={{ "--i": 1 } as React.CSSProperties}>…</h1>
+  <p  className="hero-in pointer-events-auto" style={{ "--i": 2 } as React.CSSProperties}>…</p>
+  <div className="hero-in pointer-events-auto" style={{ "--i": 3 } as React.CSSProperties}>…buttons with className="btn-shine"…</div>
+</div>
+```
+
+The `*-card.webp` files are the top of each full-page screenshot in `public/portfolio`, cropped to about 760 x 500 pixels. Crop them once (for example with `sharp`) so the 3D cards load fast.
+
+### 2.11 Mount once in the app layout
+
+```tsx
+import ScrollProgress from "./components/motion/ScrollProgress";
+// inside your layout / App component:
+<ScrollProgress />
+```
+
+And in `src/main.tsx`:
+
+```tsx
+import "./styles/motion.css";
+```
+
+---
+
+## PART 3. Full-site rollout and removal of the old motion code
+
+Paste this as a second message to AI Studio, after Part 1 and the Part 2 files exist in the project. It replaces the old 3D and animation components page by page, then deletes them.
+
+```
+Now roll the new motion system out across the WHOLE site and remove the old motion and 3D code. Work in this exact order and stop to report if any step fails.
+
+STEP 1. Work on a new git branch (for example "motion-redesign") so I can test the Vercel preview URL before promoting anything. Do not touch main.
+
+STEP 2. Replace old components with the new ones, page by page. Keep all text, headings, links, SEO tags and data exactly as they are.
+- src/pages/Home.tsx
+  - Shopify3DEngine -> Gallery3D in the hero (lazy loaded) plus ArchStack for the three pillars.
+  - TiltCard -> Tilt3D.
+  - ScrollReveal -> Reveal.
+  - Keep WordRotator and IntersectionBoundary, they are not 3D.
+- src/pages/Services.tsx: Services3DArchitecture -> ArchStack, using the same data from src/data/serviceArchitecture.ts.
+- src/pages/ShopifySeoSprint.tsx: SeoSprint3DScanner -> ArchStack. Read the scanner file first and map its existing checks or stages into the pillars array (title, description, points). Keep every word of its content.
+- src/pages/About.tsx: About3DGlobe -> the founder photo at /about/sheun-founder.webp inside <Tilt3D>, with the same About text in <Reveal> blocks. No 3D canvas on this page.
+- src/pages/Apply.tsx, Contact.tsx, Portfolio.tsx: ScrollReveal -> Reveal. On Portfolio, wrap each project card in <Tilt3D>.
+- ServiceDetail.tsx, CategoryOverview.tsx, ShopifyMigration.tsx: keep ServiceVisualMockup unless it imports three. Wrap the section headings, cards, steps and FAQ rows in <Reveal delay={index * 0.08}>.
+- All other pages (every blog and guide page, Seasonal2027Guide, BestDropshippingApps, FashionDropshippingGuide, ShopifyAudit, ShopifySettingsGuide, ShopifySEOGuide, ShopifySpeedOptimization, ConversionKillers, LeveragingShopifyMarkets, WooCommerceToShopifyMigration, Calculator, TermsOfService, PrivacyPolicy, Blog, BlogPost): add <Reveal> around section headings and card grids only. No 3D on these pages.
+- The automation sub-site (src/automation/*): add Reveal and Marquee only. Do not add Gallery3D. Keep AutomationWorkflowHeroVisual as it is.
+- Mount <ScrollProgress/> once in the shared layout (PageWrapper or App) so it shows on every page. Give primary buttons site-wide the class "btn-shine".
+
+STEP 3. After each page, run "npm run lint" (tsc --noEmit). Fix errors before moving on.
+
+STEP 4. Delete the old code ONLY after a search shows zero remaining imports of it:
+- src/components/ThreeScene.tsx (currently not imported anywhere)
+- src/components/Services3DArchitecture.tsx
+- src/components/Shopify3DEngine.tsx
+- src/components/SeoSprint3DScanner.tsx
+- src/components/About3DGlobe.tsx
+- src/components/ScrollReveal.tsx
+- src/components/TiltCard.tsx
+- src/lib/threeUtils.ts
+For each file, grep the whole src folder for its name first and show me the result. If anything still imports it, replace that import and then delete.
+
+STEP 5. Do NOT remove or upgrade: three, framer-motion (the navbar, page wrapper, modals and chatbot still use it), react-router-dom, any SEO, prerender or sitemap script, or any data file in src/data.
+
+STEP 6. Run "npm run build". Confirm the prerendered HTML for /, /services, /about, /portfolio and /shopify-seo-sprint still contains the full text content. Then give me a list of every file created, changed and deleted, and the before and after JS bundle size of the home page.
+```
+
+### Notes on what this covers
+
+- The new system works site-wide: Reveal, ScrollProgress, Marquee, Tilt3D and button shine can go on any page. Only the home page gets the 3D store ring, so the other pages stay light and fast.
+- Old code that gets removed: the 3D components on Home, Services, SEO Sprint and About, plus the old reveal and tilt helpers. One unused file (`ThreeScene.tsx`) is also deleted.
+- Kept on purpose: `framer-motion` stays because your navbar, page transitions, modals and chatbot use it.
+- Test on the Vercel preview URL from the new branch first, then promote it, the same way you did with the Oct 31 build.

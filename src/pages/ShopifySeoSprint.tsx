@@ -28,10 +28,37 @@ import {
   Send,
   X
 } from "lucide-react";
-import { Helmet } from "react-helmet-async";
 import PageWrapper from "../components/PageWrapper";
-import SeoSprint3DScanner from "../components/SeoSprint3DScanner";
+import ArchStack, { type Pillar } from "../components/motion/ArchStack";
+import Reveal from "../components/motion/Reveal";
 import { submitWeb3Form, isValidEmail, isLikelyValidUrl, trackFormConversion } from "../lib/formSubmit";
+
+const seoSprintPillars: Pillar[] = [
+  {
+    key: "crawl",
+    title: "Google Crawl Efficiency",
+    description: "Zero crawl budget wasted on duplicate paginated collection filters or broken variants.",
+    points: ["Metric benchmark: 100%", "Diagnostic status: Clean Traversal"]
+  },
+  {
+    key: "schema",
+    title: "JSON-LD Schema Graph",
+    description: "Validated Product, AggregateRating, BreadcrumbList, and Organization structured data.",
+    points: ["Schema coverage: 12 Types", "Rich Snippets Active across search results"]
+  },
+  {
+    key: "canonicals",
+    title: "Self-Referencing Canonicals",
+    description: "Strict canonical synchronization across all collection and product URLs.",
+    points: ["Audit state: Verified", "Duplicate control: No Duplicate Flags"]
+  },
+  {
+    key: "lcp",
+    title: "Speed Index (LCP)",
+    description: "Lossless AVIF/WebP image compression and critical CSS delivery.",
+    points: ["Target load speed: < 1.2s", "Viewport profile: Mobile Optimized"]
+  }
+];
 
 interface FaqItem {
   q: string;
@@ -364,7 +391,7 @@ export default function ShopifySeoSprint() {
               <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
                 <a
                   href="#book-sprint"
-                  className="w-full sm:w-auto px-8 py-5 rounded-2xl bg-gradient-to-r from-[#C2410C] via-[#A21CAF] to-[#6D28D9] text-white font-semibold text-lg hover:opacity-95 hover:scale-105 shadow-[0_10px_30px_-10px_rgba(162,28,175,0.5)] transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-3 group"
+                  className="btn-shine w-full sm:w-auto px-8 py-5 rounded-2xl bg-gradient-to-r from-[#C2410C] via-[#A21CAF] to-[#6D28D9] text-white font-semibold text-lg hover:opacity-95 hover:scale-105 shadow-[0_10px_30px_-10px_rgba(162,28,175,0.5)] transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-3 group"
                 >
                   <span>Get My Free Shopify SEO Audit</span>
                   <ArrowRight size={20} className="transform group-hover:translate-x-1 transition-transform" />
@@ -553,7 +580,7 @@ export default function ShopifySeoSprint() {
       {/* SECTION 3: THE PROBLEMS */}
       <section className="py-24 bg-[#FFFFFF] dark:bg-navy">
         <div className="container mx-auto px-6 max-w-7xl">
-          <div className="max-w-3xl mx-auto text-center mb-16 space-y-4">
+          <Reveal className="max-w-3xl mx-auto text-center mb-16 space-y-4">
             <h2 className="text-xs font-bold uppercase tracking-widest text-[#C2410C] dark:text-[#FF8A70]">The Silent Store Killer</h2>
             <h3 className="text-3xl sm:text-5xl font-bold text-[#0F172A] dark:text-white tracking-tight font-sans">
               Why Your Shopify Store Is Losing Sales Every Single Day
@@ -561,36 +588,30 @@ export default function ShopifySeoSprint() {
             <p className="text-lg text-[#475569] dark:text-white/70 leading-relaxed">
               You invested thousands designing a gorgeous Shopify theme and sourcing winning products. Yet active searchers with credit cards in hand are buying from competitors.
             </p>
-          </div>
+          </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {problemCards.map((card, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: idx * 0.15 }}
-                whileHover={{ y: -8, transition: { duration: 0.2 } }}
-                className="p-8 rounded-3xl bg-[#F8FAFC] dark:bg-white/5 border border-[#E2E8F0] dark:border-white/10 shadow-sm hover:shadow-xl hover:border-[#D946EF]/40 transition-all flex flex-col justify-between group relative overflow-hidden"
-              >
-                <div className="absolute top-0 right-0 w-32 h-32 bg-[#FF6B4A]/5 rounded-full blur-2xl group-hover:bg-[#D946EF]/10 transition-colors"></div>
-                
-                <div className="space-y-6 relative z-10">
-                  <div className="w-14 h-14 rounded-2xl bg-[#FFFFFF] dark:bg-white/10 border border-[#E2E8F0] dark:border-white/10 shadow-md flex items-center justify-center text-[#0F172A] dark:text-white group-hover:bg-gradient-to-r group-hover:from-[#FF6B4A] group-hover:to-[#D946EF] group-hover:text-white transition-all duration-300">
-                    <card.icon size={28} />
+              <Reveal key={idx} delay={idx * 0.08} className="flex">
+                <div className="w-full p-8 rounded-3xl bg-[#F8FAFC] dark:bg-white/5 border border-[#E2E8F0] dark:border-white/10 shadow-sm hover:shadow-xl hover:border-[#D946EF]/40 hover:-translate-y-1.5 transition-all flex flex-col justify-between group relative overflow-hidden">
+                  <div className="absolute top-0 right-0 w-32 h-32 bg-[#FF6B4A]/5 rounded-full blur-2xl group-hover:bg-[#D946EF]/10 transition-colors"></div>
+                  
+                  <div className="space-y-6 relative z-10">
+                    <div className="w-14 h-14 rounded-2xl bg-[#FFFFFF] dark:bg-white/10 border border-[#E2E8F0] dark:border-white/10 shadow-md flex items-center justify-center text-[#0F172A] dark:text-white group-hover:bg-gradient-to-r group-hover:from-[#FF6B4A] group-hover:to-[#D946EF] group-hover:text-white transition-all duration-300">
+                      <card.icon size={28} />
+                    </div>
+
+                    <h4 className="text-2xl font-bold text-[#0F172A] dark:text-white font-sans">{card.title}</h4>
+                    
+                    <p className="text-[#475569] dark:text-white/70 leading-relaxed text-base">{card.desc}</p>
                   </div>
 
-                  <h4 className="text-2xl font-bold text-[#0F172A] dark:text-white font-sans">{card.title}</h4>
-                  
-                  <p className="text-[#475569] dark:text-white/70 leading-relaxed text-base">{card.desc}</p>
+                  <div className="pt-8 mt-8 border-t border-[#E2E8F0] dark:border-white/10 flex items-baseline justify-between relative z-10">
+                    <span className="text-sm text-[#475569] dark:text-white/60">{card.statLabel}</span>
+                    <span className="text-lg font-bold text-[#0F172A] dark:text-white font-mono group-hover:text-[#FF6B4A] transition-colors">{card.stat}</span>
+                  </div>
                 </div>
-
-                <div className="pt-8 mt-8 border-t border-[#E2E8F0] dark:border-white/10 flex items-baseline justify-between relative z-10">
-                  <span className="text-sm text-[#475569] dark:text-white/60">{card.statLabel}</span>
-                  <span className="text-lg font-bold text-[#0F172A] dark:text-white font-mono group-hover:text-[#FF6B4A] transition-colors">{card.stat}</span>
-                </div>
-              </motion.div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -599,7 +620,7 @@ export default function ShopifySeoSprint() {
       {/* SECTION 4: WHY MOST SHOPIFY STORES DON'T RANK */}
       <section className="py-24 bg-[#F8FAFC] dark:bg-navy border-y border-[#E2E8F0] dark:border-white/10">
         <div className="container mx-auto px-6 max-w-7xl">
-          <div className="max-w-3xl mx-auto text-center mb-16 space-y-4">
+          <Reveal className="max-w-3xl mx-auto text-center mb-16 space-y-4">
             <h2 className="text-xs font-bold uppercase tracking-widest text-[#A21CAF] dark:text-[#E879F9]">Platform Structural Roadblocks</h2>
             <h3 className="text-3xl sm:text-5xl font-bold text-[#0F172A] dark:text-white tracking-tight font-sans">
               Why Most Shopify Stores Fail to Rank on Google
@@ -607,27 +628,25 @@ export default function ShopifySeoSprint() {
             <p className="text-lg text-[#475569] dark:text-white/70">
               Out of the box, Shopify introduces severe technical SEO vulnerabilities. If these structural flaws aren't repaired in your theme code, Google actively penalizes your rankings.
             </p>
-          </div>
+          </Reveal>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {flawsList.map((flaw, idx) => (
-              <motion.div
-                key={idx}
-                whileHover={{ scale: 1.02 }}
-                className="p-8 rounded-3xl bg-[#FFFFFF] dark:bg-white/5 border border-[#E2E8F0] dark:border-white/10 shadow-sm flex items-start gap-5 transition-all"
-              >
-                <div className="p-3.5 rounded-2xl bg-[#F8FAFC] dark:bg-white/10 border border-[#E2E8F0] dark:border-white/10 text-[#6D28D9] shrink-0 mt-1">
-                  <flaw.icon size={24} />
+              <Reveal key={idx} delay={idx * 0.08} className="flex">
+                <div className="w-full p-8 rounded-3xl bg-[#FFFFFF] dark:bg-white/5 border border-[#E2E8F0] dark:border-white/10 shadow-sm flex items-start gap-5 hover:-translate-y-1 transition-all">
+                  <div className="p-3.5 rounded-2xl bg-[#F8FAFC] dark:bg-white/10 border border-[#E2E8F0] dark:border-white/10 text-[#6D28D9] shrink-0 mt-1">
+                    <flaw.icon size={24} />
+                  </div>
+                  <div className="space-y-2">
+                    <h4 className="text-lg font-bold text-[#0F172A] dark:text-white font-sans">{flaw.title}</h4>
+                    <p className="text-sm text-[#475569] dark:text-white/70 leading-relaxed">{flaw.desc}</p>
+                  </div>
                 </div>
-                <div className="space-y-2">
-                  <h4 className="text-lg font-bold text-[#0F172A] dark:text-white font-sans">{flaw.title}</h4>
-                  <p className="text-sm text-[#475569] dark:text-white/70 leading-relaxed">{flaw.desc}</p>
-                </div>
-              </motion.div>
+              </Reveal>
             ))}
           </div>
 
-          <div className="mt-16 p-8 rounded-3xl bg-[#FFFFFF] dark:bg-white/5 border border-[#E2E8F0] dark:border-white/10 max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 shadow-md relative overflow-hidden">
+          <Reveal className="mt-16 p-8 rounded-3xl bg-[#FFFFFF] dark:bg-white/5 border border-[#E2E8F0] dark:border-white/10 max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-6 shadow-md relative overflow-hidden">
             {/* Subtle Pool Wall Top Rim */}
             <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#FF6B4A] via-[#D946EF] to-[#6D28D9]" />
 
@@ -642,11 +661,11 @@ export default function ShopifySeoSprint() {
             </div>
             <a
               href="#book-sprint"
-              className="px-6 py-3.5 rounded-xl bg-[#0F172A] text-white font-semibold hover:bg-gradient-to-r hover:from-[#FF6B4A] hover:via-[#D946EF] hover:to-[#6D28D9] transition-all shrink-0 whitespace-nowrap shadow-md"
+              className="btn-shine px-6 py-3.5 rounded-xl bg-[#0F172A] text-white font-semibold hover:bg-gradient-to-r hover:from-[#FF6B4A] hover:via-[#D946EF] hover:to-[#6D28D9] transition-all shrink-0 whitespace-nowrap shadow-md"
             >
               Claim Sprint Slot ($250)
             </a>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -739,8 +758,30 @@ export default function ShopifySeoSprint() {
         </div>
       </section>
 
-      {/* SECTION 5B: 3D TECHNICAL CRAWL SCANNER */}
-      <SeoSprint3DScanner />
+      {/* SECTION 5B: TECHNICAL CRAWL ARCHITECTURE STACK */}
+      <section
+        className="py-20 md:py-28 bg-[#08090B] text-white border-b border-white/10 relative overflow-hidden"
+        aria-label="Technical SEO Crawl Diagnostic Architecture"
+      >
+        <div className="container mx-auto px-6 max-w-7xl space-y-12">
+          <Reveal className="max-w-3xl space-y-4">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs font-bold uppercase tracking-wider text-[#FF6B4A]">
+              Real-Time Crawl Simulation
+            </div>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-white leading-[1.15]">
+              How Googlebot Inspects <br />
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF6B4A] via-[#D946EF] to-[#8B5CF6]">
+                Your Shopify Store
+              </span>
+            </h2>
+            <p className="text-white/70 text-base leading-relaxed">
+              When search crawlers visit your store, they navigate thousands of variant URLs and collection tags. The 48-Hour Sprint removes crawl obstacles so only revenue-generating pages are indexed.
+            </p>
+          </Reveal>
+
+          <ArchStack darkSurface pillars={seoSprintPillars} />
+        </div>
+      </section>
 
       {/* SECTION 6: EVERYTHING INCLUDED */}
       <section id="included" className="py-24 bg-[#F8FAFC] dark:bg-navy border-t border-[#E2E8F0] dark:border-white/10 relative">
@@ -748,7 +789,7 @@ export default function ShopifySeoSprint() {
         <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#FF6B4A] via-[#D946EF] to-[#6D28D9]" />
 
         <div className="container mx-auto px-6 max-w-7xl">
-          <div className="max-w-3xl mx-auto text-center mb-20 space-y-4">
+          <Reveal className="max-w-3xl mx-auto text-center mb-20 space-y-4">
             <h2 className="text-xs font-bold uppercase tracking-widest text-[#C2410C] dark:text-[#FF8A70]">Complete Deliverables Grid</h2>
             <h3 className="text-3xl sm:text-5xl font-bold text-[#0F172A] dark:text-white tracking-tight font-sans">
               Everything Included in Your $250 Sprint
@@ -756,33 +797,27 @@ export default function ShopifySeoSprint() {
             <p className="text-lg text-[#475569] dark:text-white/70">
               No guesswork. When you book your sprint, I execute all 12 of these core deliverables directly inside your Shopify store.
             </p>
-          </div>
+          </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 sm:grid-cols-2 gap-8">
             {deliverables.map((item, idx) => (
-              <motion.div
-                key={idx}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.4, delay: idx * 0.05 }}
-                whileHover={{ y: -6, transition: { duration: 0.2 } }}
-                className="p-8 rounded-3xl bg-[#FFFFFF] dark:bg-white/5 border border-[#E2E8F0] dark:border-white/10 shadow-sm hover:shadow-xl hover:border-[#D946EF]/40 transition-all flex flex-col justify-between group"
-              >
-                <div className="space-y-4">
-                  <div className="w-12 h-12 rounded-2xl bg-[#F8FAFC] dark:bg-white/10 border border-[#E2E8F0] dark:border-white/10 flex items-center justify-center text-[#A21CAF] dark:text-[#E879F9] group-hover:bg-gradient-to-r group-hover:from-[#C2410C] group-hover:to-[#A21CAF] group-hover:text-white transition-all duration-300">
-                    <item.icon size={24} />
+              <Reveal key={idx} delay={(idx % 3) * 0.08} className="flex">
+                <div className="w-full p-8 rounded-3xl bg-[#FFFFFF] dark:bg-white/5 border border-[#E2E8F0] dark:border-white/10 shadow-sm hover:shadow-xl hover:border-[#D946EF]/40 hover:-translate-y-1 transition-all flex flex-col justify-between group">
+                  <div className="space-y-4">
+                    <div className="w-12 h-12 rounded-2xl bg-[#F8FAFC] dark:bg-white/10 border border-[#E2E8F0] dark:border-white/10 flex items-center justify-center text-[#A21CAF] dark:text-[#E879F9] group-hover:bg-gradient-to-r group-hover:from-[#C2410C] group-hover:to-[#A21CAF] group-hover:text-white transition-all duration-300">
+                      <item.icon size={24} />
+                    </div>
+
+                    <h4 className="text-xl font-bold text-[#0F172A] dark:text-white font-sans">{item.title}</h4>
+                    
+                    <p className="text-sm text-[#475569] dark:text-white/70 leading-relaxed">{item.desc}</p>
                   </div>
 
-                  <h4 className="text-xl font-bold text-[#0F172A] dark:text-white font-sans">{item.title}</h4>
-                  
-                  <p className="text-sm text-[#475569] dark:text-white/70 leading-relaxed">{item.desc}</p>
+                  <div className="pt-6 mt-6 border-t border-[#E2E8F0] dark:border-white/10 flex items-center gap-2 text-xs font-semibold text-[#C2410C] dark:text-[#FF8A70]">
+                    <CheckCircle2 size={16} /> Included in 48-Hr Sprint
+                  </div>
                 </div>
-
-                <div className="pt-6 mt-6 border-t border-[#E2E8F0] dark:border-white/10 flex items-center gap-2 text-xs font-semibold text-[#C2410C] dark:text-[#FF8A70]">
-                  <CheckCircle2 size={16} /> Included in 48-Hr Sprint
-                </div>
-              </motion.div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -791,7 +826,7 @@ export default function ShopifySeoSprint() {
       {/* SECTION 7: MY PROCESS */}
       <section className="py-24 bg-[#FFFFFF] dark:bg-navy">
         <div className="container mx-auto px-6 max-w-7xl">
-          <div className="max-w-3xl mx-auto text-center mb-20 space-y-4">
+          <Reveal className="max-w-3xl mx-auto text-center mb-20 space-y-4">
             <h2 className="text-xs font-bold uppercase tracking-widest text-[#C2410C] dark:text-[#FF8A70]">Seamless Execution</h2>
             <h3 className="text-3xl sm:text-5xl font-bold text-[#0F172A] dark:text-white tracking-tight font-sans">
               Our 48-Hour Implementation Timeline
@@ -799,36 +834,34 @@ export default function ShopifySeoSprint() {
             <p className="text-lg text-[#475569] dark:text-white/70">
               I designed the Sheun Hub workflow to require almost zero friction from you. Here is how your store transforms step-by-step:
             </p>
-          </div>
+          </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
             {/* Connecting Timeline Line for Desktop */}
             <div className="hidden md:block absolute top-1/2 left-0 right-0 h-1 bg-[#E2E8F0] dark:bg-white/10 -z-0 transform -translate-y-12"></div>
 
             {processSteps.map((proc, idx) => (
-              <motion.div
-                key={idx}
-                whileHover={{ y: -5 }}
-                className="p-8 rounded-3xl bg-[#F8FAFC] dark:bg-white/5 border border-[#E2E8F0] dark:border-white/10 shadow-sm relative z-10 flex flex-col justify-between space-y-6"
-              >
-                <div>
-                  <div className="flex items-center justify-between mb-6">
-                    <span className="text-4xl font-extrabold font-mono text-transparent bg-clip-text bg-gradient-to-r from-[#FF6B4A] to-[#D946EF]">{proc.step}</span>
-                    <span className="px-3 py-1 rounded-full bg-[#FFFFFF] dark:bg-white/10 border border-[#E2E8F0] dark:border-white/10 text-[10px] font-bold text-[#0F172A] dark:text-white uppercase tracking-wider">
-                      {proc.tag}
-                    </span>
+              <Reveal key={idx} delay={idx * 0.08} className="flex relative z-10">
+                <div className="w-full p-8 rounded-3xl bg-[#F8FAFC] dark:bg-white/5 border border-[#E2E8F0] dark:border-white/10 shadow-sm hover:-translate-y-1 transition-all flex flex-col justify-between space-y-6">
+                  <div>
+                    <div className="flex items-center justify-between mb-6">
+                      <span className="text-4xl font-extrabold font-mono text-transparent bg-clip-text bg-gradient-to-r from-[#FF6B4A] to-[#D946EF]">{proc.step}</span>
+                      <span className="px-3 py-1 rounded-full bg-[#FFFFFF] dark:bg-white/10 border border-[#E2E8F0] dark:border-white/10 text-[10px] font-bold text-[#0F172A] dark:text-white uppercase tracking-wider">
+                        {proc.tag}
+                      </span>
+                    </div>
+
+                    <h4 className="text-xl font-bold text-[#0F172A] dark:text-white mb-3 font-sans">{proc.title}</h4>
+                    <p className="text-sm text-[#475569] dark:text-white/70 leading-relaxed">{proc.desc}</p>
                   </div>
 
-                  <h4 className="text-xl font-bold text-[#0F172A] dark:text-white mb-3 font-sans">{proc.title}</h4>
-                  <p className="text-sm text-[#475569] dark:text-white/70 leading-relaxed">{proc.desc}</p>
+                  {idx < 3 && (
+                    <div className="md:hidden flex justify-center pt-2">
+                      <ChevronDown size={24} className="text-[#D946EF] animate-bounce" />
+                    </div>
+                  )}
                 </div>
-
-                {idx < 3 && (
-                  <div className="md:hidden flex justify-center pt-2">
-                    <ChevronDown size={24} className="text-[#D946EF] animate-bounce" />
-                  </div>
-                )}
-              </motion.div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -1002,35 +1035,35 @@ export default function ShopifySeoSprint() {
 
           <div className="space-y-4">
             {faqs.map((faq, idx) => (
-              <div 
-                key={idx}
-                className="rounded-2xl border border-[#E2E8F0] dark:border-white/10 bg-[#F8FAFC] dark:bg-white/5 overflow-hidden transition-all"
-              >
-                <button
-                  onClick={() => toggleFaq(idx)}
-                  className="w-full p-6 text-left flex items-center justify-between font-bold text-[#0F172A] dark:text-white text-lg hover:text-[#FF6B4A] transition-colors"
-                >
-                  <span className="pr-4 font-sans">{faq.q}</span>
-                  <ChevronDown 
-                    size={20} 
-                    className={`shrink-0 text-[#475569] dark:text-white/60 transition-transform duration-300 ${openFaq === idx ? "transform rotate-180 text-[#D946EF]" : ""}`} 
-                  />
-                </button>
+              <Reveal key={idx} delay={idx * 0.08}>
+                <div className="rounded-2xl border border-[#E2E8F0] dark:border-white/10 bg-[#F8FAFC] dark:bg-white/5 overflow-hidden transition-all">
+                  <button
+                    type="button"
+                    onClick={() => toggleFaq(idx)}
+                    className="w-full p-6 text-left flex items-center justify-between font-bold text-[#0F172A] dark:text-white text-lg hover:text-[#FF6B4A] transition-colors cursor-pointer"
+                  >
+                    <span className="pr-4 font-sans">{faq.q}</span>
+                    <ChevronDown 
+                      size={20} 
+                      className={`shrink-0 text-[#475569] dark:text-white/60 transition-transform duration-300 ${openFaq === idx ? "transform rotate-180 text-[#D946EF]" : ""}`} 
+                    />
+                  </button>
 
-                <AnimatePresence>
-                  {openFaq === idx && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.3 }}
-                      className="px-6 pb-6 text-[#475569] dark:text-white/70 leading-relaxed text-sm sm:text-base border-t border-[#E2E8F0] dark:border-white/10 pt-4 bg-[#FFFFFF] dark:bg-navy-light"
-                    >
-                      {faq.a}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
+                  <AnimatePresence>
+                    {openFaq === idx && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.3 }}
+                        className="px-6 pb-6 text-[#475569] dark:text-white/70 leading-relaxed text-sm sm:text-base border-t border-[#E2E8F0] dark:border-white/10 pt-4 bg-[#FFFFFF] dark:bg-navy-light"
+                      >
+                        {faq.a}
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -1198,7 +1231,7 @@ export default function ShopifySeoSprint() {
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full py-4 rounded-xl bg-gradient-to-r from-[#C2410C] via-[#A21CAF] to-[#6D28D9] text-white font-bold text-base hover:opacity-95 shadow-lg shadow-[#A21CAF]/30 transition-all flex items-center justify-center gap-2 group disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+                      className="btn-shine w-full py-4 rounded-xl bg-gradient-to-r from-[#C2410C] via-[#A21CAF] to-[#6D28D9] text-white font-bold text-base hover:opacity-95 shadow-lg shadow-[#A21CAF]/30 transition-all flex items-center justify-center gap-2 group disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
                     >
                       <span>{isSubmitting ? "Booking Your Review..." : "Book Free SEO Review ($250 Sprint)"}</span>
                       <Send size={18} className={`transform transition-transform ${isSubmitting ? "animate-pulse" : "group-hover:translate-x-1"}`} />

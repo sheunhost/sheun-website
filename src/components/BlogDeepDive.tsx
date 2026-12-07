@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
 import { Info, HelpCircle, ArrowRight, Quote } from "lucide-react";
+import Reveal from "./motion/Reveal";
 
 export function PullQuote({ children }: { children: ReactNode }) {
   return (
@@ -33,16 +34,20 @@ export function CalloutBox({ title, children }: { title: string, children: React
 export function FAQSection({ faqs }: { faqs: { q: string; a: string }[] }) {
   return (
     <div className="mt-20 pt-16 border-t border-navy/10 dark:border-white/10">
-      <h3 className="text-3xl font-bold text-navy dark:text-white mb-10 font-sans">Frequently Asked Questions</h3>
+      <Reveal>
+        <h3 className="text-3xl font-bold text-navy dark:text-white mb-10 font-sans">Frequently Asked Questions</h3>
+      </Reveal>
       <div className="space-y-6">
         {faqs.map((faq, i) => (
-          <div key={i} className="bg-white dark:bg-navy p-6 rounded-2xl border border-navy/10 dark:border-white/10 premium-shadow">
-            <h4 className="text-lg font-bold text-navy dark:text-white flex items-start gap-3 mb-3">
-              <HelpCircle className="text-[#6D28D9] dark:text-[#A78BFA] shrink-0 mt-1" size={20} />
-              {faq.q}
-            </h4>
-            <p className="text-[#475569] dark:text-white/80 ml-8 mb-0">{faq.a}</p>
-          </div>
+          <Reveal key={i} delay={i * 0.08}>
+            <div className="bg-white dark:bg-navy p-6 rounded-2xl border border-navy/10 dark:border-white/10 premium-shadow">
+              <h4 className="text-lg font-bold text-navy dark:text-white flex items-start gap-3 mb-3">
+                <HelpCircle className="text-[#6D28D9] dark:text-[#A78BFA] shrink-0 mt-1" size={20} />
+                {faq.q}
+              </h4>
+              <p className="text-[#475569] dark:text-white/80 ml-8 mb-0">{faq.a}</p>
+            </div>
+          </Reveal>
         ))}
       </div>
     </div>

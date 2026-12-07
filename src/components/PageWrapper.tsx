@@ -1,4 +1,4 @@
-import { motion, useScroll, useSpring } from "framer-motion";
+import { motion } from "framer-motion";
 import { ReactNode } from "react";
 import { SEO } from "./SEO";
 import { useLocation } from "react-router-dom";
@@ -42,8 +42,6 @@ export default function PageWrapper({
   breadcrumbs
 }: PageWrapperProps) {
   const location = useLocation();
-  const { scrollYProgress } = useScroll();
-  const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: 0.001 });
   
   // If title is explicitly provided, use it. Otherwise, fallback to the default global title.
   const fullTitle = title ? title : "Shopify Migration, Development & Support | Sheun Hub";
@@ -156,7 +154,6 @@ export default function PageWrapper({
     >
       
       {children}
-      <motion.div className="fixed top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#6D28D9] via-[#8B5CF6] to-[#C026D3] origin-left z-[100]" style={{ scaleX }} />
     </motion.main>
     </>
   );

@@ -1,9 +1,9 @@
 import { motion } from "framer-motion";
 import { CheckCircle2, Award, GraduationCap, Star, MapPin, Globe, ArrowRight, Code2, Rocket, Zap, Layout, MessageSquare, Mail, Users, Cpu, Sparkles, Bot, ShieldCheck } from "lucide-react";
 import PageWrapper from "../components/PageWrapper";
-import { Link, useNavigate } from "react-router-dom";
-import ScrollReveal from "../components/ScrollReveal";
-import About3DGlobe from "../components/About3DGlobe";
+import { Link } from "react-router-dom";
+import Reveal from "../components/motion/Reveal";
+import Tilt3D from "../components/motion/Tilt3D";
 import { LinkedInIcon, UpworkIcon, GmailIcon } from "../components/icons/SocialIcons";
 
 const timeline = [
@@ -26,7 +26,6 @@ const tags = [
 ];
 
 export default function About() {
-  const navigate = useNavigate();
 
   return (
     <PageWrapper 
@@ -107,41 +106,43 @@ export default function About() {
               transition={{ duration: 0.8, delay: 0.2 }}
               className="lg:col-span-6 relative flex justify-center"
             >
-              <div className="w-full max-w-[500px] aspect-square rounded-[32px] overflow-hidden bg-[#F4F4F5] dark:bg-white/5 border border-[#E2E8F0] dark:border-white/10 shadow-2xl relative group">
-                <picture>
-                  <source srcSet="/about/sheun-founder.webp" type="image/webp" />
-                  <source srcSet="/about/sheun-founder.jpg" type="image/jpeg" />
-                  <img 
-                    src="/about/sheun-founder.webp" 
-                    alt="Emmanuel Adedayo (Sheun), founder of Sheun Hub, working at his desk" 
-                    width={900}
-                    height={900}
-                    className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]" 
-                    loading="eager"
-                    decoding="async"
-                    referrerPolicy="no-referrer"
-                  />
-                </picture>
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/85 via-[#0F172A]/20 to-transparent pointer-events-none"></div>
-                <div className="absolute bottom-6 left-6 right-6 z-20">
-                  <div className="flex items-center gap-4 bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-2xl">
-                    <div className="w-12 h-12 bg-[#6D28D9] rounded-xl flex items-center justify-center text-white shrink-0 shadow-md">
-                      <Globe size={24} strokeWidth={2.5} />
-                    </div>
-                    <div>
-                      <h4 className="text-white font-bold text-base sm:text-lg">Emmanuel Adedayo</h4>
-                      <p className="text-white/80 text-xs sm:text-sm">Founder & Lead Developer at Sheun Hub</p>
+              <Tilt3D className="w-full max-w-[500px] rounded-[32px]">
+                <div className="w-full aspect-square rounded-[32px] overflow-hidden bg-[#F4F4F5] dark:bg-white/5 border border-[#E2E8F0] dark:border-white/10 shadow-2xl relative group">
+                  <picture>
+                    <source srcSet="/about/sheun-founder.webp" type="image/webp" />
+                    <source srcSet="/about/sheun-founder.jpg" type="image/jpeg" />
+                    <img 
+                      src="/about/sheun-founder.webp" 
+                      alt="Emmanuel Adedayo (Sheun), founder of Sheun Hub, working at his desk" 
+                      width={900}
+                      height={900}
+                      className="w-full h-full object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]" 
+                      loading="eager"
+                      decoding="async"
+                      referrerPolicy="no-referrer"
+                    />
+                  </picture>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/85 via-[#0F172A]/20 to-transparent pointer-events-none"></div>
+                  <div className="absolute bottom-6 left-6 right-6 z-20">
+                    <div className="flex items-center gap-4 bg-white/10 backdrop-blur-md border border-white/20 p-4 rounded-2xl">
+                      <div className="w-12 h-12 bg-[#6D28D9] rounded-xl flex items-center justify-center text-white shrink-0 shadow-md">
+                        <Globe size={24} strokeWidth={2.5} />
+                      </div>
+                      <div>
+                        <h4 className="text-white font-bold text-base sm:text-lg">Emmanuel Adedayo</h4>
+                        <p className="text-white/80 text-xs sm:text-sm">Founder & Lead Developer at Sheun Hub</p>
+                      </div>
                     </div>
                   </div>
                 </div>
-              </div>
+              </Tilt3D>
             </motion.div>
           </div>
         </div>
       </section>
 
       {/* COMPREHENSIVE OVERVIEW SECTION (~200 WORDS) */}
-      <ScrollReveal>
+      <Reveal>
         <section className="py-24 bg-[#F8FAFC] dark:bg-navy/90 relative overflow-hidden border-b border-[#E2E8F0] dark:border-white/10">
           <div className="container mx-auto px-6 max-w-7xl relative z-10">
             <div className="text-center max-w-3xl mx-auto mb-16 space-y-4">
@@ -191,10 +192,10 @@ export default function About() {
             </div>
           </div>
         </section>
-      </ScrollReveal>
+      </Reveal>
 
       {/* DEDICATED AUTOMATION LINK PORTAL ELEMENT */}
-      <ScrollReveal>
+      <Reveal>
         <section className="py-16 bg-[#09090b] text-white relative overflow-hidden border-b border-[#6D28D9]/20">
           <div className="absolute top-0 right-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-[140px] pointer-events-none"></div>
           <div className="container mx-auto px-6 max-w-7xl relative z-10">
@@ -215,7 +216,7 @@ export default function About() {
               <div className="shrink-0 w-full md:w-auto">
                 <Link
                   to="/automation"
-                  className="w-full sm:w-auto px-8 py-5 rounded-2xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-lg transition-all shadow-lg shadow-cyan-500/25 flex items-center justify-center gap-3 group"
+                  className="btn-shine w-full sm:w-auto px-8 py-5 rounded-2xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-lg transition-all shadow-lg shadow-cyan-500/25 flex items-center justify-center gap-3 group"
                 >
                   <span>Launch Sheun Automation Portal</span>
                   <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
@@ -224,10 +225,10 @@ export default function About() {
             </div>
           </div>
         </section>
-      </ScrollReveal>
+      </Reveal>
 
       {/* MY JOURNEY / TIMELINE */}
-      <ScrollReveal>
+      <Reveal>
         <section className="py-24 bg-[#FFFFFF] dark:bg-navy relative overflow-hidden border-b border-[#E2E8F0] dark:border-white/10">
           <div className="container mx-auto px-6 max-w-5xl">
             <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
@@ -239,7 +240,7 @@ export default function About() {
 
             <div className="space-y-8 relative before:absolute before:inset-0 before:left-4 sm:before:left-1/2 before:-ml-px before:h-full before:w-0.5 before:bg-[#E2E8F0] dark:before:bg-white/10">
               {timeline.map((item, idx) => (
-                <div key={idx} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                <Reveal key={idx} delay={idx * 0.08} className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
                   <div className="flex items-center justify-center w-9 h-9 rounded-full bg-white dark:bg-navy border-2 border-[#6D28D9] dark:border-[#A78BFA] text-[#6D28D9] dark:text-[#A78BFA] shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
                     <Star size={14} className="fill-current" />
                   </div>
@@ -250,15 +251,15 @@ export default function About() {
                     </div>
                     <p className="text-xs text-[#475569] dark:text-white/75 leading-relaxed">{item.desc}</p>
                   </div>
-                </div>
+                </Reveal>
               ))}
             </div>
           </div>
         </section>
-      </ScrollReveal>
+      </Reveal>
 
       {/* SKILLS & TAGS BENTO GRID */}
-      <ScrollReveal>
+      <Reveal>
         <section className="py-24 bg-[#F8FAFC] dark:bg-navy/80 relative overflow-hidden border-b border-[#E2E8F0] dark:border-white/10">
           <div className="container mx-auto px-6 max-w-7xl">
             <div className="text-center max-w-2xl mx-auto mb-16 space-y-3">
@@ -272,17 +273,19 @@ export default function About() {
               {/* Skills Progress */}
               <div className="lg:col-span-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {skills.map((skill, i) => (
-                  <div key={i} className="bg-white dark:bg-white/5 p-6 rounded-2xl border border-[#E2E8F0] dark:border-white/10 shadow-sm space-y-4">
-                    <div className="flex items-center justify-between">
-                      <div className="w-10 h-10 bg-[#6D28D9]/10 rounded-xl flex items-center justify-center text-[#6D28D9] dark:text-[#A78BFA]">
-                        <skill.icon size={20} />
+                  <Reveal key={i} delay={i * 0.08}>
+                    <div className="bg-white dark:bg-white/5 p-6 rounded-2xl border border-[#E2E8F0] dark:border-white/10 shadow-sm space-y-4 h-full">
+                      <div className="flex items-center justify-between">
+                        <div className="w-10 h-10 bg-[#6D28D9]/10 rounded-xl flex items-center justify-center text-[#6D28D9] dark:text-[#A78BFA]">
+                          <skill.icon size={20} />
+                        </div>
+                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#6D28D9] dark:text-[#A78BFA]">{skill.focus}</span>
                       </div>
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-[#6D28D9] dark:text-[#A78BFA]">{skill.focus}</span>
+                      <div>
+                        <h4 className="font-bold text-[#0F172A] dark:text-white text-sm">{skill.name}</h4>
+                      </div>
                     </div>
-                    <div>
-                      <h4 className="font-bold text-[#0F172A] dark:text-white text-sm">{skill.name}</h4>
-                    </div>
-                  </div>
+                  </Reveal>
                 ))}
               </div>
 
@@ -302,13 +305,10 @@ export default function About() {
             </div>
           </div>
         </section>
-      </ScrollReveal>
-
-      {/* 3D Global Client Network */}
-      <About3DGlobe />
+      </Reveal>
 
       {/* HOW I WORK */}
-      <ScrollReveal>
+      <Reveal>
         <section className="py-24 bg-[#FFFFFF] dark:bg-navy relative overflow-hidden">
           <div className="container mx-auto px-6 max-w-7xl relative z-10">
             <div className="text-center max-w-3xl mx-auto mb-20 space-y-4">
@@ -330,44 +330,37 @@ export default function About() {
                 { title: "Business Strategy", desc: "My Business Management degree ensures every technical decision is tied to commercial outcomes.", icon: Layout },
                 { title: "Global Specialist", desc: "I understand the local buyer behaviors and conversion trends of international markets.", icon: Star },
               ].map((card, i) => (
-                <motion.div 
-                  key={i} 
-                  whileHover={{ y: -4 }}
-                  className="p-8 bg-[#F8FAFC] dark:bg-white/5 border border-[#E2E8F0] dark:border-white/10 rounded-3xl space-y-6 shadow-sm hover:shadow-md transition-all flex flex-col justify-between"
-                >
-                  <div className="space-y-4">
-                    <div className="w-12 h-12 bg-[#6D28D9]/10 rounded-2xl flex items-center justify-center text-[#6D28D9] dark:text-[#A78BFA]">
-                      <card.icon size={24} className={card.icon === Star ? "fill-current" : ""} />
+                <Reveal key={i} delay={i * 0.08} className="flex">
+                  <div className="w-full p-8 bg-[#F8FAFC] dark:bg-white/5 border border-[#E2E8F0] dark:border-white/10 rounded-3xl space-y-6 shadow-sm hover:-translate-y-1 hover:shadow-md transition-all flex flex-col justify-between">
+                    <div className="space-y-4">
+                      <div className="w-12 h-12 bg-[#6D28D9]/10 rounded-2xl flex items-center justify-center text-[#6D28D9] dark:text-[#A78BFA]">
+                        <card.icon size={24} className={card.icon === Star ? "fill-current" : ""} />
+                      </div>
+                      <div className="space-y-2">
+                        <h3 className="text-xl font-bold text-[#0F172A] dark:text-white tracking-tight">{card.title}</h3>
+                        <p className="text-[#475569] dark:text-white/75 text-xs leading-relaxed">{card.desc}</p>
+                      </div>
                     </div>
-                    <div className="space-y-2">
-                      <h3 className="text-xl font-bold text-[#0F172A] dark:text-white tracking-tight">{card.title}</h3>
-                      <p className="text-[#475569] dark:text-white/75 text-xs leading-relaxed">{card.desc}</p>
+                    <div className="pt-4 border-t border-[#E2E8F0] dark:border-white/10 flex items-center gap-2 text-[10px] font-bold text-[#6D28D9] dark:text-[#A78BFA] uppercase tracking-widest">
+                      <span>Phase 0{i+1}</span>
+                      <div className="h-px bg-[#E2E8F0] dark:bg-white/10 flex-grow"></div>
                     </div>
                   </div>
-                  <div className="pt-4 border-t border-[#E2E8F0] dark:border-white/10 flex items-center gap-2 text-[10px] font-bold text-[#6D28D9] dark:text-[#A78BFA] uppercase tracking-widest">
-                    <span>Phase 0{i+1}</span>
-                    <div className="h-px bg-[#E2E8F0] dark:bg-white/10 flex-grow"></div>
-                  </div>
-                </motion.div>
+                </Reveal>
               ))}
             </div>
           </div>
         </section>
-      </ScrollReveal>
+      </Reveal>
 
       {/* Premium CTA Section */}
-      <ScrollReveal>
+      <Reveal>
         <section className="py-32 bg-[#09090b] text-white relative overflow-hidden border-t border-[#6D28D9]/20">
           <div className="absolute inset-0 bg-[radial-gradient(rgba(109,40,217,0.15)_1px,transparent_1px)] bg-[size:24px_24px] opacity-40 pointer-events-none"></div>
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[#6D28D9]/15 rounded-full blur-[140px] pointer-events-none -z-10"></div>
           
           <div className="container mx-auto px-6 max-w-5xl relative z-10 text-center">
-            <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8 }}
-              className="space-y-10"
-            >
+            <div className="space-y-10">
               <span className="text-xs font-bold uppercase tracking-widest text-[#A78BFA]">Let's Work Together</span>
               <h2 className="text-5xl md:text-7xl font-extrabold text-white tracking-tight leading-tight">
                 Ready to build <br />
@@ -380,7 +373,7 @@ export default function About() {
               <div className="flex flex-col sm:flex-row items-center justify-center gap-6 pt-4">
                 <Link 
                   to="/apply" 
-                  className="w-full sm:w-auto px-8 py-5 rounded-2xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white font-bold text-lg shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2"
+                  className="btn-shine w-full sm:w-auto px-8 py-5 rounded-2xl bg-[#6D28D9] hover:bg-[#5B21B6] text-white font-bold text-lg shadow-lg hover:shadow-xl transition-all flex items-center justify-center gap-2"
                 >
                   Apply to Work with Sheun Hub
                   <ArrowRight size={20} />
@@ -423,10 +416,10 @@ export default function About() {
                   <GmailIcon className="w-5 h-5 text-[#EA4335]" />
                 </a>
               </div>
-            </motion.div>
+            </div>
           </div>
         </section>
-      </ScrollReveal>
+      </Reveal>
     </PageWrapper>
   );
 }

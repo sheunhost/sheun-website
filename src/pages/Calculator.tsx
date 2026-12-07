@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import { Calculator as CalcIcon, TrendingUp, DollarSign, Users, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import PageWrapper from "../components/PageWrapper";
+import Reveal from "../components/motion/Reveal";
 
 export default function Calculator() {
   const [visitors, setVisitors] = useState<number>(10000);
@@ -86,13 +87,9 @@ export default function Calculator() {
           <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
             
             {/* Left: Sliders */}
-            <motion.div 
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="lg:col-span-5 space-y-12 bg-white dark:bg-white/5 p-8 md:p-10 rounded-[2.5rem] shadow-[0_20px_40px_-15px_rgba(0,0,0,0.05)] border border-navy/5 dark:border-white/10"
-            >
-              <h2 className="text-2xl font-bold text-navy dark:text-white mb-8">Your Current Metrics</h2>
+            <Reveal className="lg:col-span-5">
+              <div className="space-y-12 bg-white dark:bg-white/5 p-8 md:p-10 rounded-[2.5rem] shadow-[0_20px_40px_-15px_rgba(0,0,0,0.05)] border border-navy/5 dark:border-white/10 h-full">
+                <h2 className="text-2xl font-bold text-navy dark:text-white mb-8">Your Current Metrics</h2>
               
               {/* Monthly Visitors */}
               <div className="space-y-4">
@@ -161,15 +158,11 @@ export default function Calculator() {
                   className="w-full h-2 bg-navy/10 dark:bg-white/10 rounded-lg appearance-none cursor-pointer accent-[#6D28D9] dark:accent-[#A78BFA]"
                 />
               </div>
-            </motion.div>
+              </div>
+            </Reveal>
 
             {/* Right: Results */}
-            <motion.div 
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="lg:col-span-7"
-            >
+            <Reveal delay={0.08} className="lg:col-span-7">
               <div className="bg-navy rounded-[3rem] p-8 md:p-12 text-white h-full flex flex-col justify-between relative overflow-hidden">
                 <div className="absolute inset-0 bg-[radial-gradient(#ffffff_1px,transparent_1px)] bg-[size:20px_20px] opacity-10 pointer-events-none"></div>
                 <div className="absolute top-0 right-0 w-64 h-64 bg-green/10 rounded-full blur-[80px]"></div>
@@ -223,7 +216,7 @@ export default function Calculator() {
 
                 </div>
               </div>
-            </motion.div>
+            </Reveal>
 
           </div>
         </div>

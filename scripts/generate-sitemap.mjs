@@ -16,6 +16,7 @@ const baseRoutes = [
   { url: '/shopify-optimization', priority: '0.9', changefreq: 'weekly' },
   { url: '/marketing-retention', priority: '0.9', changefreq: 'weekly' },
   { url: '/blog/prepare-ecommerce-store-for-2027', priority: '0.8', changefreq: 'monthly' },
+  { url: '/christmas-2027', priority: '0.9', changefreq: 'weekly' },
   { url: '/portfolio', priority: '0.8', changefreq: 'monthly' },
   { url: '/calculator', priority: '0.7', changefreq: 'monthly' },
   { url: '/apply', priority: '0.8', changefreq: 'monthly' },

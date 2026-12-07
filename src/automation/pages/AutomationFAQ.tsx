@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { ChevronDown, Sparkles, PhoneCall } from "lucide-react";
 import AutomationPageWrapper from "../components/AutomationPageWrapper";
 import { AUTOMATION_FAQS } from "../data/automationData";
+import Reveal from "../../components/motion/Reveal";
 
 export default function AutomationFAQ() {
   const [openIdx, setOpenIdx] = useState<number | null>(0);
@@ -30,7 +31,7 @@ export default function AutomationFAQ() {
       <section className="py-20 bg-slate-950">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
           {AUTOMATION_FAQS.map((faq, idx) => (
-            <div key={idx} className="bg-slate-900/80 border border-slate-800 rounded-2xl overflow-hidden shadow-lg">
+            <Reveal key={idx} delay={idx * 0.05} className="bg-slate-900/80 border border-slate-800 rounded-2xl overflow-hidden shadow-lg">
               <button
                 onClick={() => setOpenIdx(openIdx === idx ? null : idx)}
                 className="w-full px-6 py-5 text-left font-bold text-base text-white flex items-center justify-between gap-4 focus:outline-none"
@@ -46,25 +47,25 @@ export default function AutomationFAQ() {
                   {faq.answer}
                 </div>
               )}
-            </div>
+            </Reveal>
           ))}
         </div>
       </section>
 
       <section className="py-20 bg-slate-900/40 border-t border-slate-800 text-center">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <Reveal className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <h2 className="text-3xl font-extrabold text-white">Have a Unique Question for Your Stack?</h2>
           <p className="text-slate-300 text-sm max-w-xl mx-auto">
             Book a 1-on-1 consultation with our engineering team to review your exact software architecture.
           </p>
           <Link
             to="/automation/contact"
-            className="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-blue-600 to-cyan-500 shadow-xl shadow-cyan-500/20"
+            className="btn-shine inline-flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-blue-600 to-cyan-500 shadow-xl shadow-cyan-500/20"
           >
             <PhoneCall className="w-4 h-4" />
             <span>Book Consultation Call</span>
           </Link>
-        </div>
+        </Reveal>
       </section>
     </AutomationPageWrapper>
   );

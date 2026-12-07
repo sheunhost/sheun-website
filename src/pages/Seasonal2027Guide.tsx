@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Calendar, CheckCircle2, Code2, Globe, RefreshCw, Search, ShieldCheck, Zap } from "lucide-react";
 import PageWrapper from "../components/PageWrapper";
 import ProjectEnquiryForm from "../components/ProjectEnquiryForm";
+import Reveal from "../components/motion/Reveal";
 
 const readinessPillars = [
   {
@@ -103,47 +104,50 @@ export default function Seasonal2027Guide() {
       <section className="py-16 md:py-20 bg-[#F8FAFC] dark:bg-white/[0.02] border-b border-[#E2E8F0] dark:border-white/10">
         <div className="container mx-auto px-6 max-w-5xl space-y-8">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {readinessPillars.map((pillar) => (
-              <div
-                key={pillar.title}
-                className="p-7 rounded-3xl bg-white dark:bg-navy border border-[#E2E8F0] dark:border-white/10 shadow-sm flex flex-col justify-between space-y-5"
-              >
-                <div className="space-y-3">
-                  <div className="w-10 h-10 rounded-xl bg-[#6D28D9]/10 text-[#6D28D9] dark:text-[#A78BFA] flex items-center justify-center">
-                    <pillar.icon size={19} />
-                  </div>
-                  <h2 className="text-xl font-bold text-[#0F172A] dark:text-white">{pillar.title}</h2>
-                  <p className="text-sm text-[#475569] dark:text-white/75 leading-relaxed">{pillar.desc}</p>
-                </div>
-                <Link
-                  to={pillar.link.to}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#6D28D9] dark:text-[#A78BFA] hover:underline"
+            {readinessPillars.map((pillar, idx) => (
+              <Reveal key={pillar.title} delay={idx * 0.08}>
+                <div
+                  className="p-7 rounded-3xl bg-white dark:bg-navy border border-[#E2E8F0] dark:border-white/10 shadow-sm flex flex-col justify-between space-y-5 h-full"
                 >
-                  <span>{pillar.link.label}</span>
-                  <ArrowRight size={14} />
-                </Link>
-              </div>
+                  <div className="space-y-3">
+                    <div className="w-10 h-10 rounded-xl bg-[#6D28D9]/10 text-[#6D28D9] dark:text-[#A78BFA] flex items-center justify-center">
+                      <pillar.icon size={19} />
+                    </div>
+                    <h2 className="text-xl font-bold text-[#0F172A] dark:text-white">{pillar.title}</h2>
+                    <p className="text-sm text-[#475569] dark:text-white/75 leading-relaxed">{pillar.desc}</p>
+                  </div>
+                  <Link
+                    to={pillar.link.to}
+                    className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#6D28D9] dark:text-[#A78BFA] hover:underline"
+                  >
+                    <span>{pillar.link.label}</span>
+                    <ArrowRight size={14} />
+                  </Link>
+                </div>
+              </Reveal>
             ))}
           </div>
 
-          <div className="p-7 rounded-3xl bg-white dark:bg-navy border border-[#E2E8F0] dark:border-white/10 space-y-4">
-            <h2 className="text-2xl font-bold text-[#0F172A] dark:text-white">Pre-2027 Storefront Launch Checklist</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {[
-                "Audit 404 URLs and legacy 301 redirects in Google Search Console",
-                "Verify cart drawer, variant swatches, and checkout flow on iOS and Android",
-                "Remove orphaned code left behind by deactivated apps",
-                "Confirm shipping zones, tax calculations, and multi-currency rounding",
-                "Review product schema markup and XML sitemap indexability",
-                "Duplicate live theme before deploying seasonal landing page changes"
-              ].map((check) => (
-                <div key={check} className="flex items-start gap-2.5 text-sm text-[#334155] dark:text-white/80">
-                  <CheckCircle2 size={17} className="text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
-                  <span>{check}</span>
-                </div>
-              ))}
+          <Reveal>
+            <div className="p-7 rounded-3xl bg-white dark:bg-navy border border-[#E2E8F0] dark:border-white/10 space-y-4">
+              <h2 className="text-2xl font-bold text-[#0F172A] dark:text-white">Pre-2027 Storefront Launch Checklist</h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {[
+                  "Audit 404 URLs and legacy 301 redirects in Google Search Console",
+                  "Verify cart drawer, variant swatches, and checkout flow on iOS and Android",
+                  "Remove orphaned code left behind by deactivated apps",
+                  "Confirm shipping zones, tax calculations, and multi-currency rounding",
+                  "Review product schema markup and XML sitemap indexability",
+                  "Duplicate live theme before deploying seasonal landing page changes"
+                ].map((check) => (
+                  <div key={check} className="flex items-start gap-2.5 text-sm text-[#334155] dark:text-white/80">
+                    <CheckCircle2 size={17} className="text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
+                    <span>{check}</span>
+                  </div>
+                ))}
+              </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 

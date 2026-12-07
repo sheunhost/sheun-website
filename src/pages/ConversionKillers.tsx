@@ -19,6 +19,7 @@ import SocialShare from "../components/SocialShare";
 import { generateContentBlocks, faqsData } from "../data/blogExpandedData";
 import { PullQuote, CalloutBox, FAQSection } from "../components/BlogDeepDive";
 import { blogPostsData } from "../data/blogPostsData";
+import Reveal from "../components/motion/Reveal";
 
 const DEFAULT_COMMENTS = [
   { name: "Marcus L.", text: "Simplifying our navigation from 11 links down to 4 categories increased our average time on site and lifted sales immediately." }
@@ -132,27 +133,29 @@ export default function ConversionKillers({ isEmbedded = false }: { isEmbedded?:
 
         <div className="space-y-6 my-10">
           {conversionKillers.map((item, i) => (
-            <div key={i} className="bg-light dark:bg-white/5 p-6 sm:p-8 rounded-2xl border border-navy/10 dark:border-white/10 space-y-4">
-              <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-xl bg-navy text-white flex items-center justify-center shrink-0">
-                  <item.icon size={24} />
+            <Reveal key={i} delay={i * 0.08}>
+              <div className="bg-light dark:bg-white/5 p-6 sm:p-8 rounded-2xl border border-navy/10 dark:border-white/10 space-y-4">
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-xl bg-navy text-white flex items-center justify-center shrink-0">
+                    <item.icon size={24} />
+                  </div>
+                  <h3 className="text-xl sm:text-2xl font-bold text-navy dark:text-white m-0 font-sans">{item.title}</h3>
                 </div>
-                <h3 className="text-xl sm:text-2xl font-bold text-navy dark:text-white m-0 font-sans">{item.title}</h3>
-              </div>
-              <div className="space-y-2 text-sm">
-                <div className="flex items-start gap-2.5 text-red-600 dark:text-red-400 font-medium">
-                  <AlertTriangle size={16} className="shrink-0 mt-0.5" />
-                  <p className="m-0"><strong>The Mistake:</strong> {item.killer}</p>
+                <div className="space-y-2 text-sm">
+                  <div className="flex items-start gap-2.5 text-red-600 dark:text-red-400 font-medium">
+                    <AlertTriangle size={16} className="shrink-0 mt-0.5" />
+                    <p className="m-0"><strong>The Mistake:</strong> {item.killer}</p>
+                  </div>
+                  <div className="flex items-start gap-2.5 text-emerald-600 dark:text-emerald-400 font-medium">
+                    <CheckCircle2 size={16} className="shrink-0 mt-0.5" />
+                    <p className="m-0"><strong>The Fix:</strong> {item.fix}</p>
+                  </div>
                 </div>
-                <div className="flex items-start gap-2.5 text-emerald-600 dark:text-emerald-400 font-medium">
-                  <CheckCircle2 size={16} className="shrink-0 mt-0.5" />
-                  <p className="m-0"><strong>The Fix:</strong> {item.fix}</p>
+                <div className="p-3.5 rounded-xl bg-white dark:bg-navy/50 border border-navy/5 dark:border-white/5 text-xs sm:text-sm text-navy/70 dark:text-white/70">
+                  <strong>Real Example:</strong> {item.example}
                 </div>
               </div>
-              <div className="p-3.5 rounded-xl bg-white dark:bg-navy/50 border border-navy/5 dark:border-white/5 text-xs sm:text-sm text-navy/70 dark:text-white/70">
-                <strong>Real Example:</strong> {item.example}
-              </div>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>
@@ -168,20 +171,24 @@ export default function ConversionKillers({ isEmbedded = false }: { isEmbedded?:
       
       {/* Discussion & Comments */}
       <div className="pt-12 mt-12 border-t border-navy/10 dark:border-white/10">
-        <div className="flex items-center gap-3 mb-8">
-          <MessageSquare className="w-6 h-6 text-[#6D28D9] dark:text-[#A78BFA]" />
-          <h3 className="text-2xl font-bold text-navy dark:text-white tracking-tight">Discussion ({comments.length})</h3>
-        </div>
+        <Reveal>
+          <div className="flex items-center gap-3 mb-8">
+            <MessageSquare className="w-6 h-6 text-[#6D28D9] dark:text-[#A78BFA]" />
+            <h3 className="text-2xl font-bold text-navy dark:text-white tracking-tight">Discussion ({comments.length})</h3>
+          </div>
+        </Reveal>
 
         <div className="space-y-6 mb-12">
           {comments.map((comment, i) => (
-            <div key={i} className="bg-light dark:bg-white/5 p-6 rounded-2xl border border-navy/5 dark:border-white/5 space-y-2">
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 bg-[#6D28D9]/15 dark:bg-[#A78BFA]/20 text-[#6D28D9] dark:text-[#A78BFA] rounded-full flex items-center justify-center font-bold text-xs">{comment.name.charAt(0)}</div>
-                <span className="font-bold text-navy dark:text-white text-base">{comment.name}</span>
+            <Reveal key={i} delay={i * 0.08}>
+              <div className="bg-light dark:bg-white/5 p-6 rounded-2xl border border-navy/5 dark:border-white/5 space-y-2">
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 bg-[#6D28D9]/15 dark:bg-[#A78BFA]/20 text-[#6D28D9] dark:text-[#A78BFA] rounded-full flex items-center justify-center font-bold text-xs">{comment.name.charAt(0)}</div>
+                  <span className="font-bold text-navy dark:text-white text-base">{comment.name}</span>
+                </div>
+                <p className="text-navy/75 dark:text-white/75 leading-relaxed text-sm pl-11">{comment.text}</p>
               </div>
-              <p className="text-navy/75 dark:text-white/75 leading-relaxed text-sm pl-11">{comment.text}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
 
@@ -205,7 +212,7 @@ export default function ConversionKillers({ isEmbedded = false }: { isEmbedded?:
               Comment posted!
             </p>
           )}
-          <button type="submit" className="bg-navy dark:bg-[#6D28D9] text-white px-6 py-3 rounded-xl font-bold text-sm tracking-wider uppercase inline-flex items-center gap-2 hover:bg-[#6D28D9] dark:hover:bg-[#5B21B6] transition-all shadow-md cursor-pointer">
+          <button type="submit" className="btn-shine bg-navy dark:bg-[#6D28D9] text-white px-6 py-3 rounded-xl font-bold text-sm tracking-wider uppercase inline-flex items-center gap-2 hover:bg-[#6D28D9] dark:hover:bg-[#5B21B6] transition-all shadow-md cursor-pointer">
             Post Comment <Send size={15} />
           </button>
         </form>

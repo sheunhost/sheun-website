@@ -155,7 +155,7 @@ export default function AutomationNavbar() {
 
               <button
                 onClick={openCalendlyPopup}
-                className="relative inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-cyan-500 via-cyan-600 to-[#6D28D9] hover:opacity-95 shadow-md shadow-cyan-500/20 transition-all duration-300 transform active:scale-95 group cursor-pointer"
+                className="btn-shine relative inline-flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-cyan-500 via-cyan-600 to-[#6D28D9] hover:opacity-95 shadow-md shadow-cyan-500/20 transition-all duration-300 transform active:scale-95 group cursor-pointer"
               >
                 <Calendar className="w-4 h-4 text-cyan-100 group-hover:rotate-12 transition-transform" />
                 <span>Book Strategy Call</span>

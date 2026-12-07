@@ -3,7 +3,7 @@ import { CheckCircle2, Zap, Target, DollarSign, ArrowRight, MessageSquare, Clock
 import PageWrapper from "../components/PageWrapper";
 import { useRef } from "react";
 import { useSearchParams } from "react-router-dom";
-import ScrollReveal from "../components/ScrollReveal";
+import Reveal from "../components/motion/Reveal";
 import ProjectEnquiryForm from "../components/ProjectEnquiryForm";
 
 export default function Apply() {
@@ -64,8 +64,9 @@ export default function Apply() {
               className="flex justify-center pb-2"
             >
               <button 
+                type="button"
                 onClick={() => document.getElementById('apply-form')?.scrollIntoView({ behavior: 'smooth' })}
-                className="group bg-[#6D28D9] hover:bg-[#5B21B6] text-white font-bold text-lg px-8 py-4 rounded-full transition-all duration-300 flex items-center justify-center gap-3 shadow-xl border border-white/15 cursor-pointer"
+                className="btn-shine group bg-[#6D28D9] hover:bg-[#5B21B6] text-white font-bold text-lg px-8 py-4 rounded-full transition-all duration-300 flex items-center justify-center gap-3 shadow-xl border border-white/15 cursor-pointer"
               >
                 Start Your Project Brief <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
               </button>
@@ -90,7 +91,7 @@ export default function Apply() {
       </section>
 
       {/* Capability Strip */}
-      <ScrollReveal>
+      <Reveal>
         <section className="bg-white dark:bg-navy border-b border-navy/5 dark:border-white/5 py-10">
           <div className="container mx-auto px-6">
             <div className="flex flex-wrap items-center justify-center gap-x-12 gap-y-4 opacity-60">
@@ -100,43 +101,49 @@ export default function Apply() {
             </div>
           </div>
         </section>
-      </ScrollReveal>
+      </Reveal>
 
       {/* Why Choose Section for Ad Traffic Context */}
-      <ScrollReveal>
+      <Reveal>
         <section className="py-24 bg-white dark:bg-navy">
           <div className="container mx-auto px-6 max-w-5xl">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div className="bg-light dark:bg-white/5 p-8 rounded-2xl border border-navy/5 dark:border-white/5 hover:-translate-y-2 transition-all duration-300">
-                <div className="w-12 h-12 bg-[#6D28D9] text-white rounded-xl flex items-center justify-center mb-6">
-                  <Zap size={24} />
+              <Reveal delay={0}>
+                <div className="bg-light dark:bg-white/5 p-8 rounded-2xl border border-navy/5 dark:border-white/5 hover:-translate-y-2 transition-all duration-300 h-full">
+                  <div className="w-12 h-12 bg-[#6D28D9] text-white rounded-xl flex items-center justify-center mb-6">
+                    <Zap size={24} />
+                  </div>
+                  <h3 className="text-xl font-bold text-navy dark:text-white tracking-tight mb-3">Lightning Fast</h3>
+                  <p className="text-navy/75 dark:text-white/75 leading-relaxed font-serif text-sm">Most themes drag down conversion with bloated code. I build lightweight, ultra-fast experiences that pass Google Core Web Vitals with flying colors.</p>
                 </div>
-                <h3 className="text-xl font-bold text-navy dark:text-white tracking-tight mb-3">Lightning Fast</h3>
-                <p className="text-navy/75 dark:text-white/75 leading-relaxed font-serif text-sm">Most themes drag down conversion with bloated code. I build lightweight, ultra-fast experiences that pass Google Core Web Vitals with flying colors.</p>
-              </div>
+              </Reveal>
               
-              <div className="bg-light dark:bg-white/5 p-8 rounded-2xl border border-navy/5 dark:border-white/5 hover:-translate-y-2 transition-all duration-300">
-                <div className="w-12 h-12 bg-[#6D28D9] text-white rounded-xl flex items-center justify-center mb-6">
-                  <Target size={24} />
+              <Reveal delay={0.08}>
+                <div className="bg-light dark:bg-white/5 p-8 rounded-2xl border border-navy/5 dark:border-white/5 hover:-translate-y-2 transition-all duration-300 h-full">
+                  <div className="w-12 h-12 bg-[#6D28D9] text-white rounded-xl flex items-center justify-center mb-6">
+                    <Target size={24} />
+                  </div>
+                  <h3 className="text-xl font-bold text-navy dark:text-white tracking-tight mb-3">CRO Engineering</h3>
+                  <p className="text-navy/75 dark:text-white/75 leading-relaxed font-serif text-sm">Traffic isn't cheap. Every design decision I make is focused on removing friction to maximize your Add-To-Cart and Checkout completion rates.</p>
                 </div>
-                <h3 className="text-xl font-bold text-navy dark:text-white tracking-tight mb-3">CRO Engineering</h3>
-                <p className="text-navy/75 dark:text-white/75 leading-relaxed font-serif text-sm">Traffic isn't cheap. Every design decision I make is focused on removing friction to maximize your Add-To-Cart and Checkout completion rates.</p>
-              </div>
+              </Reveal>
 
-              <div className="bg-light dark:bg-white/5 p-8 rounded-2xl border border-navy/5 dark:border-white/5 hover:-translate-y-2 transition-all duration-300">
-                <div className="w-12 h-12 bg-[#6D28D9] text-white rounded-xl flex items-center justify-center mb-6">
-                  <DollarSign size={24} />
+              <Reveal delay={0.16}>
+                <div className="bg-light dark:bg-white/5 p-8 rounded-2xl border border-navy/5 dark:border-white/5 hover:-translate-y-2 transition-all duration-300 h-full">
+                  <div className="w-12 h-12 bg-[#6D28D9] text-white rounded-xl flex items-center justify-center mb-6">
+                    <DollarSign size={24} />
+                  </div>
+                  <h3 className="text-xl font-bold text-navy dark:text-white tracking-tight mb-3">Revenue Focused</h3>
+                  <p className="text-navy/75 dark:text-white/75 leading-relaxed font-serif text-sm">I don't just 'make things look pretty'. I organize product architecture, up-sells, and cross-sells to actively increase your Average Order Value (AOV).</p>
                 </div>
-                <h3 className="text-xl font-bold text-navy dark:text-white tracking-tight mb-3">Revenue Focused</h3>
-                <p className="text-navy/75 dark:text-white/75 leading-relaxed font-serif text-sm">I don't just 'make things look pretty'. I organize product architecture, up-sells, and cross-sells to actively increase your Average Order Value (AOV).</p>
-              </div>
+              </Reveal>
             </div>
           </div>
         </section>
-      </ScrollReveal>
+      </Reveal>
 
       {/* Qualification Form - Moved Higher */}
-      <ScrollReveal>
+      <Reveal>
         <section className="py-32 bg-light dark:bg-white/5 relative" id="apply-form">
         <div className="absolute inset-0 opacity-5 pointer-events-none">
           <div className="absolute top-0 right-0 w-1/2 h-full bg-navy" />
@@ -207,11 +214,11 @@ export default function Apply() {
             </div>
           </div>
         </div>
-      </section>
-    </ScrollReveal>
+        </section>
+      </Reveal>
 
       {/* Video Previews */}
-      <ScrollReveal>
+      <Reveal>
         <section className="bg-white dark:bg-navy border-b border-navy/5 dark:border-white/5 py-24">
           <div className="container mx-auto px-6">
             <div className="relative text-center mb-16 space-y-4">
@@ -258,10 +265,10 @@ export default function Apply() {
             </div>
           </div>
         </section>
-      </ScrollReveal>
+      </Reveal>
 
       {/* Info Boxes */}
-      <ScrollReveal>
+      <Reveal>
         <section className="py-24 bg-light dark:bg-white/5 border-t border-navy/5 dark:border-white/10">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
@@ -270,24 +277,22 @@ export default function Apply() {
               { icon: ShieldCheck, title: "Dedicated Focus", desc: "Scopes are reviewed carefully around catalog data, SEO preservation, and clean theme engineering." },
               { icon: MessageSquare, title: "Direct Partner", desc: "Collaborate directly with the developer planning, migrating, and testing your Shopify storefront." },
             ].map((box, i) => (
-              <motion.div 
-                key={i}
-                whileHover={{ y: -10 }}
-                className="p-8 md:p-16 bg-white dark:bg-navy rounded-3xl space-y-6 md:space-y-8 border border-navy/5 dark:border-white/5 shadow-xl group transition-all"
-              >
-                <div className="w-16 h-16 md:w-20 md:h-20 bg-light dark:bg-white/5 rounded-3xl flex items-center justify-center text-navy dark:text-white group-hover:bg-[#6D28D9] group-hover:text-white transition-all duration-500 shadow-sm border border-navy/5 dark:border-white/5">
-                  <box.icon size={32} className="md:w-[40px] md:h-[40px]" />
+              <Reveal key={i} delay={i * 0.08} className="flex">
+                <div className="w-full p-8 md:p-16 bg-white dark:bg-navy rounded-3xl space-y-6 md:space-y-8 border border-navy/5 dark:border-white/5 shadow-xl group hover:-translate-y-1.5 transition-all">
+                  <div className="w-16 h-16 md:w-20 md:h-20 bg-light dark:bg-white/5 rounded-3xl flex items-center justify-center text-navy dark:text-white group-hover:bg-[#6D28D9] group-hover:text-white transition-all duration-500 shadow-sm border border-navy/5 dark:border-white/5">
+                    <box.icon size={32} className="md:w-[40px] md:h-[40px]" />
+                  </div>
+                  <div className="space-y-3 md:space-y-4 text-center md:text-left">
+                    <h3 className="text-xl md:text-2xl font-bold text-navy dark:text-white uppercase tracking-widest">{box.title}</h3>
+                    <p className="text-[#475569] dark:text-white/75 text-base md:text-lg leading-relaxed font-serif italic">{box.desc}</p>
+                  </div>
                 </div>
-                <div className="space-y-3 md:space-y-4 text-center md:text-left">
-                  <h3 className="text-xl md:text-2xl font-bold text-navy dark:text-white uppercase tracking-widest">{box.title}</h3>
-                  <p className="text-[#475569] dark:text-white/75 text-base md:text-lg leading-relaxed font-serif italic">{box.desc}</p>
-                </div>
-              </motion.div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
-    </ScrollReveal>
+    </Reveal>
     </PageWrapper>
   );
 }

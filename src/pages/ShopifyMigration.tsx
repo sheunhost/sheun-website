@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle2, ChevronDown, Database, FileSearch, Globe, Info, Layers, RefreshCw, Search, ShieldCheck, ShoppingBag, Sparkles, Video } from "lucide-react";
 import PageWrapper from "../components/PageWrapper";
+import Reveal from "../components/motion/Reveal";
 import ServiceVisualMockup from "../components/ServiceVisualMockup";
 import ProjectEnquiryForm from "../components/ProjectEnquiryForm";
 import { serviceCategories, individualServices } from "../data/serviceArchitecture";
@@ -110,7 +111,7 @@ export default function ShopifyMigration() {
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <a
                 href="#migration-quote-form"
-                className="px-7 py-4 rounded-full bg-[#6D28D9] hover:bg-[#5B21B6] text-white font-bold text-sm uppercase tracking-wider shadow-lg shadow-[#6D28D9]/25 inline-flex items-center gap-2.5 transition-all"
+                className="btn-shine px-7 py-4 rounded-full bg-[#6D28D9] hover:bg-[#5B21B6] text-white font-bold text-sm uppercase tracking-wider shadow-lg shadow-[#6D28D9]/25 inline-flex items-center gap-2.5 transition-all"
               >
                 <span>{category.primaryCta}</span>
                 <ArrowRight size={17} />
@@ -137,7 +138,7 @@ export default function ShopifyMigration() {
       {/* B. Migration Platform Selector */}
       <section id="migration-platforms" className="py-20 md:py-24 bg-[#F8FAFC] dark:bg-white/[0.02] border-b border-[#E2E8F0] dark:border-white/10">
         <div className="container mx-auto px-6 max-w-7xl space-y-12">
-          <div className="max-w-3xl space-y-3">
+          <Reveal className="max-w-3xl space-y-3">
             <span className="text-xs font-bold uppercase tracking-widest text-[#6D28D9] dark:text-[#A78BFA]">
               Supported Source Platforms
             </span>
@@ -147,40 +148,41 @@ export default function ShopifyMigration() {
             <p className="text-base text-[#475569] dark:text-white/70 leading-relaxed">
               Every e-commerce platform exports products, URLs, content, and customer records differently. Select your current platform to inspect the tailored migration workflow.
             </p>
-          </div>
+          </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {platformServices.map((platform) => {
+            {platformServices.map((platform, idx) => {
               const badgeStyle = platformBadges[platform.id] || {
                 badge: "Platform Migration",
                 accent: "text-[#6D28D9] bg-[#6D28D9]/10 border-[#6D28D9]/25"
               };
 
               return (
-                <Link
-                  key={platform.id}
-                  to={platform.path}
-                  className="group p-7 rounded-3xl bg-white dark:bg-navy border border-[#E2E8F0] dark:border-white/10 hover:border-[#6D28D9]/50 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between space-y-6"
-                >
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className={`text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border ${badgeStyle.accent}`}>
-                        {badgeStyle.badge}
-                      </span>
-                      <ShoppingBag size={18} className="text-[#6D28D9] dark:text-[#A78BFA]" />
+                <Reveal key={platform.id} delay={(idx % 3) * 0.08} className="flex">
+                  <Link
+                    to={platform.path}
+                    className="group w-full p-7 rounded-3xl bg-white dark:bg-navy border border-[#E2E8F0] dark:border-white/10 hover:border-[#6D28D9]/50 shadow-sm hover:shadow-xl transition-all flex flex-col justify-between space-y-6"
+                  >
+                    <div className="space-y-4">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className={`text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border ${badgeStyle.accent}`}>
+                          {badgeStyle.badge}
+                        </span>
+                        <ShoppingBag size={18} className="text-[#6D28D9] dark:text-[#A78BFA]" />
+                      </div>
+                      <h3 className="text-xl font-bold text-[#0F172A] dark:text-white group-hover:text-[#6D28D9] dark:group-hover:text-[#A78BFA] transition-colors">
+                        {platform.title}
+                      </h3>
+                      <p className="text-sm text-[#475569] dark:text-white/70 leading-relaxed">
+                        {platform.subtitle}
+                      </p>
                     </div>
-                    <h3 className="text-xl font-bold text-[#0F172A] dark:text-white group-hover:text-[#6D28D9] dark:group-hover:text-[#A78BFA] transition-colors">
-                      {platform.title}
-                    </h3>
-                    <p className="text-sm text-[#475569] dark:text-white/70 leading-relaxed">
-                      {platform.subtitle}
-                    </p>
-                  </div>
-                  <div className="pt-4 border-t border-[#E2E8F0] dark:border-white/10 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#6D28D9] dark:text-[#A78BFA]">
-                    <span>View Migration Scope</span>
-                    <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
-                  </div>
-                </Link>
+                    <div className="pt-4 border-t border-[#E2E8F0] dark:border-white/10 flex items-center justify-between text-xs font-bold uppercase tracking-wider text-[#6D28D9] dark:text-[#A78BFA]">
+                      <span>View Migration Scope</span>
+                      <ArrowRight size={15} className="group-hover:translate-x-1 transition-transform" />
+                    </div>
+                  </Link>
+                </Reveal>
               );
             })}
           </div>
@@ -233,7 +235,7 @@ export default function ShopifyMigration() {
       {/* D. SEO Preservation */}
       <section className="py-20 md:py-24 bg-[#F8FAFC] dark:bg-white/[0.02] border-b border-[#E2E8F0] dark:border-white/10">
         <div className="container mx-auto px-6 max-w-7xl space-y-12">
-          <div className="max-w-3xl space-y-4">
+          <Reveal className="max-w-3xl space-y-4">
             <span className="text-xs font-bold uppercase tracking-widest text-[#6D28D9] dark:text-[#A78BFA]">
               Technical Search Protection
             </span>
@@ -243,20 +245,19 @@ export default function ShopifyMigration() {
             <p className="text-base text-[#475569] dark:text-white/75 leading-relaxed">
               While no developer can honestly guarantee that search rankings will never experience temporary movement during a replatforming event, our migration process is engineered to reduce unnecessary SEO disruption and protect your core search visibility signals.
             </p>
-          </div>
+          </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {seoPreservationChecks.map((item) => (
-              <div
-                key={item.title}
-                className="p-6 rounded-3xl bg-white dark:bg-navy border border-[#E2E8F0] dark:border-white/10 space-y-3 shadow-sm"
-              >
-                <div className="w-10 h-10 rounded-xl bg-[#6D28D9]/10 text-[#6D28D9] dark:text-[#A78BFA] flex items-center justify-center">
-                  <Search size={18} />
+            {seoPreservationChecks.map((item, idx) => (
+              <Reveal key={item.title} delay={(idx % 3) * 0.08} className="flex">
+                <div className="w-full p-6 rounded-3xl bg-white dark:bg-navy border border-[#E2E8F0] dark:border-white/10 space-y-3 shadow-sm">
+                  <div className="w-10 h-10 rounded-xl bg-[#6D28D9]/10 text-[#6D28D9] dark:text-[#A78BFA] flex items-center justify-center">
+                    <Search size={18} />
+                  </div>
+                  <h3 className="text-lg font-bold text-[#0F172A] dark:text-white">{item.title}</h3>
+                  <p className="text-sm text-[#475569] dark:text-white/70 leading-relaxed">{item.desc}</p>
                 </div>
-                <h3 className="text-lg font-bold text-[#0F172A] dark:text-white">{item.title}</h3>
-                <p className="text-sm text-[#475569] dark:text-white/70 leading-relaxed">{item.desc}</p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -265,33 +266,32 @@ export default function ShopifyMigration() {
       {/* E. 5-Stage Migration Process */}
       <section className="py-20 md:py-24 bg-[#FFFFFF] dark:bg-navy border-b border-[#E2E8F0] dark:border-white/10">
         <div className="container mx-auto px-6 max-w-7xl space-y-12">
-          <div className="max-w-3xl space-y-3">
+          <Reveal className="max-w-3xl space-y-3">
             <span className="text-xs font-bold uppercase tracking-widest text-[#6D28D9] dark:text-[#A78BFA]">
               Structured Execution
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-[#0F172A] dark:text-white tracking-tight">
               Our Five-Stage Migration Process
             </h2>
-          </div>
+          </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-5">
-            {category.processSteps.map((step) => (
-              <div
-                key={step.step}
-                className="p-6 rounded-3xl bg-[#F8FAFC] dark:bg-white/[0.04] border border-[#E2E8F0] dark:border-white/10 flex flex-col justify-between space-y-4"
-              >
-                <div className="space-y-3">
-                  <span className="inline-block text-xs font-mono font-bold px-3 py-1 rounded-full bg-[#6D28D9] text-white">
-                    Stage {step.step}
-                  </span>
-                  <h3 className="text-base font-bold text-[#0F172A] dark:text-white leading-snug">
-                    {step.title}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#475569] dark:text-white/70 leading-relaxed">
-                    {step.description}
-                  </p>
+            {category.processSteps.map((step, idx) => (
+              <Reveal key={step.step} delay={idx * 0.08} className="flex">
+                <div className="w-full p-6 rounded-3xl bg-[#F8FAFC] dark:bg-white/[0.04] border border-[#E2E8F0] dark:border-white/10 flex flex-col justify-between space-y-4">
+                  <div className="space-y-3">
+                    <span className="inline-block text-xs font-mono font-bold px-3 py-1 rounded-full bg-[#6D28D9] text-white">
+                      Stage {step.step}
+                    </span>
+                    <h3 className="text-base font-bold text-[#0F172A] dark:text-white leading-snug">
+                      {step.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#475569] dark:text-white/70 leading-relaxed">
+                      {step.description}
+                    </p>
+                  </div>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -300,29 +300,28 @@ export default function ShopifyMigration() {
       {/* F. Why Work With Sheun Hub */}
       <section className="py-20 md:py-24 bg-[#F8FAFC] dark:bg-white/[0.02] border-b border-[#E2E8F0] dark:border-white/10">
         <div className="container mx-auto px-6 max-w-7xl space-y-12">
-          <div className="max-w-3xl space-y-3">
+          <Reveal className="max-w-3xl space-y-3">
             <span className="text-xs font-bold uppercase tracking-widest text-[#6D28D9] dark:text-[#A78BFA]">
               Engineering Standards
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-[#0F172A] dark:text-white tracking-tight">
               Why Work With Sheun Hub?
             </h2>
-          </div>
+          </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {category.whySheunHub.map((reason) => (
-              <div
-                key={reason.title}
-                className="p-6 rounded-3xl bg-white dark:bg-navy border border-[#E2E8F0] dark:border-white/10 space-y-2.5 shadow-sm"
-              >
-                <div className="flex items-center gap-2 text-[#6D28D9] dark:text-[#A78BFA] font-bold text-base">
-                  <ShieldCheck size={18} />
-                  <h3>{reason.title}</h3>
+            {category.whySheunHub.map((reason, idx) => (
+              <Reveal key={reason.title} delay={(idx % 3) * 0.08} className="flex">
+                <div className="w-full p-6 rounded-3xl bg-white dark:bg-navy border border-[#E2E8F0] dark:border-white/10 space-y-2.5 shadow-sm">
+                  <div className="flex items-center gap-2 text-[#6D28D9] dark:text-[#A78BFA] font-bold text-base">
+                    <ShieldCheck size={18} />
+                    <h3>{reason.title}</h3>
+                  </div>
+                  <p className="text-sm text-[#475569] dark:text-white/70 leading-relaxed">
+                    {reason.description}
+                  </p>
                 </div>
-                <p className="text-sm text-[#475569] dark:text-white/70 leading-relaxed">
-                  {reason.description}
-                </p>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -331,35 +330,34 @@ export default function ShopifyMigration() {
       {/* G. Frequently Asked Questions */}
       <section className="py-20 md:py-24 bg-[#FFFFFF] dark:bg-navy border-b border-[#E2E8F0] dark:border-white/10">
         <div className="container mx-auto px-6 max-w-4xl space-y-10">
-          <div className="text-center space-y-3">
+          <Reveal className="text-center space-y-3">
             <span className="text-xs font-bold uppercase tracking-widest text-[#6D28D9] dark:text-[#A78BFA]">
               Migration Clarity
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-[#0F172A] dark:text-white tracking-tight">
               Frequently Asked Questions
             </h2>
-          </div>
+          </Reveal>
 
           <div className="space-y-4">
             {category.faqs.map((faq, idx) => (
-              <div
-                key={faq.q}
-                className="rounded-2xl bg-[#F8FAFC] dark:bg-white/[0.04] border border-[#E2E8F0] dark:border-white/10 overflow-hidden"
-              >
-                <button
-                  type="button"
-                  onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
-                  className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left font-bold text-[#0F172A] dark:text-white cursor-pointer"
-                >
-                  <span className="text-base">{faq.q}</span>
-                  <ChevronDown size={18} className={`shrink-0 transition-transform ${openFaq === idx ? "rotate-180 text-[#6D28D9]" : ""}`} />
-                </button>
-                {openFaq === idx && (
-                  <div className="px-6 pb-5 text-sm text-[#475569] dark:text-white/75 leading-relaxed border-t border-[#E2E8F0] dark:border-white/10 pt-4">
-                    {faq.a}
-                  </div>
-                )}
-              </div>
+              <Reveal key={faq.q} delay={idx * 0.08}>
+                <div className="rounded-2xl bg-[#F8FAFC] dark:bg-white/[0.04] border border-[#E2E8F0] dark:border-white/10 overflow-hidden">
+                  <button
+                    type="button"
+                    onClick={() => setOpenFaq(openFaq === idx ? null : idx)}
+                    className="w-full px-6 py-5 flex items-center justify-between gap-4 text-left font-bold text-[#0F172A] dark:text-white cursor-pointer"
+                  >
+                    <span className="text-base">{faq.q}</span>
+                    <ChevronDown size={18} className={`shrink-0 transition-transform ${openFaq === idx ? "rotate-180 text-[#6D28D9]" : ""}`} />
+                  </button>
+                  {openFaq === idx && (
+                    <div className="px-6 pb-5 text-sm text-[#475569] dark:text-white/75 leading-relaxed border-t border-[#E2E8F0] dark:border-white/10 pt-4">
+                      {faq.a}
+                    </div>
+                  )}
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>

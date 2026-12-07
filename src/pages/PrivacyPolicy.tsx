@@ -1,6 +1,7 @@
 import PageWrapper from "../components/PageWrapper";
 import { Link } from "react-router-dom";
 import { Shield, Lock, Eye  } from "lucide-react";
+import Reveal from "../components/motion/Reveal";
 
 export default function PrivacyPolicy() {
   return (
@@ -38,68 +39,78 @@ export default function PrivacyPolicy() {
             </div>
 
             <div className="md:col-span-8 space-y-16 text-navy/80 dark:text-white/80">
-              <div className="space-y-6" id="collection">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-light dark:bg-white/10 rounded-2xl flex items-center justify-center text-navy dark:text-white">
-                    <Eye size={24} />
+              <Reveal>
+                <div className="space-y-6" id="collection">
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 bg-light dark:bg-white/10 rounded-2xl flex items-center justify-center text-navy dark:text-white">
+                      <Eye size={24} />
+                    </div>
+                    <h2 className="text-3xl font-bold text-navy dark:text-white">1. Information We Collect</h2>
                   </div>
-                  <h2 className="text-3xl font-bold text-navy dark:text-white">1. Information We Collect</h2>
+                  <p className="leading-relaxed text-lg">
+                    We collect information you provide directly to us when you fill out a form, request an audit, or communicate with us. This may include your name, email address, phone number, store URL, and project requirements.
+                  </p>
+                  <p className="leading-relaxed text-lg">
+                    We also collect technical data automatically when you interact with our website, such as IP addresses, browser types, and usage patterns, to help us optimize the site.
+                  </p>
                 </div>
-                <p className="leading-relaxed text-lg">
-                  We collect information you provide directly to us when you fill out a form, request an audit, or communicate with us. This may include your name, email address, phone number, store URL, and project requirements.
-                </p>
-                <p className="leading-relaxed text-lg">
-                  We also collect technical data automatically when you interact with our website, such as IP addresses, browser types, and usage patterns, to help us optimize the site.
-                </p>
-              </div>
+              </Reveal>
               
-              <div className="space-y-6" id="usage">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-light dark:bg-white/10 rounded-2xl flex items-center justify-center text-navy dark:text-white">
-                    <Shield size={24} />
+              <Reveal delay={0.08}>
+                <div className="space-y-6" id="usage">
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 bg-light dark:bg-white/10 rounded-2xl flex items-center justify-center text-navy dark:text-white">
+                      <Shield size={24} />
+                    </div>
+                    <h2 className="text-3xl font-bold text-navy dark:text-white">2. How We Use Your Information</h2>
                   </div>
-                  <h2 className="text-3xl font-bold text-navy dark:text-white">2. How We Use Your Information</h2>
+                  <p className="leading-relaxed text-lg">
+                    We use the information we collect for various purposes, including to:
+                  </p>
+                  <ul className="list-disc pl-6 space-y-2 text-lg text-navy/70 dark:text-white/70">
+                    <li>Provide, maintain, and improve our services.</li>
+                    <li>Process your requests and build targeted project roadmaps.</li>
+                    <li>Communicate with you regarding updates, support, and administrative messages.</li>
+                    <li>Detect, investigate, and prevent fraudulent transactions or illegal activities.</li>
+                  </ul>
                 </div>
-                <p className="leading-relaxed text-lg">
-                  We use the information we collect for various purposes, including to:
-                </p>
-                <ul className="list-disc pl-6 space-y-2 text-lg text-navy/70 dark:text-white/70">
-                  <li>Provide, maintain, and improve our services.</li>
-                  <li>Process your requests and build targeted project roadmaps.</li>
-                  <li>Communicate with you regarding updates, support, and administrative messages.</li>
-                  <li>Detect, investigate, and prevent fraudulent transactions or illegal activities.</li>
-                </ul>
-              </div>
+              </Reveal>
 
-              <div className="space-y-6" id="sharing">
-                <div className="flex items-center gap-4">
-                  <h2 className="text-3xl font-bold text-navy dark:text-white">3. Information Sharing</h2>
-                </div>
-                <p className="leading-relaxed text-lg">
-                  We are committed to maintaining your trust and we want you to understand when and with whom we may share information collected about you. We do not share your personal information with third parties except as necessary to provide our services, process payments, or as required by law.
-                </p>
-              </div>
-
-              <div className="space-y-6" id="security">
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 bg-light dark:bg-white/10 rounded-2xl flex items-center justify-center text-navy dark:text-white">
-                    <Lock size={24} />
+              <Reveal delay={0.08}>
+                <div className="space-y-6" id="sharing">
+                  <div className="flex items-center gap-4">
+                    <h2 className="text-3xl font-bold text-navy dark:text-white">3. Information Sharing</h2>
                   </div>
-                  <h2 className="text-3xl font-bold text-navy dark:text-white">4. Data Security</h2>
+                  <p className="leading-relaxed text-lg">
+                    We are committed to maintaining your trust and we want you to understand when and with whom we may share information collected about you. We do not share your personal information with third parties except as necessary to provide our services, process payments, or as required by law.
+                  </p>
                 </div>
-                <p className="leading-relaxed text-lg">
-                  We use reasonable administrative, technical, and physical measures to safeguard your personal information against loss, theft and unauthorized use, disclosure, or modification. However, please note that no internet transmission is completely secure.
-                </p>
-              </div>
+              </Reveal>
 
-              <div className="space-y-6" id="contact">
-                <div className="flex items-center gap-4">
-                  <h2 className="text-3xl font-bold text-navy dark:text-white">5. Contact Us</h2>
+              <Reveal delay={0.08}>
+                <div className="space-y-6" id="security">
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 bg-light dark:bg-white/10 rounded-2xl flex items-center justify-center text-navy dark:text-white">
+                      <Lock size={24} />
+                    </div>
+                    <h2 className="text-3xl font-bold text-navy dark:text-white">4. Data Security</h2>
+                  </div>
+                  <p className="leading-relaxed text-lg">
+                    We use reasonable administrative, technical, and physical measures to safeguard your personal information against loss, theft and unauthorized use, disclosure, or modification. However, please note that no internet transmission is completely secure.
+                  </p>
                 </div>
-                <p className="leading-relaxed text-lg">
-                  If you have any questions about this Privacy Policy, please contact us at <a href="mailto:sheunhost@gmail.com" className="text-[#6D28D9] dark:text-[#A78BFA] font-bold hover:underline">sheunhost@gmail.com</a>. Let's make sure your data is as safe as your business.
-                </p>
-              </div>
+              </Reveal>
+
+              <Reveal delay={0.08}>
+                <div className="space-y-6" id="contact">
+                  <div className="flex items-center gap-4">
+                    <h2 className="text-3xl font-bold text-navy dark:text-white">5. Contact Us</h2>
+                  </div>
+                  <p className="leading-relaxed text-lg">
+                    If you have any questions about this Privacy Policy, please contact us at <a href="mailto:sheunhost@gmail.com" className="text-[#6D28D9] dark:text-[#A78BFA] font-bold hover:underline">sheunhost@gmail.com</a>. Let's make sure your data is as safe as your business.
+                  </p>
+                </div>
+              </Reveal>
             </div>
           </div>
         </div>

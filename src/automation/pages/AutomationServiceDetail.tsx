@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import AutomationPageWrapper from "../components/AutomationPageWrapper";
 import { AUTOMATION_SERVICES } from "../data/automationData";
+import Reveal from "../../components/motion/Reveal";
 
 const ICON_MAP: Record<string, any> = {
   Cpu, BarChart3, Bot, Phone, Workflow, RefreshCcw, Mail, Code,
@@ -97,7 +98,7 @@ export default function AutomationServiceDetail() {
             <div className="pt-4 flex flex-col sm:flex-row items-center justify-center gap-4">
               <Link
                 to="/automation/contact"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl font-bold text-base text-white bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 hover:shadow-[0_0_30px_rgba(6,182,212,0.5)] transition-all transform active:scale-95"
+                className="btn-shine w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl font-bold text-base text-white bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 hover:shadow-[0_0_30px_rgba(6,182,212,0.5)] transition-all transform active:scale-95"
               >
                 <PhoneCall className="w-5 h-5 text-cyan-200" />
                 <span>Book Strategy Call for {service.title}</span>
@@ -113,18 +114,18 @@ export default function AutomationServiceDetail() {
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
           
           {/* Executive Overview Box */}
-          <div className="bg-slate-900/80 border border-slate-800 rounded-3xl p-8 shadow-2xl space-y-4">
+          <Reveal className="bg-slate-900/80 border border-slate-800 rounded-3xl p-8 shadow-2xl space-y-4">
             <h2 className="text-xs font-mono uppercase tracking-wider text-cyan-400 font-semibold flex items-center gap-2">
               <Sparkles className="w-4 h-4" /> Executive Overview
             </h2>
             <p className="text-slate-200 text-base leading-relaxed">
               {service.overview}
             </p>
-          </div>
+          </Reveal>
 
           {/* Deep-Dive Content Sections */}
           {service.detailedContent.map((sec, idx) => (
-            <div key={idx} className="space-y-6">
+            <Reveal key={idx} className="space-y-6">
               <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
                 {sec.sectionTitle}
               </h2>
@@ -149,11 +150,11 @@ export default function AutomationServiceDetail() {
                   </ul>
                 </div>
               )}
-            </div>
+            </Reveal>
           ))}
 
           {/* Key Benefits Grid */}
-          <div className="space-y-6">
+          <Reveal className="space-y-6">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
               Quantifiable Business Benefits
             </h2>
@@ -170,10 +171,10 @@ export default function AutomationServiceDetail() {
                 </div>
               ))}
             </div>
-          </div>
+          </Reveal>
 
           {/* Core Technical Features */}
-          <div className="space-y-6">
+          <Reveal className="space-y-6">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
               Technical Features &amp; Architecture
             </h2>
@@ -193,10 +194,10 @@ export default function AutomationServiceDetail() {
                 );
               })}
             </div>
-          </div>
+          </Reveal>
 
           {/* Ideal Clients & Use Cases */}
-          <div className="space-y-6">
+          <Reveal className="space-y-6">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
               Ideal Clients &amp; Applications
             </h2>
@@ -208,10 +209,10 @@ export default function AutomationServiceDetail() {
                 </div>
               ))}
             </div>
-          </div>
+          </Reveal>
 
           {/* Implementation Process */}
-          <div className="space-y-6">
+          <Reveal className="space-y-6">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
               Implementation Process
             </h2>
@@ -228,7 +229,7 @@ export default function AutomationServiceDetail() {
                 </div>
               ))}
             </div>
-          </div>
+          </Reveal>
 
           {/* Tech Stack Pills */}
           <div className="p-6 bg-slate-900/60 border border-slate-800 rounded-2xl space-y-3">
@@ -245,7 +246,7 @@ export default function AutomationServiceDetail() {
           </div>
 
           {/* Service FAQs */}
-          <div className="space-y-6">
+          <Reveal className="space-y-6">
             <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
               Frequently Asked Questions
             </h2>
@@ -267,14 +268,14 @@ export default function AutomationServiceDetail() {
                 </div>
               ))}
             </div>
-          </div>
+          </Reveal>
 
         </div>
       </section>
 
       {/* Bottom CTA */}
       <section className="py-20 bg-gradient-to-b from-slate-950 to-slate-900 border-t border-slate-800 text-center">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <Reveal className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-white">
             Ready to Implement {service.title}?
           </h2>
@@ -284,13 +285,13 @@ export default function AutomationServiceDetail() {
           <div>
             <Link
               to="/automation/contact"
-              className="inline-flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-base text-white bg-gradient-to-r from-blue-600 to-cyan-500 shadow-xl shadow-cyan-500/20 hover:shadow-cyan-500/40 transition-all"
+              className="btn-shine inline-flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-base text-white bg-gradient-to-r from-blue-600 to-cyan-500 shadow-xl shadow-cyan-500/20 hover:shadow-cyan-500/40 transition-all"
             >
               <PhoneCall className="w-5 h-5" />
               <span>Schedule Strategy Call</span>
             </Link>
           </div>
-        </div>
+        </Reveal>
       </section>
     </AutomationPageWrapper>
   );

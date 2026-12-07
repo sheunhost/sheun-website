@@ -32,6 +32,7 @@
 ## E-Commerce Guides & Seasonal Planning
 
 - [Prepare Your E-commerce Store for 2027](https://www.sheun.online/blog/prepare-ecommerce-store-for-2027): Seasonal technical readiness checklist covering migrations, Online Store 2.0, script cleanup, SEO, and international markets.
+- [Christmas 2027 Shopify Store Upgrade ($147 Offer)](https://www.sheun.online/christmas-2027): Seasonal campaign landing page offering the $147 USD Christmas Store Upgrade (regularly $259) alongside Shopify migration, redesign, optimization, SEO, speed, and CRO services.
 - [Shopify Settings Guide](https://www.sheun.online/shopify-settings-guide): Key Shopify admin settings affecting checkout conversion and global delivery.
 - [Shopify Speed Optimization](https://www.sheun.online/shopify-speed-optimization): Practical steps for Core Web Vitals and storefront speed improvements.
 - [WooCommerce to Shopify Migration Checklist](https://www.sheun.online/woocommerce-to-shopify-migration): Detailed URL mapping and SEO preservation steps.
