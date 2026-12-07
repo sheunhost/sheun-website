@@ -38,6 +38,7 @@ import Marquee from "../components/motion/Marquee";
 import Reveal from "../components/motion/Reveal";
 import Tilt3D from "../components/motion/Tilt3D";
 import ArchStack, { type Pillar } from "../components/motion/ArchStack";
+import ProjectCarousel from "../components/motion/ProjectCarousel";
 
 const Gallery3D = lazy(() => import("../components/motion/Gallery3D"));
 
@@ -368,7 +369,7 @@ export default function Home() {
       {/* 1. Hero Section & Primary Positioning */}
       <section
         ref={heroRef}
-        className="relative min-h-[680px] flex items-center pt-24 md:pt-28 pb-16 lg:pb-24 bg-[#101015] overflow-hidden"
+        className="relative min-h-0 lg:min-h-[680px] flex items-center pt-8 lg:pt-28 pb-12 lg:pb-24 bg-[#101015] overflow-hidden"
       >
         <HeroGlow />
         {heroInView && isDesktopHero && (
@@ -386,11 +387,11 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="relative z-[2] container mx-auto px-6 max-w-7xl pointer-events-none">
-          <div className="relative z-[2] max-w-[620px] space-y-7 md:space-y-8">
-            <div className="space-y-5 md:space-y-6">
+        <div className="relative z-[2] w-full px-[20px] lg:container lg:mx-auto lg:px-6 lg:max-w-7xl pointer-events-none">
+          <div className="relative z-[2] w-full lg:max-w-[620px] space-y-5 lg:space-y-8">
+            <div className="space-y-5 lg:space-y-6">
               <h1
-                className="hero-in pointer-events-auto hero-h1 font-bold text-[#F9FAFB] tracking-tight text-balance"
+                className="hero-in pointer-events-auto hero-h1-mobile font-bold text-[#F9FAFB] tracking-tight text-balance"
                 style={{ "--i": 1 } as CSSProperties}
               >
                 Shopify Development &amp;{" "}
@@ -402,14 +403,14 @@ export default function Home() {
               </h1>
 
               <p
-                className="hero-in pointer-events-auto text-[#F9FAFB]/85 text-lg md:text-2xl max-w-2xl leading-relaxed font-light font-serif italic"
+                className="hero-in pointer-events-auto text-[#F9FAFB]/85 text-[16px] leading-[1.55] not-italic font-normal lg:text-2xl lg:leading-relaxed lg:font-light lg:font-serif lg:italic max-w-2xl"
                 style={{ "--i": 2 } as CSSProperties}
               >
                 Sheun Hub helps businesses build, migrate, optimize, and grow their Shopify stores through custom development, technical Shopify SEO, storefront optimization, and reliable support.
               </p>
 
               <div
-                className="hero-in pointer-events-auto grid grid-cols-1 md:grid-cols-3 gap-4 pt-1"
+                className="hero-in pointer-events-auto hero-pillars pt-1"
                 style={{ "--i": 3 } as CSSProperties}
               >
                 {[
@@ -451,34 +452,34 @@ export default function Home() {
 
             {/* Conversion Point 1: Hero Primary & Secondary CTAs */}
             <div
-              className="hero-in pointer-events-auto flex flex-col sm:flex-row items-center gap-4"
+              className="hero-in pointer-events-auto flex flex-col lg:flex-row lg:items-center gap-3 lg:gap-4"
               style={{ "--i": 3 } as CSSProperties}
             >
               <a
                 href="#contact"
-                className="btn-shine w-full sm:w-auto bg-[#7C3AED] hover:bg-[#6D28D9] text-white px-8 py-4 rounded-full font-bold text-base md:text-lg transition-all shadow-xl shadow-[#7C3AED]/30 flex items-center justify-center gap-3 text-center min-h-[52px]"
+                className="btn-shine w-full lg:w-auto bg-[#7C3AED] hover:bg-[#6D28D9] text-white px-6 lg:px-8 py-3 lg:py-4 rounded-full font-bold text-base lg:text-lg transition-all shadow-xl shadow-[#7C3AED]/30 flex items-center justify-center gap-3 text-center h-[52px] lg:h-auto lg:min-h-[52px] whitespace-nowrap"
               >
                 Discuss Your Project <ArrowRight size={20} />
               </a>
               <Link
                 to="/services"
-                className="w-full sm:w-auto bg-white/10 hover:bg-white/15 text-[#F9FAFB] font-bold transition-all flex items-center justify-center gap-2 min-h-[52px] px-7 py-4 border border-white/25 hover:border-[#C4B5FD] rounded-full text-center text-base"
+                className="w-full lg:w-auto bg-white/10 hover:bg-white/15 text-[#F9FAFB] font-bold transition-all flex items-center justify-center gap-2 h-[52px] lg:h-auto lg:min-h-[52px] px-6 lg:px-7 py-3 lg:py-4 border border-white/25 hover:border-[#C4B5FD] rounded-full text-center text-base whitespace-nowrap"
               >
                 Explore Our Services
               </Link>
               <Link
                 to="/portfolio"
-                className="w-full sm:w-auto text-[#F9FAFB]/90 hover:text-[#C4B5FD] px-3 py-3 rounded-full font-semibold text-sm transition-all flex items-center justify-center gap-2 text-center min-h-[48px]"
+                className="w-full lg:w-auto text-[#F9FAFB]/90 hover:text-[#C4B5FD] px-3 py-2 lg:py-3 rounded-full font-semibold text-sm transition-all flex items-center justify-center gap-2 text-center lg:min-h-[48px] whitespace-nowrap"
               >
                 View Our Portfolio <ArrowRight size={15} />
               </Link>
             </div>
 
             <div
-              className="hero-in pointer-events-auto space-y-5 pt-6 border-t border-white/10"
+              className="hero-in pointer-events-auto space-y-5 pt-5 lg:pt-6 border-t border-white/10"
               style={{ "--i": 4 } as CSSProperties}
             >
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-5">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-5">
                 {[
                   { label: "Core Focus", value: "Shopify Dev" },
                   { label: "Growth Engine", value: "SEO & Speed" },
@@ -486,8 +487,8 @@ export default function Home() {
                   { label: "Reply Window", value: "Within 24h" }
                 ].map((pillar) => (
                   <div key={pillar.label} className="space-y-1">
-                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#F9FAFB]/70">{pillar.label}</p>
-                    <p className="text-base md:text-lg font-bold text-[#F9FAFB] tracking-tight">{pillar.value}</p>
+                    <p className="text-[10px] font-bold uppercase tracking-[0.14em] md:tracking-[0.2em] text-[#F9FAFB]/70">{pillar.label}</p>
+                    <p className="text-[15px] sm:text-base md:text-lg font-bold text-[#F9FAFB] tracking-tight whitespace-nowrap">{pillar.value}</p>
                   </div>
                 ))}
               </div>
@@ -523,20 +524,12 @@ export default function Home() {
                 </span>
               </div>
             </div>
-          </div>
 
-          <div className="lg:hidden mt-10 max-w-[620px] pointer-events-auto">
-            <div className="aspect-[4/3] w-full rounded-2xl overflow-hidden border border-[#243845] bg-[#14232E] shadow-2xl">
-              <img
-                src="/portfolio/lumiere-card.webp"
-                alt="Lumiere Skin Shopify store project built by Sheun Hub"
-                width={800}
-                height={600}
-                loading="eager"
-                decoding="async"
-                className="w-full h-full object-cover"
-              />
-            </div>
+            {!isDesktopHero && (
+              <div className="lg:hidden pointer-events-auto pt-1">
+                <ProjectCarousel projects={heroProjects} />
+              </div>
+            )}
           </div>
         </div>
       </section>

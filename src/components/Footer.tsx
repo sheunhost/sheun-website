@@ -44,7 +44,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-[#101015] text-[#F9FAFB] pt-20 pb-12 border-t border-white/10 relative">
+    <footer className="bg-[#101015] text-[#F9FAFB] pt-20 pb-[88px] border-t border-white/10 relative">
       <div className="absolute top-0 left-0 right-0 h-[3px] bg-gradient-to-r from-[#7C3AED] via-[#EC4899] to-[#F97316]" />
 
       <div className="container mx-auto px-6 max-w-7xl">

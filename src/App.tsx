@@ -155,7 +155,7 @@ function Layout() {
       <Suspense fallback={<div className="h-20 bg-navy/60" />}>
         {isAutomation ? <AutomationNavbar /> : <Navbar />}
       </Suspense>
-      <main id="main-content" className="flex-grow pt-[var(--header-h)]">
+      <main id="main-content" className="flex-grow pt-[var(--header-h)] pb-[88px] md:pb-0">
         <AppRoutes />
       </main>
       <Suspense fallback={null}>

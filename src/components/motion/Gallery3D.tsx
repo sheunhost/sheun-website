@@ -99,13 +99,22 @@ export default function Gallery3D({ projects }: { projects: Project[] }) {
 
     let px = 0, py = 0, cur = 0, tgt = 0, current = 0;
     let drag = false, lx = 0, moved = 0, paused = false, visible = true;
+    let resumeTimer = 0;
     const t0 = performance.now();
+
+    const pause = () => {
+      paused = true;
+      clearTimeout(resumeTimer);
+      resumeTimer = window.setTimeout(() => {
+        paused = false;
+      }, 8000);
+    };
 
     const setLabel = () => {
       current = ((Math.round(-tgt / STEP) % N) + N) % N;
       setIdx(current);
     };
-    goRef.current = (d: number) => { paused = true; tgt -= d * STEP; setLabel(); };
+    goRef.current = (d: number) => { pause(); tgt -= d * STEP; setLabel(); };
 
     const layout = () => {
       const w = stage.clientWidth, h = stage.clientHeight;
@@ -123,7 +132,7 @@ export default function Gallery3D({ projects }: { projects: Project[] }) {
     const ro = new ResizeObserver(layout);
     ro.observe(stage);
 
-    const onDown = (e: PointerEvent) => { drag = true; lx = e.clientX; moved = 0; paused = true; };
+    const onDown = (e: PointerEvent) => { drag = true; lx = e.clientX; moved = 0; pause(); };
     const onMove = (e: PointerEvent) => {
       const r = stage.getBoundingClientRect();
       px = ((e.clientX - r.left) / r.width - 0.5) * 2;
@@ -191,6 +200,7 @@ export default function Gallery3D({ projects }: { projects: Project[] }) {
     return () => {
       cancelAnimationFrame(raf);
       if (timer) clearInterval(timer);
+      clearTimeout(resumeTimer);
       ro.disconnect();
       io.disconnect();
       stage.removeEventListener("pointerdown", onDown);
