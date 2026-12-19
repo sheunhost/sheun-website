@@ -8,6 +8,7 @@ export default function AutomationThankYou() {
     <AutomationPageWrapper
       title="Consultation Request Confirmed | Sheun Hub"
       description="Thank you for booking an AI Automation Strategy Session with Sheun Hub. Our engineering team is reviewing your details."
+      noindex={true}
     >
       <section className="min-h-[80vh] pt-32 pb-20 flex items-center justify-center bg-slate-950 text-center">
         <div className="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">

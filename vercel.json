@@ -29,6 +29,101 @@
       "permanent": true
     },
     {
+      "source": "/portfolio/hairburst_1",
+      "destination": "/portfolio",
+      "permanent": true
+    },
+    {
+      "source": "/visualizer",
+      "destination": "/portfolio",
+      "permanent": true
+    },
+    {
+      "source": "/blog/1",
+      "destination": "/blog/shopify-settings-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/2",
+      "destination": "/blog/shopify-speed-optimization",
+      "permanent": true
+    },
+    {
+      "source": "/blog/3",
+      "destination": "/blog/best-dropshipping-apps",
+      "permanent": true
+    },
+    {
+      "source": "/blog/4",
+      "destination": "/blog/fashion-dropshipping-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/5",
+      "destination": "/blog/woocommerce-to-shopify-migration",
+      "permanent": true
+    },
+    {
+      "source": "/blog/6",
+      "destination": "/blog/shopify-seo-guide",
+      "permanent": true
+    },
+    {
+      "source": "/blog/7",
+      "destination": "/blog/leveraging-shopify-markets",
+      "permanent": true
+    },
+    {
+      "source": "/blog/8",
+      "destination": "/blog/shopify-not-converting",
+      "permanent": true
+    },
+    {
+      "source": "/shopify-settings-guide",
+      "destination": "/blog/shopify-settings-guide",
+      "permanent": true
+    },
+    {
+      "source": "/shopify-speed-optimization",
+      "destination": "/blog/shopify-speed-optimization",
+      "permanent": true
+    },
+    {
+      "source": "/best-dropshipping-apps",
+      "destination": "/blog/best-dropshipping-apps",
+      "permanent": true
+    },
+    {
+      "source": "/fashion-dropshipping-guide",
+      "destination": "/blog/fashion-dropshipping-guide",
+      "permanent": true
+    },
+    {
+      "source": "/woocommerce-to-shopify-migration",
+      "destination": "/blog/woocommerce-to-shopify-migration",
+      "permanent": true
+    },
+    {
+      "source": "/shopify-seo-guide",
+      "destination": "/blog/shopify-seo-guide",
+      "permanent": true
+    },
+    {
+      "source": "/leveraging-shopify-markets",
+      "destination": "/blog/leveraging-shopify-markets",
+      "permanent": true
+    },
+    {
+      "source": "/shopify-not-converting",
+      "destination": "/blog/shopify-not-converting",
+      "permanent": true
+    },
+    {
+      "source": "/conversion-killers",
+      "destination": "/blog/shopify-not-converting",
+      "permanent": true
+    },
+    {
       "source": "/automation/services/workflow",
       "destination": "/automation/services/ai-workflow-automation",
       "permanent": true
@@ -67,11 +162,6 @@
       "source": "/automation/services/api",
       "destination": "/automation/services/custom-api-n8n-zapier",
       "permanent": true
-    },
-    {
-      "source": "/visualizer",
-      "destination": "/portfolio",
-      "permanent": true
     }
   ],
   "headers": [
@@ -104,8 +194,6 @@
     }
   ],
   "rewrites": [
-    { "source": "/api/(.*)", "destination": "/api/$1" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/api/(.*)", "destination": "/api/$1" }
   ]
 }
-

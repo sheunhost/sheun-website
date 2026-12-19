@@ -8,6 +8,7 @@ export default function PrivacyPolicy() {
     <PageWrapper
       title="Privacy Policy | Sheun Hub"
       description="Read the Privacy Policy for Sheun Hub to understand how we collect, use, and protect your personal information and data during our Shopify development and SEO services."
+      canonical="/privacy-policy"
     >
       <section className="page-hero-padding pb-16 md:pb-24 bg-navy relative overflow-hidden">
         <div className="container mx-auto px-6 relative z-10">

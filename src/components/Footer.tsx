@@ -177,8 +177,12 @@ export default function Footer() {
             <ul className="space-y-3 text-sm font-medium mb-6">
               <li><Link to="/portfolio" className="text-[#F9FAFB]/85 hover:text-[#C4B5FD] transition-colors">Case Studies &amp; Work</Link></li>
               <li><Link to="/about" className="text-[#F9FAFB]/85 hover:text-[#C4B5FD] transition-colors">About Sheun Hub</Link></li>
+              <li><Link to="/calculator" className="text-[#F9FAFB]/85 hover:text-[#C4B5FD] transition-colors">Shopify ROI Calculator</Link></li>
+              <li><Link to="/christmas-2027" className="text-[#F9FAFB]/85 hover:text-[#C4B5FD] transition-colors">Christmas 2027 Offer</Link></li>
               <li><Link to="/blog" className="text-[#F9FAFB]/85 hover:text-[#C4B5FD] transition-colors">Shopify Blog</Link></li>
               <li><Link to="/blog/prepare-ecommerce-store-for-2027" className="text-[#FB923C] hover:text-white transition-colors">Prepare Store for 2027</Link></li>
+              <li><Link to="/blog/shopify-seo-guide" className="text-[#F9FAFB]/85 hover:text-[#C4B5FD] transition-colors">Shopify SEO Guide</Link></li>
+              <li><Link to="/blog/shopify-speed-optimization" className="text-[#F9FAFB]/85 hover:text-[#C4B5FD] transition-colors">Speed Optimization Guide</Link></li>
               <li><Link to="/contact" className="text-[#F9FAFB]/85 hover:text-[#C4B5FD] transition-colors">Contact</Link></li>
             </ul>
             <div className="space-y-2.5 text-sm">
@@ -230,10 +234,13 @@ export default function Footer() {
           <p className="text-xs text-[#F9FAFB]/75 font-medium text-center md:text-left">
             © 2026 Sheun Hub. All rights reserved.
           </p>
-          <div className="flex items-center gap-6 text-xs font-medium text-[#F9FAFB]/80">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-medium text-[#F9FAFB]/80">
             <Link to="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
             <Link to="/terms-of-service" className="hover:text-white transition-colors">Terms of Service</Link>
             <Link to="/automation" className="hover:text-white transition-colors">Automation Portal</Link>
+            <Link to="/automation/services" className="hover:text-white transition-colors">Automation Services</Link>
+            <Link to="/automation/industries" className="hover:text-white transition-colors">Automation Industries</Link>
+            <Link to="/automation/contact" className="hover:text-white transition-colors">Automation Contact</Link>
           </div>
         </div>
       </div>

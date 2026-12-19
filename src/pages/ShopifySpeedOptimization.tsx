@@ -227,8 +227,8 @@ export default function ShopifySpeedOptimization({ isEmbedded = false }: { isEmb
       title="How to Speed Up Your Shopify Store in 2026 | Sheun Hub"
       description="Step-by-step guide to Shopify speed optimization and Core Web Vitals. Eliminate script bloat, lazy-load assets, and achieve sub-1.5s mobile load times."
       keywords="Shopify Speed Optimization, Core Web Vitals Shopify, improve Shopify pagespeed, Shopify developer speed, Shopify speed optimization, Shopify speed expert"
-      canonical="/shopify-speed-optimization"
-      image="/blog/blog-2.jpg"
+      canonical="/blog/shopify-speed-optimization"
+      image="/blog/blog-2.webp"
       type="article"
       articlePublishedTime="2026-04-10T08:00:00Z"
       articleModifiedTime="2026-09-21T08:00:00Z"
@@ -241,7 +241,7 @@ export default function ShopifySpeedOptimization({ isEmbedded = false }: { isEmb
       </div>
       <div className="container mx-auto px-6 max-w-4xl">
         <SocialShare
-          url="https://www.sheun.online/shopify-speed-optimization"
+          url="https://www.sheun.online/blog/shopify-speed-optimization"
           title={postData.heading}
           description={postData.description}
           image={postData.image}

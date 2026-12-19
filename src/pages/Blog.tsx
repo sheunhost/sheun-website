@@ -11,6 +11,7 @@ const categories = ["All", "Shopify Tips", "Dropshipping", "Store Migration", "S
 const posts = [
   {
     id: 1,
+    slug: "shopify-settings-guide",
     title: "10 Shopify Settings Most Store Owners Miss (And Why They Cost You Sales)",
     category: "Shopify Tips",
     excerpt: "Hidden configuration errors in your Shopify admin can stifle your growth. In this technical audit, we reveal the high-impact settings from tax calculation triggers to checkout script optimization that are often overlooked by even seasoned merchants.",
@@ -21,6 +22,7 @@ const posts = [
   },
   {
     id: 2,
+    slug: "shopify-speed-optimization",
     title: "How to Speed Up Your Shopify Store in 2026 (Step by Step)",
     category: "Shopify Tips",
     excerpt: "Mobile conversion rates are directly proportional to page load speeds. Our 2026 performance framework covers server-side Liquid logic, the transition to AVIF image formats, and advanced script management via GTM to achieve sub-1.5s load times.",
@@ -30,6 +32,7 @@ const posts = [
   },
   {
     id: 3,
+    slug: "best-dropshipping-apps",
     title: "The Best Shopify Apps for Dropshipping Stores in 2026",
     category: "Dropshipping",
     excerpt: "Efficiency is the only path to profit in a competitive ad market. We analyze the technical Core Four ecosystem: Zendrop for supply chain integrity, Loox for visual trust, ReConvert for post-purchase AOV expansion, and Klaviyo for lifecycle retention.",
@@ -39,6 +42,7 @@ const posts = [
   },
   {
     id: 4,
+    slug: "fashion-dropshipping-guide",
     title: "How to Build a Profitable Fashion Dropshipping Store on Shopify",
     category: "Dropshipping",
     excerpt: "Fashion requires a different architectural DNA. From multi-variant image handling to architecting an influencer-ready storefront, we break down the strategic blueprint for building a high-growth fashion brand that commands premium margins.",
@@ -48,6 +52,7 @@ const posts = [
   },
   {
     id: 5,
+    slug: "woocommerce-to-shopify-migration",
     title: "How to Migrate from WooCommerce to Shopify Without Losing SEO",
     category: "Store Migration",
     excerpt: "Migrating platforms shouldn't mean sacrificing your organic traffic. This technical manual details our zero-loss migration protocol, including URL regex matching, historical metadata structural synchronization, and critical SEO canonical management.",
@@ -57,6 +62,7 @@ const posts = [
   },
   {
     id: 6,
+    slug: "shopify-seo-guide",
     title: "Shopify SEO in 2026: The Beginner's Complete Guide",
     category: "SEO",
     excerpt: "Break free from the paid ad cycle. This comprehensive primer introduces you to the world of technical and on-page SEO specifically for the Shopify platform, helping you build a compounding asset that drives organic sales on autopilot.",
@@ -66,6 +72,7 @@ const posts = [
   },
   {
     id: 7,
+    slug: "leveraging-shopify-markets",
     title: "Leveraging Shopify Markets for International Sales",
     category: "eCommerce Growth",
     excerpt: "Unlock global revenue with Shopify Markets. A comprehensive guide on currency conversion, language localization, and international shipping strategies.",
@@ -75,6 +82,7 @@ const posts = [
   },
   {
     id: 8,
+    slug: "shopify-not-converting",
     title: "Shopify Store Not Converting? The 5 Common Killers (and the Fixes)",
     category: "eCommerce Growth",
     excerpt: "Is your Shopify store getting traffic but no sales? Discover the 5 most common conversion killers from weak hero copy to slow mobile performance and how to fix them today.",
@@ -305,7 +313,7 @@ export default function Blog() {
                         <p className="text-xs text-[#475569] dark:text-white/75 font-serif italic">{featuredPost.date} · {featuredPost.readTime}</p>
                       </div>
                     </div>
-                    <Link to="/blog/1" className="btn-shine w-full sm:w-auto bg-navy dark:bg-white/15 text-white px-8 py-4 rounded-full font-bold text-base flex items-center justify-center gap-3 group-hover:bg-[#6D28D9] group-hover:text-white transition-all duration-300 shadow-xl min-h-[48px]">
+                    <Link to={`/blog/${featuredPost.slug}`} className="btn-shine w-full sm:w-auto bg-navy dark:bg-white/15 text-white px-8 py-4 rounded-full font-bold text-base flex items-center justify-center gap-3 group-hover:bg-[#6D28D9] group-hover:text-white transition-all duration-300 shadow-xl min-h-[48px]">
                       Read Article <ArrowRight size={18} />
                     </Link>
                   </div>
@@ -351,7 +359,7 @@ export default function Blog() {
                 <div
                   className="group cursor-pointer space-y-8 block bg-light dark:bg-white/5 rounded-3xl overflow-hidden border border-navy/5 dark:border-white/10 p-6 shadow-sm hover:shadow-xl transition-all h-full"
                 >
-                  <Link to={`/blog/${post.id}`} className="block">
+                  <Link to={`/blog/${post.slug}`} className="block">
                     <div className="aspect-[16/9] rounded-2xl overflow-hidden relative shadow-md">
                       <img
                         src={post.image.replace('.webp', '-card.webp')}
@@ -366,7 +374,7 @@ export default function Blog() {
                           e.currentTarget.src = "/blog/placeholder-card.webp";
                         }}
                         className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
-                        loading={post.id <= 3 ? "eager" : "lazy"}
+                        loading={Number(post.id) <= 3 ? "eager" : "lazy"}
                       />
                       <div className="absolute top-4 left-4">
                         <span className="bg-white/90 dark:bg-navy/90 backdrop-blur-xl text-navy dark:text-white text-[10px] font-bold uppercase tracking-[0.2em] px-4 py-1.5 rounded-full shadow-md">

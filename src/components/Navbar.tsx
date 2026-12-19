@@ -185,77 +185,79 @@ export default function Navbar() {
                   </button>
                 </div>
 
-                <AnimatePresence>
-                  {isServicesDropdownOpen && (
-                    <motion.div
-                      initial={{ opacity: 0, y: 10 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: 10 }}
-                      transition={{ duration: 0.18 }}
-                      className="fixed left-1/2 -translate-x-1/2 top-[calc(var(--header-h)-4px)] w-[min(92vw,1060px)] bg-white dark:bg-[#0B132B] rounded-3xl shadow-2xl border border-[#E2E8F0] dark:border-white/15 p-6 z-50"
-                    >
-                      <div className="flex items-center justify-between pb-4 mb-5 border-b border-[#E2E8F0] dark:border-white/10">
-                        <div>
-                          <p className="text-xs font-bold uppercase tracking-widest text-[#6D28D9] dark:text-[#A78BFA]">
-                            Shopify Service Architecture
-                          </p>
-                          <p className="text-sm text-[#475569] dark:text-white/70">
-                            Five specialized areas covering migration, development, maintenance, optimization, and retention.
-                          </p>
-                        </div>
-                        <Link
-                          to="/services"
-                          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#6D28D9] dark:text-[#A78BFA] hover:underline shrink-0"
-                        >
-                          View All Categories <ArrowRight size={14} />
-                        </Link>
-                      </div>
-
-                      <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
-                        {categoryOrder.map((catId) => {
-                          const cat = serviceCategories[catId];
-                          return (
-                            <div
-                              key={cat.id}
-                              className="p-3.5 rounded-2xl bg-[#F8FAFC] dark:bg-white/[0.04] border border-[#E2E8F0] dark:border-white/10 flex flex-col justify-between space-y-3"
-                            >
-                              <div className="space-y-2.5">
-                                <Link
-                                  to={cat.path}
-                                  className="block font-bold text-xs uppercase tracking-wider text-[#0F172A] dark:text-white hover:text-[#6D28D9] dark:hover:text-[#A78BFA] transition-colors"
-                                >
-                                  {cat.name}
-                                </Link>
-                                <ul className="space-y-1.5">
-                                  {cat.serviceIds.map((svcId) => {
-                                    const svc = individualServices[svcId];
-                                    if (!svc) return null;
-                                    return (
-                                      <li key={svc.id}>
-                                        <Link
-                                          to={svc.path}
-                                          className="text-xs text-[#475569] dark:text-white/70 hover:text-[#6D28D9] dark:hover:text-white transition-colors block py-0.5 leading-snug"
-                                        >
-                                          {svc.title}
-                                        </Link>
-                                      </li>
-                                    );
-                                  })}
-                                </ul>
-                              </div>
-                              <Link
-                                to={cat.path}
-                                className="inline-flex items-center gap-1 text-[11px] font-bold text-[#6D28D9] dark:text-[#A78BFA] hover:underline pt-2 border-t border-[#E2E8F0] dark:border-white/10"
-                              >
-                                Category Overview <ArrowRight size={12} />
-                              </Link>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </motion.div>
+                <div
+                  aria-hidden={!isServicesDropdownOpen}
+                  className={cn(
+                    "fixed left-1/2 -translate-x-1/2 top-[calc(var(--header-h)-4px)] w-[min(92vw,1060px)] bg-white dark:bg-[#0B132B] rounded-3xl shadow-2xl border border-[#E2E8F0] dark:border-white/15 p-6 z-50 transition-all duration-150",
+                    isServicesDropdownOpen
+                      ? "opacity-100 translate-y-0 pointer-events-auto visible"
+                      : "opacity-0 translate-y-2 pointer-events-none invisible"
                   )}
-                </AnimatePresence>
+                >
+                  <div className="flex items-center justify-between pb-4 mb-5 border-b border-[#E2E8F0] dark:border-white/10">
+                    <div>
+                      <p className="text-xs font-bold uppercase tracking-widest text-[#6D28D9] dark:text-[#A78BFA]">
+                        Shopify Service Architecture
+                      </p>
+                      <p className="text-sm text-[#475569] dark:text-white/70">
+                        Five specialized areas covering migration, development, maintenance, optimization, and retention.
+                      </p>
+                    </div>
+                    <Link
+                      to="/services"
+                      tabIndex={isServicesDropdownOpen ? 0 : -1}
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#6D28D9] dark:text-[#A78BFA] hover:underline shrink-0"
+                    >
+                      View All Categories <ArrowRight size={14} />
+                    </Link>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                    {categoryOrder.map((catId) => {
+                      const cat = serviceCategories[catId];
+                      return (
+                        <div
+                          key={cat.id}
+                          className="p-3.5 rounded-2xl bg-[#F8FAFC] dark:bg-white/[0.04] border border-[#E2E8F0] dark:border-white/10 flex flex-col justify-between space-y-3"
+                        >
+                          <div className="space-y-2.5">
+                            <Link
+                              to={cat.path}
+                              tabIndex={isServicesDropdownOpen ? 0 : -1}
+                              className="block font-bold text-xs uppercase tracking-wider text-[#0F172A] dark:text-white hover:text-[#6D28D9] dark:hover:text-[#A78BFA] transition-colors"
+                            >
+                              {cat.name}
+                            </Link>
+                            <ul className="space-y-1.5">
+                              {cat.serviceIds.map((svcId) => {
+                                const svc = individualServices[svcId];
+                                if (!svc) return null;
+                                return (
+                                  <li key={svc.id}>
+                                    <Link
+                                      to={svc.path}
+                                      tabIndex={isServicesDropdownOpen ? 0 : -1}
+                                      className="text-xs text-[#475569] dark:text-white/70 hover:text-[#6D28D9] dark:hover:text-white transition-colors block py-0.5 leading-snug"
+                                    >
+                                      {svc.title}
+                                    </Link>
+                                  </li>
+                                );
+                              })}
+                            </ul>
+                          </div>
+                          <Link
+                            to={cat.path}
+                            tabIndex={isServicesDropdownOpen ? 0 : -1}
+                            className="inline-flex items-center gap-1 text-[11px] font-bold text-[#6D28D9] dark:text-[#A78BFA] hover:underline pt-2 border-t border-[#E2E8F0] dark:border-white/10"
+                          >
+                            Category Overview <ArrowRight size={12} />
+                          </Link>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
               </div>
 
               {primaryLinks.slice(1).map((link) => {

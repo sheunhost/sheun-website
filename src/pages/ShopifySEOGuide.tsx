@@ -188,10 +188,10 @@ export default function ShopifySEOGuide({ isEmbedded = false }: { isEmbedded?: b
       title="Shopify SEO in 2026: The Complete Guide | Sheun Hub"
       description="The definitive blueprint for technical and on-page Shopify SEO. Master keyword research, collection architecture, speed optimization, and structured data schemas."
       keywords="Shopify SEO Guide, Shopify SEO 2026, eCommerce SEO Strategy, Shopify Product Schema, Technical Shopify SEO, Sheun Hub SEO"
-      canonical="/shopify-seo-guide"
-      image="/blog/blog-6.jpg"
+      canonical="/blog/shopify-seo-guide"
+      image="/blog/blog-6.webp"
       type="article"
-      articlePublishedTime="2026-04-21T08:00:00Z"
+      articlePublishedTime="2026-03-30T08:00:00Z"
       articleModifiedTime="2026-09-21T08:00:00Z"
       articleAuthor="Emmanuel Adedayo (Sheun)"
       articleSection="SEO"
@@ -202,7 +202,7 @@ export default function ShopifySEOGuide({ isEmbedded = false }: { isEmbedded?: b
       </div>
       <div className="container mx-auto px-6 max-w-4xl">
         <SocialShare
-          url="https://www.sheun.online/shopify-seo-guide"
+          url="https://www.sheun.online/blog/shopify-seo-guide"
           title={postData.heading}
           description={postData.description}
           image={postData.image}

@@ -17,18 +17,19 @@ interface PageWrapperProps {
   keywords?: string;
   schema?: Record<string, any> | Record<string, any>[];
   image?: string;
-  type?: 'website' | 'article';
+  type?: 'website' | 'article' | 'blog';
   articlePublishedTime?: string;
   articleModifiedTime?: string;
   articleAuthor?: string;
   articleSection?: string;
   breadcrumbs?: BreadcrumbItem[];
+  noindex?: boolean;
 }
 
-export default function PageWrapper({ 
-  children, 
-  className, 
-  title, 
+export default function PageWrapper({
+  children,
+  className,
+  title,
   description,
   canonical,
   keywords,
@@ -39,19 +40,21 @@ export default function PageWrapper({
   articleModifiedTime,
   articleAuthor,
   articleSection,
-  breadcrumbs
+  breadcrumbs,
+  noindex = false,
 }: PageWrapperProps) {
   const location = useLocation();
-  
-  // If title is explicitly provided, use it. Otherwise, fallback to the default global title.
-  const fullTitle = title ? title : "Shopify Migration, Development & Support | Sheun Hub";
+
+  const fullTitle = title ? title : "Shopify Development & E-Commerce Growth | Sheun Hub";
   const defaultDesc = "Sheun Hub helps e-commerce businesses migrate to Shopify, build professionally developed online stores, resolve technical problems, and improve store performance.";
-  const defaultImage = "/og-image.png";
-  const ogImage = image || defaultImage;
-  
-  // Use provided canonical or fall back to current path
+  const defaultImage = "https://www.sheun.online/og-image.png";
+  const ogImage = image
+    ? (image.startsWith("http") ? image : `https://www.sheun.online${image.startsWith("/") ? "" : "/"}${image}`)
+    : defaultImage;
+
   const currentPath = canonical || location.pathname;
-  const canonicalUrl = `https://www.sheun.online${currentPath === "/" ? "" : currentPath}`;
+  const normalizedPath = currentPath === "/" ? "" : currentPath.replace(/\/+$/, "");
+  const canonicalUrl = `https://www.sheun.online${normalizedPath}`;
 
   const defaultSchema = {
     "@context": "https://schema.org",
@@ -67,13 +70,20 @@ export default function PageWrapper({
       "@type": "Person",
       "name": "Emmanuel Adedayo (Sheun)",
       "jobTitle": "Founder & Lead Developer",
-      "image": "https://www.sheun.online/about/sheun-founder.webp"
+      "image": "https://www.sheun.online/about/sheun-founder.webp",
+      "sameAs": [
+        "https://www.linkedin.com/in/sheun-hub-26b876321",
+        "https://www.upwork.com/freelancers/~017eb19011cd354946",
+        "https://github.com/sheunhost",
+        "https://twitter.com/sheunhub"
+      ]
     },
     "description": description || defaultDesc,
     "sameAs": [
+      "https://www.linkedin.com/in/sheun-hub-26b876321",
+      "https://www.upwork.com/freelancers/~017eb19011cd354946",
       "https://github.com/sheunhost",
-      "https://twitter.com/sheunhub",
-      "https://www.linkedin.com/in/sheun-hub-26b876321"
+      "https://twitter.com/sheunhub"
     ],
     "areaServed": "Worldwide",
     "knowsAbout": [
@@ -102,7 +112,7 @@ export default function PageWrapper({
 
   const finalSchema = schema || defaultSchema;
 
-  const breadcrumbSchema = currentPath !== '/' ? {
+  const breadcrumbSchema = !noindex && currentPath !== '/' ? {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": breadcrumbs && breadcrumbs.length > 0
@@ -128,33 +138,32 @@ export default function PageWrapper({
         ]
   } : null;
 
-
   return (
     <>
-      <SEO 
-        title={fullTitle} 
-        description={description || defaultDesc} 
-        canonical={canonicalUrl} 
-        schema={finalSchema} 
-        breadcrumbSchema={breadcrumbSchema} 
-        keywords={keywords} 
+      <SEO
+        title={fullTitle}
+        description={description || defaultDesc}
+        canonical={canonicalUrl}
+        schema={finalSchema}
+        breadcrumbSchema={breadcrumbSchema}
+        keywords={keywords}
         image={ogImage}
         type={type}
         articlePublishedTime={articlePublishedTime}
         articleModifiedTime={articleModifiedTime}
         articleAuthor={articleAuthor}
         articleSection={articleSection}
+        noindex={noindex}
       />
-      <motion.main
-        initial={{ opacity: 0, y: 20 }}
+      <motion.div
+        initial={false}
         animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -20 }}
-      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-      className={className}
-    >
-      
-      {children}
-    </motion.main>
+        exit={{ opacity: 0, y: -12 }}
+        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        className={className}
+      >
+        {children}
+      </motion.div>
     </>
   );
 }

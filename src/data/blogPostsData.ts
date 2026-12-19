@@ -170,7 +170,7 @@ export const blogPostsData: Record<string, BlogPostData> = {
     relevantServices: [
       {
         title: "Shopify Data & Platform Migration",
-        path: "/services/migration",
+        path: "/shopify-migration",
         tag: "Zero-Downtime Migration",
         description: "Flawless migration of products, customer orders, blogs, reviews, and 1:1 301 redirect maps to Shopify."
       },
@@ -333,7 +333,7 @@ export function getAllBlogPosts(): BlogPostData[] {
 /**
  * Get full canonical URL for a blog post
  */
-export function getBlogCanonicalUrl(post: BlogPostData, preferredMode: 'slug' | 'id' = 'id'): string {
+export function getBlogCanonicalUrl(post: BlogPostData, preferredMode: 'slug' | 'id' = 'slug'): string {
   const path = preferredMode === 'slug' ? `/blog/${post.slug}` : `/blog/${post.id}`;
   return `https://www.sheun.online${path}`;
 }
@@ -342,7 +342,10 @@ export function getBlogCanonicalUrl(post: BlogPostData, preferredMode: 'slug' | 
  * Generate complete BlogPosting Article JSON-LD Structured Data
  */
 export function generateBlogSchema(post: BlogPostData, canonicalUrl?: string) {
-  const fullUrl = canonicalUrl || `https://www.sheun.online/blog/${post.id}`;
+  const fullUrl = canonicalUrl || `https://www.sheun.online/blog/${post.slug}`;
+  const fullImageUrl = post.image.startsWith("http")
+    ? post.image
+    : `https://www.sheun.online${post.image.startsWith("/") ? "" : "/"}${post.image}`;
 
   return {
     "@context": "https://schema.org",
@@ -351,10 +354,7 @@ export function generateBlogSchema(post: BlogPostData, canonicalUrl?: string) {
     "headline": post.heading,
     "name": post.title,
     "description": post.description,
-    "image": [
-      post.image,
-      post.image.includes("?") ? `${post.image}&w=1200&h=630` : `${post.image}?w=1200&h=630`
-    ],
+    "image": [fullImageUrl],
     "datePublished": post.datePublished,
     "dateModified": post.dateModified,
     "mainEntityOfPage": {
@@ -368,9 +368,10 @@ export function generateBlogSchema(post: BlogPostData, canonicalUrl?: string) {
       "jobTitle": "Founder & Lead Developer",
       "url": "https://www.sheun.online/about",
       "sameAs": [
+        "https://www.linkedin.com/in/sheun-hub-26b876321",
+        "https://www.upwork.com/freelancers/~017eb19011cd354946",
         "https://github.com/sheunhost",
-        "https://twitter.com/sheunhub",
-        "https://www.linkedin.com/in/sheun-hub-26b876321"
+        "https://twitter.com/sheunhub"
       ]
     },
     "publisher": {

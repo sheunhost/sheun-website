@@ -175,10 +175,10 @@ export default function FashionDropshippingGuide({ isEmbedded = false }: { isEmb
       title="How to Build a Profitable Fashion Dropshipping Store on Shopify | Sheun Hub"
       description="Learn how to launch and scale a profitable fashion dropshipping brand on Shopify. Master niche selection, supplier vetting, custom sizing charts, and viral TikTok UGC marketing."
       keywords="Fashion Dropshipping Shopify, Apparel Dropshipping Guide, Clothing Brand Shopify, High Margin Dropshipping, Shopify Fashion Store Setup, Sheun Hub Fashion"
-      canonical="/fashion-dropshipping-guide"
-      image="/blog/blog-4.jpg"
+      canonical="/blog/fashion-dropshipping-guide"
+      image="/blog/blog-4.webp"
       type="article"
-      articlePublishedTime="2026-04-20T08:00:00Z"
+      articlePublishedTime="2026-04-05T08:00:00Z"
       articleModifiedTime="2026-09-21T08:00:00Z"
       articleAuthor="Emmanuel Adedayo (Sheun)"
       articleSection="Dropshipping"
@@ -189,7 +189,7 @@ export default function FashionDropshippingGuide({ isEmbedded = false }: { isEmb
       </div>
       <div className="container mx-auto px-6 max-w-4xl">
         <SocialShare
-          url="https://www.sheun.online/fashion-dropshipping-guide"
+          url="https://www.sheun.online/blog/fashion-dropshipping-guide"
           title={postData.heading}
           description={postData.description}
           image={postData.image}

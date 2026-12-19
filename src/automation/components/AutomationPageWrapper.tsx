@@ -12,6 +12,7 @@ interface AutomationPageWrapperProps {
   keywords?: string;
   schema?: Record<string, any>;
   image?: string;
+  noindex?: boolean;
 }
 
 export default function AutomationPageWrapper({
@@ -22,7 +23,8 @@ export default function AutomationPageWrapper({
   canonical,
   keywords,
   schema,
-  image
+  image,
+  noindex = false
 }: AutomationPageWrapperProps) {
   const location = useLocation();
 
@@ -32,10 +34,13 @@ export default function AutomationPageWrapper({
 
   const defaultDesc = description || "Sheun Hub builds intelligent AI workflows, custom GoHighLevel CRMs, AI chatbots, voice agents, and business process automations that scale operations without extra headcount.";
   
-  const defaultImage = image || "https://www.sheun.online/og-image.png";
+  const defaultImage = image
+    ? (image.startsWith("http") ? image : `https://www.sheun.online${image.startsWith("/") ? "" : "/"}${image}`)
+    : "https://www.sheun.online/og-image.png";
   
   const currentPath = canonical || location.pathname;
-  const canonicalUrl = `https://www.sheun.online${currentPath === "/" ? "/automation" : currentPath}`;
+  const normalizedPath = currentPath === "/" ? "/automation" : currentPath.replace(/\/+$/, "");
+  const canonicalUrl = `https://www.sheun.online${normalizedPath}`;
 
   const defaultSchema = {
     "@context": "https://schema.org",
@@ -95,7 +100,7 @@ export default function AutomationPageWrapper({
 
   const finalSchema = schema || defaultSchema;
 
-  const breadcrumbSchema = currentPath !== '/automation' ? {
+  const breadcrumbSchema = !noindex && currentPath !== '/automation' ? {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     "itemListElement": [
@@ -129,17 +134,18 @@ export default function AutomationPageWrapper({
         schema={finalSchema} 
         breadcrumbSchema={breadcrumbSchema} 
         keywords={keywords} 
-        image={defaultImage} 
+        image={defaultImage}
+        noindex={noindex}
       />
       <motion.div
-        initial={{ opacity: 0, y: 12 }}
+        initial={false}
         animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: -12 }}
-      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-      className={`min-h-screen bg-white text-[#0F172A] selection:bg-cyan-500 selection:text-white ${className || ""}`}
-    >
-      {children}
-    </motion.div>
+        exit={{ opacity: 0, y: -12 }}
+        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        className={`min-h-screen bg-white text-[#0F172A] selection:bg-cyan-500 selection:text-white ${className || ""}`}
+      >
+        {children}
+      </motion.div>
     </>
   );
 }

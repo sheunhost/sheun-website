@@ -1,4 +1,3 @@
-import React from 'react';
 import { Helmet } from 'react-helmet-async';
 
 interface SEOProps {
@@ -9,34 +8,38 @@ interface SEOProps {
   breadcrumbSchema?: any;
   keywords?: string;
   image?: string;
-  type?: 'website' | 'article';
+  type?: 'website' | 'article' | 'blog';
   articlePublishedTime?: string;
   articleModifiedTime?: string;
   articleAuthor?: string;
   articleSection?: string;
+  noindex?: boolean;
 }
 
-export function SEO({ 
-  title, 
-  description, 
-  canonical, 
-  schema, 
-  breadcrumbSchema, 
-  keywords, 
+export function SEO({
+  title,
+  description,
+  canonical,
+  schema,
+  breadcrumbSchema,
+  keywords,
   image,
   type = 'website',
   articlePublishedTime,
   articleModifiedTime,
   articleAuthor,
-  articleSection
+  articleSection,
+  noindex = false,
 }: SEOProps) {
-  const canonicalUrl = canonical.startsWith('http') 
-    ? canonical 
+  const canonicalUrl = canonical.startsWith('http')
+    ? canonical
     : `https://www.sheun.online${canonical.startsWith('/') ? '' : '/'}${canonical}`;
 
-  const fullImageUrl = image 
-    ? (image.startsWith('http') ? image : `https://www.sheun.online${image.startsWith('/') ? '' : '/'}${image}`) 
+  const fullImageUrl = image
+    ? (image.startsWith('http') ? image : `https://www.sheun.online${image.startsWith('/') ? '' : '/'}${image}`)
     : 'https://www.sheun.online/og-image.png';
+
+  const ogType = type === 'blog' ? 'website' : type;
 
   return (
     <Helmet>
@@ -44,16 +47,18 @@ export function SEO({
       <title>{title}</title>
       <meta name="description" content={description} />
       {keywords && <meta name="keywords" content={keywords} />}
-      
+      <meta name="author" content="Emmanuel Adedayo (Sheun)" />
+      <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+
       {/* Self-referencing Canonical */}
-      <link rel="canonical" href={canonicalUrl} />
-      
+      {!noindex && <link rel="canonical" href={canonicalUrl} />}
+
       {/* Open Graph / Facebook & LinkedIn */}
       <meta property="og:site_name" content="Sheun Hub" />
-      <meta property="og:type" content={type} />
+      <meta property="og:type" content={ogType} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
-      <meta property="og:url" content={canonicalUrl} />
+      {!noindex && <meta property="og:url" content={canonicalUrl} />}
       <meta property="og:image" content={fullImageUrl} />
       <meta property="og:image:secure_url" content={fullImageUrl} />
       <meta property="og:image:width" content="1200" />
@@ -73,7 +78,7 @@ export function SEO({
       {type === 'article' && articleSection && (
         <meta property="article:section" content={articleSection} />
       )}
-      
+
       {/* Twitter / X Cards */}
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:site" content="@sheunhub" />
@@ -82,15 +87,15 @@ export function SEO({
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={fullImageUrl} />
       <meta name="twitter:image:alt" content={title} />
-      
+
       {/* Schema.org Structured Data */}
-      {schema && (
+      {!noindex && schema && (
         <script type="application/ld+json">
           {JSON.stringify(schema)}
         </script>
       )}
-      
-      {breadcrumbSchema && (
+
+      {!noindex && breadcrumbSchema && (
         <script type="application/ld+json">
           {JSON.stringify(breadcrumbSchema)}
         </script>
@@ -98,5 +103,3 @@ export function SEO({
     </Helmet>
   );
 }
-
-

@@ -1,112 +1,114 @@
 import fs from 'fs';
 import path from 'path';
 
-const baseRoutes = [
-  { url: '/', priority: '1.0', changefreq: 'weekly' },
-  { url: '/about', priority: '0.8', changefreq: 'monthly' },
-  { url: '/services', priority: '0.9', changefreq: 'weekly' },
-  { url: '/shopify-migration', priority: '1.0', changefreq: 'weekly' },
-  { url: '/shopify-migration/woocommerce-to-shopify', priority: '0.9', changefreq: 'monthly' },
-  { url: '/shopify-migration/wix-to-shopify', priority: '0.9', changefreq: 'monthly' },
-  { url: '/shopify-migration/wordpress-to-shopify', priority: '0.9', changefreq: 'monthly' },
-  { url: '/shopify-migration/squarespace-to-shopify', priority: '0.9', changefreq: 'monthly' },
-  { url: '/shopify-migration/etsy-to-shopify', priority: '0.9', changefreq: 'monthly' },
-  { url: '/shopify-development', priority: '0.9', changefreq: 'weekly' },
-  { url: '/shopify-maintenance', priority: '0.9', changefreq: 'weekly' },
-  { url: '/shopify-optimization', priority: '0.9', changefreq: 'weekly' },
-  { url: '/marketing-retention', priority: '0.9', changefreq: 'weekly' },
-  { url: '/blog/prepare-ecommerce-store-for-2027', priority: '0.8', changefreq: 'monthly' },
-  { url: '/christmas-2027', priority: '0.9', changefreq: 'weekly' },
-  { url: '/portfolio', priority: '0.8', changefreq: 'monthly' },
-  { url: '/calculator', priority: '0.7', changefreq: 'monthly' },
-  { url: '/apply', priority: '0.8', changefreq: 'monthly' },
-  { url: '/blog', priority: '0.9', changefreq: 'weekly' },
-  { url: '/contact', priority: '0.8', changefreq: 'monthly' },
-  { url: '/privacy-policy', priority: '0.5', changefreq: 'yearly' },
-  { url: '/terms-of-service', priority: '0.5', changefreq: 'yearly' },
-  { url: '/shopify-seo-sprint', priority: '0.8', changefreq: 'monthly' },
-  { url: '/shopify-store-audit', priority: '0.8', changefreq: 'monthly' },
-  { url: '/shopify-not-converting', priority: '0.8', changefreq: 'monthly' },
-  { url: '/shopify-seo-guide', priority: '0.8', changefreq: 'monthly' },
-  { url: '/shopify-settings-guide', priority: '0.8', changefreq: 'monthly' },
-  { url: '/shopify-speed-optimization', priority: '0.8', changefreq: 'monthly' },
-  { url: '/woocommerce-to-shopify-migration', priority: '0.8', changefreq: 'monthly' },
-  { url: '/best-dropshipping-apps', priority: '0.8', changefreq: 'monthly' },
-  { url: '/fashion-dropshipping-guide', priority: '0.8', changefreq: 'monthly' },
-  { url: '/leveraging-shopify-markets', priority: '0.8', changefreq: 'monthly' },
-  // Automation Routes
-  { url: '/automation', priority: '1.0', changefreq: 'weekly' },
-  { url: '/automation/services', priority: '0.9', changefreq: 'weekly' },
-  { url: '/automation/solutions', priority: '0.8', changefreq: 'monthly' },
-  { url: '/automation/industries', priority: '0.8', changefreq: 'monthly' },
-  { url: '/automation/case-studies', priority: '0.8', changefreq: 'monthly' },
-  { url: '/automation/about', priority: '0.8', changefreq: 'monthly' },
-  { url: '/automation/faq', priority: '0.8', changefreq: 'monthly' },
-  { url: '/automation/contact', priority: '0.8', changefreq: 'monthly' },
-  { url: '/automation/privacy-policy', priority: '0.5', changefreq: 'yearly' },
-  { url: '/automation/terms', priority: '0.5', changefreq: 'yearly' },
-  { url: '/automation/services/ai-workflow-automation', priority: '0.8', changefreq: 'monthly' },
-  { url: '/automation/services/gohighlevel-crm', priority: '0.8', changefreq: 'monthly' },
-  { url: '/automation/services/ai-chatbots', priority: '0.8', changefreq: 'monthly' },
-  { url: '/automation/services/ai-voice-agents', priority: '0.8', changefreq: 'monthly' },
-  { url: '/automation/services/business-process-automation', priority: '0.8', changefreq: 'monthly' },
-  { url: '/automation/services/crm-integration', priority: '0.8', changefreq: 'monthly' },
-  { url: '/automation/services/email-marketing-automation', priority: '0.8', changefreq: 'monthly' },
-  { url: '/automation/services/custom-api-n8n-zapier', priority: '0.8', changefreq: 'monthly' }
-];
-
-const serviceIds = [
-  'setup',
-  'dropshipping',
-  'custom',
-  'plus',
-  'apps',
-  'bug',
-  'theme-troubleshooting',
-  'app-conflicts',
-  'technical-support',
-  'seo',
-  'speed',
-  'cro',
-  'email-marketing',
-  'paid-ads',
-  'influencer-affiliate'
-];
-
-const blogIds = [1, 2, 3, 4, 5, 6, 7, 8];
-const blogSlugs = [
-  'shopify-settings-guide',
-  'shopify-speed-optimization',
-  'best-dropshipping-apps',
-  'fashion-dropshipping-guide',
-  'woocommerce-to-shopify-migration',
-  'shopify-seo-guide',
-  'leveraging-shopify-markets',
-  'shopify-not-converting'
-];
-
+// Canonical, indexable URLs only.
+// Excludes redirected routes (/blog/1..8, root blog aliases, /seo-sprint, /audit, /visualizer, /services/migration)
+// and non-indexable utility routes (/automation/thank-you, /404).
+// Uses accurate lastmod dates rather than stamping every route with the current build date.
 const routes = [
-  ...baseRoutes,
-  ...serviceIds.map(id => ({ url: `/services/${id}`, priority: '0.8', changefreq: 'monthly' })),
-  ...blogIds.map(id => ({ url: `/blog/${id}`, priority: '0.8', changefreq: 'monthly' })),
-  ...blogSlugs.map(slug => ({ url: `/blog/${slug}`, priority: '0.8', changefreq: 'monthly' }))
+  // Core & Campaign Pages
+  { url: '/', lastmod: '2026-12-07', priority: '1.0', changefreq: 'weekly' },
+  { url: '/about', lastmod: '2026-09-21', priority: '0.8', changefreq: 'monthly' },
+  { url: '/services', lastmod: '2026-09-21', priority: '0.9', changefreq: 'weekly' },
+  { url: '/portfolio', lastmod: '2026-10-15', priority: '0.8', changefreq: 'monthly' },
+  { url: '/calculator', lastmod: '2026-09-21', priority: '0.7', changefreq: 'monthly' },
+  { url: '/apply', lastmod: '2026-09-21', priority: '0.8', changefreq: 'monthly' },
+  { url: '/blog', lastmod: '2026-12-05', priority: '0.9', changefreq: 'weekly' },
+  { url: '/contact', lastmod: '2026-09-21', priority: '0.8', changefreq: 'monthly' },
+  { url: '/privacy-policy', lastmod: '2026-04-01', priority: '0.4', changefreq: 'yearly' },
+  { url: '/terms-of-service', lastmod: '2026-12-19', priority: '0.4', changefreq: 'yearly' },
+  { url: '/shopify-seo-sprint', lastmod: '2026-09-21', priority: '0.8', changefreq: 'monthly' },
+  { url: '/shopify-store-audit', lastmod: '2026-09-21', priority: '0.8', changefreq: 'monthly' },
+  { url: '/christmas-2027', lastmod: '2026-12-07', priority: '0.9', changefreq: 'weekly' },
+  { url: '/blog/prepare-ecommerce-store-for-2027', lastmod: '2026-12-05', priority: '0.8', changefreq: 'monthly' },
+
+  // Category Overview Pages
+  { url: '/shopify-migration', lastmod: '2026-09-21', priority: '1.0', changefreq: 'weekly' },
+  { url: '/shopify-development', lastmod: '2026-09-21', priority: '0.9', changefreq: 'weekly' },
+  { url: '/shopify-maintenance', lastmod: '2026-09-21', priority: '0.9', changefreq: 'weekly' },
+  { url: '/shopify-optimization', lastmod: '2026-09-21', priority: '0.9', changefreq: 'weekly' },
+  { url: '/marketing-retention', lastmod: '2026-09-21', priority: '0.9', changefreq: 'weekly' },
+
+  // Platform-Specific Migration Pages
+  { url: '/shopify-migration/woocommerce-to-shopify', lastmod: '2026-09-21', priority: '0.9', changefreq: 'monthly' },
+  { url: '/shopify-migration/wix-to-shopify', lastmod: '2026-09-21', priority: '0.9', changefreq: 'monthly' },
+  { url: '/shopify-migration/wordpress-to-shopify', lastmod: '2026-09-21', priority: '0.9', changefreq: 'monthly' },
+  { url: '/shopify-migration/squarespace-to-shopify', lastmod: '2026-09-21', priority: '0.9', changefreq: 'monthly' },
+  { url: '/shopify-migration/etsy-to-shopify', lastmod: '2026-09-21', priority: '0.9', changefreq: 'monthly' },
+
+  // Individual Service Pages
+  { url: '/services/setup', lastmod: '2026-09-21', priority: '0.8', changefreq: 'monthly' },
+  { url: '/services/dropshipping', lastmod: '2026-09-21', priority: '0.8', changefreq: 'monthly' },
+  { url: '/services/custom', lastmod: '2026-09-21', priority: '0.8', changefreq: 'monthly' },
+  { url: '/services/plus', lastmod: '2026-09-21', priority: '0.8', changefreq: 'monthly' },
+  { url: '/services/apps', lastmod: '2026-09-21', priority: '0.8', changefreq: 'monthly' },
+  { url: '/services/bug', lastmod: '2026-09-21', priority: '0.8', changefreq: 'monthly' },
+  { url: '/services/theme-troubleshooting', lastmod: '2026-09-21', priority: '0.8', changefreq: 'monthly' },
+  { url: '/services/app-conflicts', lastmod: '2026-09-21', priority: '0.8', changefreq: 'monthly' },
+  { url: '/services/technical-support', lastmod: '2026-09-21', priority: '0.8', changefreq: 'monthly' },
+  { url: '/services/seo', lastmod: '2026-09-21', priority: '0.8', changefreq: 'monthly' },
+  { url: '/services/speed', lastmod: '2026-09-21', priority: '0.8', changefreq: 'monthly' },
+  { url: '/services/cro', lastmod: '2026-09-21', priority: '0.8', changefreq: 'monthly' },
+  { url: '/services/email-marketing', lastmod: '2026-09-21', priority: '0.8', changefreq: 'monthly' },
+  { url: '/services/paid-ads', lastmod: '2026-09-21', priority: '0.8', changefreq: 'monthly' },
+  { url: '/services/influencer-affiliate', lastmod: '2026-09-21', priority: '0.8', changefreq: 'monthly' },
+
+  // Canonical Blog Articles (/blog/<slug> only)
+  { url: '/blog/shopify-settings-guide', lastmod: '2026-09-21', priority: '0.8', changefreq: 'monthly' },
+  { url: '/blog/shopify-speed-optimization', lastmod: '2026-09-21', priority: '0.8', changefreq: 'monthly' },
+  { url: '/blog/best-dropshipping-apps', lastmod: '2026-09-21', priority: '0.8', changefreq: 'monthly' },
+  { url: '/blog/fashion-dropshipping-guide', lastmod: '2026-09-21', priority: '0.8', changefreq: 'monthly' },
+  { url: '/blog/woocommerce-to-shopify-migration', lastmod: '2026-09-21', priority: '0.8', changefreq: 'monthly' },
+  { url: '/blog/shopify-seo-guide', lastmod: '2026-09-21', priority: '0.8', changefreq: 'monthly' },
+  { url: '/blog/leveraging-shopify-markets', lastmod: '2026-09-21', priority: '0.8', changefreq: 'monthly' },
+  { url: '/blog/shopify-not-converting', lastmod: '2026-09-21', priority: '0.8', changefreq: 'monthly' },
+
+  // Automation Division Routes
+  { url: '/automation', lastmod: '2026-09-21', priority: '0.9', changefreq: 'weekly' },
+  { url: '/automation/services', lastmod: '2026-09-21', priority: '0.9', changefreq: 'weekly' },
+  { url: '/automation/solutions', lastmod: '2026-09-21', priority: '0.8', changefreq: 'monthly' },
+  { url: '/automation/industries', lastmod: '2026-09-21', priority: '0.8', changefreq: 'monthly' },
+  { url: '/automation/case-studies', lastmod: '2026-09-21', priority: '0.8', changefreq: 'monthly' },
+  { url: '/automation/about', lastmod: '2026-09-21', priority: '0.7', changefreq: 'monthly' },
+  { url: '/automation/faq', lastmod: '2026-09-21', priority: '0.7', changefreq: 'monthly' },
+  { url: '/automation/contact', lastmod: '2026-09-21', priority: '0.8', changefreq: 'monthly' },
+  { url: '/automation/privacy-policy', lastmod: '2026-04-01', priority: '0.4', changefreq: 'yearly' },
+  { url: '/automation/terms', lastmod: '2026-04-01', priority: '0.4', changefreq: 'yearly' },
+  { url: '/automation/services/ai-workflow-automation', lastmod: '2026-09-21', priority: '0.8', changefreq: 'monthly' },
+  { url: '/automation/services/gohighlevel-crm', lastmod: '2026-09-21', priority: '0.8', changefreq: 'monthly' },
+  { url: '/automation/services/ai-chatbots', lastmod: '2026-09-21', priority: '0.8', changefreq: 'monthly' },
+  { url: '/automation/services/ai-voice-agents', lastmod: '2026-09-21', priority: '0.8', changefreq: 'monthly' },
+  { url: '/automation/services/business-process-automation', lastmod: '2026-09-21', priority: '0.8', changefreq: 'monthly' },
+  { url: '/automation/services/crm-integration', lastmod: '2026-09-21', priority: '0.8', changefreq: 'monthly' },
+  { url: '/automation/services/email-marketing-automation', lastmod: '2026-09-21', priority: '0.8', changefreq: 'monthly' },
+  { url: '/automation/services/custom-api-n8n-zapier', lastmod: '2026-09-21', priority: '0.8', changefreq: 'monthly' },
 ];
 
-const date = new Date().toISOString().split('T')[0];
+const seen = new Set();
+for (const r of routes) {
+  if (seen.has(r.url)) {
+    throw new Error(`Duplicate URL in sitemap: ${r.url}`);
+  }
+  seen.add(r.url);
+}
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${routes.map(r => `  <url>
-    <loc>https://www.sheun.online${r.url.startsWith('/') ? r.url : `/${r.url}`}</loc>
-    <lastmod>${date}</lastmod>
+${routes
+  .map(
+    (r) => `  <url>
+    <loc>https://www.sheun.online${r.url}</loc>
+    <lastmod>${r.lastmod}</lastmod>
     <changefreq>${r.changefreq}</changefreq>
     <priority>${r.priority}</priority>
-  </url>`).join('\n')}
+  </url>`
+  )
+  .join('\n')}
 </urlset>`;
 
 fs.mkdirSync('public', { recursive: true });
-fs.writeFileSync('public/sitemap.xml', sitemap);
+fs.writeFileSync(path.join('public', 'sitemap.xml'), sitemap, 'utf8');
 if (fs.existsSync('dist')) {
-  fs.writeFileSync('dist/sitemap.xml', sitemap);
+  fs.writeFileSync(path.join('dist', 'sitemap.xml'), sitemap, 'utf8');
 }
-console.log(`Sitemap generated with ${routes.length} URLs!`);
+console.log(`Sitemap generated with ${routes.length} unique canonical URLs!`);

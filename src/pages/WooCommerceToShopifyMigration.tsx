@@ -188,10 +188,10 @@ export default function WooCommerceToShopifyMigration({ isEmbedded = false }: { 
       title="How to Migrate from WooCommerce to Shopify Without Losing SEO | Sheun Hub"
       description="The definitive WooCommerce to Shopify SEO migration checklist. Master 301 URL redirect mapping, structured data preservation, order history migration, and DNS cutover."
       keywords="WooCommerce to Shopify Migration, Shopify SEO Migration Guide, WooCommerce to Shopify 301 redirects, migrate store to shopify, WooCommerce SEO preserve"
-      canonical="/woocommerce-to-shopify-migration"
-      image="/blog/blog-5.jpg"
+      canonical="/blog/woocommerce-to-shopify-migration"
+      image="/blog/blog-5.webp"
       type="article"
-      articlePublishedTime="2026-04-21T08:00:00Z"
+      articlePublishedTime="2026-04-02T08:00:00Z"
       articleModifiedTime="2026-09-21T08:00:00Z"
       articleAuthor="Emmanuel Adedayo (Sheun)"
       articleSection="Shopify Tips"
@@ -202,7 +202,7 @@ export default function WooCommerceToShopifyMigration({ isEmbedded = false }: { 
       </div>
       <div className="container mx-auto px-6 max-w-4xl">
         <SocialShare
-          url="https://www.sheun.online/woocommerce-to-shopify-migration"
+          url="https://www.sheun.online/blog/woocommerce-to-shopify-migration"
           title={postData.heading}
           description={postData.description}
           image={postData.image}

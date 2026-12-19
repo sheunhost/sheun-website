@@ -33,11 +33,11 @@
 
 - [Prepare Your E-commerce Store for 2027](https://www.sheun.online/blog/prepare-ecommerce-store-for-2027): Seasonal technical readiness checklist covering migrations, Online Store 2.0, script cleanup, SEO, and international markets.
 - [Christmas 2027 Shopify Store Upgrade ($147 Offer)](https://www.sheun.online/christmas-2027): Seasonal campaign landing page offering all Shopify upgrade, migration, redesign, optimization, SEO, speed, and CRO services at the $147 USD Christmas discount rate (regularly $259).
-- [Shopify Settings Guide](https://www.sheun.online/shopify-settings-guide): Key Shopify admin settings affecting checkout conversion and global delivery.
-- [Shopify Speed Optimization](https://www.sheun.online/shopify-speed-optimization): Practical steps for Core Web Vitals and storefront speed improvements.
-- [WooCommerce to Shopify Migration Checklist](https://www.sheun.online/woocommerce-to-shopify-migration): Detailed URL mapping and SEO preservation steps.
-- [Shopify SEO Guide](https://www.sheun.online/shopify-seo-guide): Fundamentals of on-page and technical Shopify SEO.
-- [Leveraging Shopify Markets](https://www.sheun.online/leveraging-shopify-markets): Multi-currency rounding, duties calculation, and international storefront setup.
+- [Shopify Settings Guide](https://www.sheun.online/blog/shopify-settings-guide): Key Shopify admin settings affecting checkout conversion and global delivery.
+- [Shopify Speed Optimization](https://www.sheun.online/blog/shopify-speed-optimization): Practical steps for Core Web Vitals and storefront speed improvements.
+- [WooCommerce to Shopify Migration Checklist](https://www.sheun.online/blog/woocommerce-to-shopify-migration): Detailed URL mapping and SEO preservation steps.
+- [Shopify SEO Guide](https://www.sheun.online/blog/shopify-seo-guide): Fundamentals of on-page and technical Shopify SEO.
+- [Leveraging Shopify Markets](https://www.sheun.online/blog/leveraging-shopify-markets): Multi-currency rounding, duties calculation, and international storefront setup.
 
 ## AI Automation Division
 

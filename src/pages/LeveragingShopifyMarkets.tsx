@@ -181,8 +181,8 @@ export default function LeveragingShopifyMarkets({ isEmbedded = false }: { isEmb
       title="Leveraging Shopify Markets for International Sales | Sheun Hub"
       description="Unlock global eCommerce revenue with Shopify Markets. Master localized currency conversion, multi-language catalogs, customs duty computation, and international shipping."
       keywords="Shopify Markets, International eCommerce Shopify, Shopify Multi Currency, Shopify Localization, Cross Border eCommerce, Sheun Hub Markets"
-      canonical="/leveraging-shopify-markets"
-      image="/blog/blog-7.jpg"
+      canonical="/blog/leveraging-shopify-markets"
+      image="/blog/blog-7.webp"
       type="article"
       articlePublishedTime="2026-05-01T08:00:00Z"
       articleModifiedTime="2026-09-21T08:00:00Z"
@@ -195,7 +195,7 @@ export default function LeveragingShopifyMarkets({ isEmbedded = false }: { isEmb
       </div>
       <div className="container mx-auto px-6 max-w-4xl">
         <SocialShare
-          url="https://www.sheun.online/leveraging-shopify-markets"
+          url="https://www.sheun.online/blog/leveraging-shopify-markets"
           title={postData.heading}
           description={postData.description}
           image={postData.image}

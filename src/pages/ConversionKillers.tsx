@@ -231,10 +231,10 @@ export default function ConversionKillers({ isEmbedded = false }: { isEmbedded?:
       title="Why Your Shopify Store Isn't Converting (5 Killers) | Sheun Hub"
       description="Discover why your Shopify traffic isn't converting into sales. Learn how to fix weak hero copy, missing trust signals, poor product images, confusing navigation, and mobile speed."
       keywords="Shopify Conversion Rate Optimization, Shopify Store CRO, eCommerce conversion killers, Shopify bounce rate fix, improve Shopify sales, Sheun Hub conversion"
-      canonical="/conversion-killers"
-      image="/blog/blog-8.jpg"
+      canonical="/blog/shopify-not-converting"
+      image="/blog/blog-8.webp"
       type="article"
-      articlePublishedTime="2026-05-02T08:00:00Z"
+      articlePublishedTime="2026-05-15T08:00:00Z"
       articleModifiedTime="2026-09-21T08:00:00Z"
       articleAuthor="Emmanuel Adedayo (Sheun)"
       articleSection="CRO & Strategy"
@@ -245,7 +245,7 @@ export default function ConversionKillers({ isEmbedded = false }: { isEmbedded?:
       </div>
       <div className="container mx-auto px-6 max-w-4xl">
         <SocialShare
-          url="https://www.sheun.online/conversion-killers"
+          url="https://www.sheun.online/blog/shopify-not-converting"
           title={postData.heading}
           description={postData.description}
           image={postData.image}

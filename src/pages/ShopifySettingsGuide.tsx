@@ -310,8 +310,8 @@ export default function ShopifySettingsGuide({ isEmbedded = false }: { isEmbedde
       title="10 Shopify Settings Most Store Owners Miss | Sheun Hub"
       description="Audit hidden Shopify admin settings to boost conversion rates, optimize checkout pipelines, and streamline global delivery for international brands."
       keywords="Shopify Settings Guide, Shopify Backend Settings, Shopify checkout audit, Shopify international markets setup, Shopify configuration tips"
-      canonical="/shopify-settings-guide"
-      image="/blog/blog-1.jpg"
+      canonical="/blog/shopify-settings-guide"
+      image="/blog/blog-1.webp"
       type="article"
       articlePublishedTime="2026-04-12T08:00:00Z"
       articleModifiedTime="2026-09-21T08:00:00Z"
@@ -324,7 +324,7 @@ export default function ShopifySettingsGuide({ isEmbedded = false }: { isEmbedde
       </div>
       <div className="container mx-auto px-6 max-w-4xl">
         <SocialShare
-          url="https://www.sheun.online/shopify-settings-guide"
+          url="https://www.sheun.online/blog/shopify-settings-guide"
           title={postData.heading}
           description={postData.description}
           image={postData.image}

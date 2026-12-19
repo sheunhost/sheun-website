@@ -1,4 +1,4 @@
-import { useParams, useLocation } from "react-router-dom";
+import { useParams, Navigate } from "react-router-dom";
 import ShopifySettingsGuide from "./ShopifySettingsGuide";
 import ShopifySpeedOptimization from "./ShopifySpeedOptimization";
 import BestDropshippingApps from "./BestDropshippingApps";
@@ -7,18 +7,26 @@ import WooCommerceToShopifyMigration from "./WooCommerceToShopifyMigration";
 import ShopifySEOGuide from "./ShopifySEOGuide";
 import LeveragingShopifyMarkets from "./LeveragingShopifyMarkets";
 import ConversionKillers from "./ConversionKillers";
+import NotFound from "./NotFound";
 import PageWrapper from "../components/PageWrapper";
 import BlogArticleHeader from "../components/BlogArticleHeader";
 import SocialShare from "../components/SocialShare";
 import BlogRelatedServices from "../components/BlogRelatedServices";
-import { getBlogPost, generateBlogSchema, blogPostsData } from "../data/blogPostsData";
+import { getBlogPost, generateBlogSchema } from "../data/blogPostsData";
 import Reveal from "../components/motion/Reveal";
 
 export default function BlogPost() {
   const { id } = useParams<{ id: string }>();
-  const location = useLocation();
+  const postData = getBlogPost(id);
 
-  const postData = getBlogPost(id) || blogPostsData["1"];
+  if (!postData) {
+    return <NotFound />;
+  }
+
+  // Redirect numeric or non-canonical identifiers to the semantic /blog/<slug> URL
+  if (id !== postData.slug) {
+    return <Navigate to={`/blog/${postData.slug}`} replace />;
+  }
 
   const getComponent = (postId: string) => {
     switch (postId) {
@@ -43,7 +51,7 @@ export default function BlogPost() {
     }
   };
 
-  const canonicalPath = location.pathname;
+  const canonicalPath = `/blog/${postData.slug}`;
   const canonicalUrl = `https://www.sheun.online${canonicalPath}`;
   const postSchema = generateBlogSchema(postData, canonicalUrl);
 
@@ -60,6 +68,11 @@ export default function BlogPost() {
       articleAuthor="Emmanuel Adedayo (Sheun)"
       articleSection={postData.category}
       schema={postSchema}
+      breadcrumbs={[
+        { name: "Home", path: "/" },
+        { name: "Blog", path: "/blog" },
+        { name: postData.heading, path: canonicalPath }
+      ]}
     >
       {/* Organized Blog Article Header */}
       <BlogArticleHeader post={postData} />
@@ -83,8 +96,8 @@ export default function BlogPost() {
       {/* Relevant Services */}
       {postData.relevantServices && postData.relevantServices.length > 0 && (
         <div className="container mx-auto px-6 max-w-4xl pb-24">
-          <BlogRelatedServices 
-            services={postData.relevantServices} 
+          <BlogRelatedServices
+            services={postData.relevantServices}
             category={postData.category}
           />
         </div>

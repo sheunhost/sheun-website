@@ -204,8 +204,8 @@ export default function BestDropshippingApps({ isEmbedded = false }: { isEmbedde
       title="The Best Shopify Apps for Dropshipping Stores in 2026 | Sheun Hub"
       description="The definitive dropshipping tech stack for Shopify in 2026. Discover top-tier apps for automated fulfillment, conversion rate optimization, upsells, and customer retention."
       keywords="Shopify Dropshipping Apps, Best Shopify Apps 2026, Shopify Fulfillment Apps, Dropshipping Store Tech Stack, Shopify Apps for Conversion, Sheun Hub dropshipping"
-      canonical="/best-dropshipping-apps"
-      image="/blog/blog-3.jpg"
+      canonical="/blog/best-dropshipping-apps"
+      image="/blog/blog-3.webp"
       type="article"
       articlePublishedTime="2026-04-08T08:00:00Z"
       articleModifiedTime="2026-09-21T08:00:00Z"
@@ -218,7 +218,7 @@ export default function BestDropshippingApps({ isEmbedded = false }: { isEmbedde
       </div>
       <div className="container mx-auto px-6 max-w-4xl">
         <SocialShare
-          url="https://www.sheun.online/best-dropshipping-apps"
+          url="https://www.sheun.online/blog/best-dropshipping-apps"
           title={postData.heading}
           description={postData.description}
           image={postData.image}

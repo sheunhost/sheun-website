@@ -146,10 +146,68 @@ async function startServer() {
     });
     app.use(vite.middlewares);
   } else {
+    const fs = await import("fs");
     const distPath = path.join(process.cwd(), "dist");
-    app.use(express.static(distPath));
+
+    const permanentRedirects: Record<string, string> = {
+      "/services/migration": "/shopify-migration",
+      "/seo-sprint": "/shopify-seo-sprint",
+      "/audit": "/shopify-store-audit",
+      "/portfolio/hairburst_1": "/portfolio",
+      "/visualizer": "/portfolio",
+      "/blog/1": "/blog/shopify-settings-guide",
+      "/blog/2": "/blog/shopify-speed-optimization",
+      "/blog/3": "/blog/best-dropshipping-apps",
+      "/blog/4": "/blog/fashion-dropshipping-guide",
+      "/blog/5": "/blog/woocommerce-to-shopify-migration",
+      "/blog/6": "/blog/shopify-seo-guide",
+      "/blog/7": "/blog/leveraging-shopify-markets",
+      "/blog/8": "/blog/shopify-not-converting",
+      "/shopify-settings-guide": "/blog/shopify-settings-guide",
+      "/shopify-speed-optimization": "/blog/shopify-speed-optimization",
+      "/best-dropshipping-apps": "/blog/best-dropshipping-apps",
+      "/fashion-dropshipping-guide": "/blog/fashion-dropshipping-guide",
+      "/woocommerce-to-shopify-migration": "/blog/woocommerce-to-shopify-migration",
+      "/shopify-seo-guide": "/blog/shopify-seo-guide",
+      "/leveraging-shopify-markets": "/blog/leveraging-shopify-markets",
+      "/shopify-not-converting": "/blog/shopify-not-converting",
+      "/conversion-killers": "/blog/shopify-not-converting",
+      "/automation/services/workflow": "/automation/services/ai-workflow-automation",
+      "/automation/services/gohighlevel": "/automation/services/gohighlevel-crm",
+      "/automation/services/chatbot": "/automation/services/ai-chatbots",
+      "/automation/services/voice": "/automation/services/ai-voice-agents",
+      "/automation/services/business-process": "/automation/services/business-process-automation",
+      "/automation/services/crm-migration": "/automation/services/crm-integration",
+      "/automation/services/email-marketing": "/automation/services/email-marketing-automation",
+      "/automation/services/api": "/automation/services/custom-api-n8n-zapier",
+    };
+
+    app.use((req, res, next) => {
+      const cleanPath = req.path.length > 1 ? req.path.replace(/\/+$/, "") : req.path;
+      const target = permanentRedirects[cleanPath];
+      if (target) {
+        return res.redirect(301, target);
+      }
+      next();
+    });
+
+    app.use(express.static(distPath, { index: "index.html", redirect: false }));
+
     app.get("*all", (req, res) => {
-      res.sendFile(path.join(distPath, "index.html"));
+      const cleanPath = req.path.length > 1 ? req.path.replace(/\/+$/, "") : req.path;
+      const candidate = cleanPath === "/"
+        ? path.join(distPath, "index.html")
+        : path.join(distPath, cleanPath.slice(1), "index.html");
+
+      if (fs.existsSync(candidate)) {
+        return res.status(200).sendFile(candidate);
+      }
+
+      const notFoundPath = path.join(distPath, "404.html");
+      if (fs.existsSync(notFoundPath)) {
+        return res.status(404).sendFile(notFoundPath);
+      }
+      return res.status(404).send("Page Not Found");
     });
   }
 
